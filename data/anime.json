@@ -1,4 +1,818 @@
 {
-  "updated": null,
-  "anime": []
+ "updated": "2026-11-30T00:57:06.855Z",
+ "anime": [
+  {
+   "id": 34572,
+   "title": "Black Clover",
+   "url": "https://myanimelist.net/anime/34572/Black_Clover",
+   "image": "https://cdn.myanimelist.net/images/anime/2/88336.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 170,
+   "episodes_total": 170,
+   "type": "TV",
+   "year": 2017,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:40:10.000Z"
+  },
+  {
+   "id": 31964,
+   "title": "Boku no Hero Academia",
+   "url": "https://myanimelist.net/anime/31964/Boku_no_Hero_Academia",
+   "image": "https://cdn.myanimelist.net/images/anime/10/78745.jpg",
+   "status": "Completed",
+   "score": 6,
+   "episodes_seen": 13,
+   "episodes_total": 13,
+   "type": "TV",
+   "year": 2016,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:30:11.000Z"
+  },
+  {
+   "id": 33486,
+   "title": "Boku no Hero Academia 2nd Season",
+   "url": "https://myanimelist.net/anime/33486/Boku_no_Hero_Academia_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/12/85221.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 25,
+   "episodes_total": 25,
+   "type": "TV",
+   "year": 2017,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:36:39.000Z"
+  },
+  {
+   "id": 36456,
+   "title": "Boku no Hero Academia 3rd Season",
+   "url": "https://myanimelist.net/anime/36456/Boku_no_Hero_Academia_3rd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1319/92084.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 25,
+   "episodes_total": 25,
+   "type": "TV",
+   "year": 2018,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:36:58.000Z"
+  },
+  {
+   "id": 38408,
+   "title": "Boku no Hero Academia 4th Season",
+   "url": "https://myanimelist.net/anime/38408/Boku_no_Hero_Academia_4th_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1412/107914.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 25,
+   "episodes_total": 25,
+   "type": "TV",
+   "year": 2019,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:37:04.000Z"
+  },
+  {
+   "id": 41587,
+   "title": "Boku no Hero Academia 5th Season",
+   "url": "https://myanimelist.net/anime/41587/Boku_no_Hero_Academia_5th_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1911/113611.jpg",
+   "status": "Completed",
+   "score": 6,
+   "episodes_seen": 25,
+   "episodes_total": 25,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:37:09.000Z"
+  },
+  {
+   "id": 49918,
+   "title": "Boku no Hero Academia 6th Season",
+   "url": "https://myanimelist.net/anime/49918/Boku_no_Hero_Academia_6th_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1483/126005.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 25,
+   "episodes_total": 25,
+   "type": "TV",
+   "year": 2022,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:37:14.000Z"
+  },
+  {
+   "id": 54789,
+   "title": "Boku no Hero Academia 7th Season",
+   "url": "https://myanimelist.net/anime/54789/Boku_no_Hero_Academia_7th_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1573/157212.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 21,
+   "episodes_total": 21,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:37:18.000Z"
+  },
+  {
+   "id": 60098,
+   "title": "Boku no Hero Academia: Final Season",
+   "url": "https://myanimelist.net/anime/60098/Boku_no_Hero_Academia__Final_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1959/151055.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 11,
+   "episodes_total": 11,
+   "type": "TV",
+   "year": 2025,
+   "genres": [
+    "Action"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:36:17.000Z"
+  },
+  {
+   "id": 57334,
+   "title": "Dandadan",
+   "url": "https://myanimelist.net/anime/57334/Dandadan",
+   "image": "https://cdn.myanimelist.net/images/anime/1584/143719.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-11T23:41:57.000Z"
+  },
+  {
+   "id": 60543,
+   "title": "Dandadan 2nd Season",
+   "url": "https://myanimelist.net/anime/60543/Dandadan_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1721/149001.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2025,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-11T23:42:08.000Z"
+  },
+  {
+   "id": 11061,
+   "title": "Hunter x Hunter (2011)",
+   "url": "https://myanimelist.net/anime/11061/Hunter_x_Hunter_2011",
+   "image": "https://cdn.myanimelist.net/images/anime/1337/99013.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 148,
+   "episodes_total": 148,
+   "type": "TV",
+   "year": 2011,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:38:59.000Z"
+  },
+  {
+   "id": 46569,
+   "title": "Jigokuraku",
+   "url": "https://myanimelist.net/anime/46569/Jigokuraku",
+   "image": "https://cdn.myanimelist.net/images/anime/1075/131925.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 13,
+   "episodes_total": 13,
+   "type": "TV",
+   "year": 2023,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:45:19.000Z"
+  },
+  {
+   "id": 55825,
+   "title": "Jigokuraku 2nd Season",
+   "url": "https://myanimelist.net/anime/55825/Jigokuraku_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1772/154456.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:45:41.000Z"
+  },
+  {
+   "id": 40748,
+   "title": "Jujutsu Kaisen",
+   "url": "https://myanimelist.net/anime/40748/Jujutsu_Kaisen",
+   "image": "https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 24,
+   "episodes_total": 24,
+   "type": "TV",
+   "year": 2020,
+   "genres": [
+    "Action",
+    "Award Winning",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:49:12.000Z"
+  },
+  {
+   "id": 48561,
+   "title": "Jujutsu Kaisen 0 Movie",
+   "url": "https://myanimelist.net/anime/48561/Jujutsu_Kaisen_0_Movie",
+   "image": "https://cdn.myanimelist.net/images/anime/1121/119044.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 1,
+   "episodes_total": 1,
+   "type": "Movie",
+   "year": 2021,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:50:35.000Z"
+  },
+  {
+   "id": 51009,
+   "title": "Jujutsu Kaisen 2nd Season",
+   "url": "https://myanimelist.net/anime/51009/Jujutsu_Kaisen_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1792/138022.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 23,
+   "episodes_total": 23,
+   "type": "TV",
+   "year": 2023,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:50:17.000Z"
+  },
+  {
+   "id": 57658,
+   "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+   "url": "https://myanimelist.net/anime/57658/Jujutsu_Kaisen__Shimetsu_Kaiyuu_-_Zenpen",
+   "image": "https://cdn.myanimelist.net/images/anime/1659/154920.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:50:04.000Z"
+  },
+  {
+   "id": 38000,
+   "title": "Kimetsu no Yaiba",
+   "url": "https://myanimelist.net/anime/38000/Kimetsu_no_Yaiba",
+   "image": "https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 26,
+   "episodes_total": 26,
+   "type": "TV",
+   "year": 2019,
+   "genres": [
+    "Action",
+    "Award Winning",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:41:51.000Z"
+  },
+  {
+   "id": 59192,
+   "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+   "url": "https://myanimelist.net/anime/59192/Kimetsu_no_Yaiba_Movie_1__Mugenjou-hen_-_Akaza_Sairai",
+   "image": "https://cdn.myanimelist.net/images/anime/1681/148216.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 1,
+   "episodes_total": 1,
+   "type": "Movie",
+   "year": 2025,
+   "genres": [
+    "Action",
+    "Award Winning",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:44:14.000Z"
+  },
+  {
+   "id": 55701,
+   "title": "Kimetsu no Yaiba: Hashira Geiko-hen",
+   "url": "https://myanimelist.net/anime/55701/Kimetsu_no_Yaiba__Hashira_Geiko-hen",
+   "image": "https://cdn.myanimelist.net/images/anime/1565/142711.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 8,
+   "episodes_total": 8,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:46:50.000Z"
+  },
+  {
+   "id": 51019,
+   "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+   "url": "https://myanimelist.net/anime/51019/Kimetsu_no_Yaiba__Katanakaji_no_Sato-hen",
+   "image": "https://cdn.myanimelist.net/images/anime/1765/135099.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 11,
+   "episodes_total": 11,
+   "type": "TV",
+   "year": 2023,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:43:33.000Z"
+  },
+  {
+   "id": 49926,
+   "title": "Kimetsu no Yaiba: Mugen Ressha-hen",
+   "url": "https://myanimelist.net/anime/49926/Kimetsu_no_Yaiba__Mugen_Ressha-hen",
+   "image": "https://cdn.myanimelist.net/images/anime/1065/118763.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 7,
+   "episodes_total": 7,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:46:41.000Z"
+  },
+  {
+   "id": 47778,
+   "title": "Kimetsu no Yaiba: Yuukaku-hen",
+   "url": "https://myanimelist.net/anime/47778/Kimetsu_no_Yaiba__Yuukaku-hen",
+   "image": "https://cdn.myanimelist.net/images/anime/1908/120036.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 11,
+   "episodes_total": 11,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Action",
+    "Supernatural"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:43:04.000Z"
+  },
+  {
+   "id": 51179,
+   "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu",
+   "url": "https://myanimelist.net/anime/51179/Mushoku_Tensei_II__Isekai_Ittara_Honki_Dasu",
+   "image": "https://cdn.myanimelist.net/images/anime/1898/138005.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2023,
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-23T23:59:28.000Z"
+  },
+  {
+   "id": 55888,
+   "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+   "url": "https://myanimelist.net/anime/55888/Mushoku_Tensei_II__Isekai_Ittara_Honki_Dasu_Part_2",
+   "image": "https://cdn.myanimelist.net/images/anime/1876/141251.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-11-13T21:30:34.000Z"
+  },
+  {
+   "id": 59193,
+   "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+   "url": "https://myanimelist.net/anime/59193/Mushoku_Tensei_III__Isekai_Ittara_Honki_Dasu",
+   "image": "https://cdn.myanimelist.net/images/anime/1527/158340.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 14,
+   "episodes_total": 14,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-11-13T21:29:38.000Z"
+  },
+  {
+   "id": 39535,
+   "title": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+   "url": "https://myanimelist.net/anime/39535/Mushoku_Tensei__Isekai_Ittara_Honki_Dasu",
+   "image": "https://cdn.myanimelist.net/images/anime/1530/117776.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 11,
+   "episodes_total": 11,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Ecchi"
+   ],
+   "studios": null,
+   "updated": "2026-08-23T23:59:06.000Z"
+  },
+  {
+   "id": 52299,
+   "title": "Ore dake Level Up na Ken",
+   "url": "https://myanimelist.net/anime/52299/Ore_dake_Level_Up_na_Ken",
+   "image": "https://cdn.myanimelist.net/images/anime/1801/142390.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-07-30T19:12:47.000Z"
+  },
+  {
+   "id": 58567,
+   "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+   "url": "https://myanimelist.net/anime/58567/Ore_dake_Level_Up_na_Ken_Season_2__Arise_from_the_Shadow",
+   "image": "https://cdn.myanimelist.net/images/anime/1448/147351.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 13,
+   "episodes_total": 13,
+   "type": "TV",
+   "year": 2025,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-07-30T19:13:14.000Z"
+  },
+  {
+   "id": 31240,
+   "title": "Re:Zero kara Hajimeru Isekai Seikatsu",
+   "url": "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
+   "image": "https://cdn.myanimelist.net/images/anime/1522/128039.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 25,
+   "episodes_total": 25,
+   "type": "TV",
+   "year": 2016,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Suspense"
+   ],
+   "studios": null,
+   "updated": "2026-11-13T21:33:08.000Z"
+  },
+  {
+   "id": 52991,
+   "title": "Sousou no Frieren",
+   "url": "https://myanimelist.net/anime/52991/Sousou_no_Frieren",
+   "image": "https://cdn.myanimelist.net/images/anime/1015/138006.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 28,
+   "episodes_total": 28,
+   "type": "TV",
+   "year": 2023,
+   "genres": [
+    "Adventure",
+    "Award Winning",
+    "Drama",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-07-30T19:10:55.000Z"
+  },
+  {
+   "id": 59978,
+   "title": "Sousou no Frieren 2nd Season",
+   "url": "https://myanimelist.net/anime/59978/Sousou_no_Frieren_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1921/154528.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 10,
+   "episodes_total": 10,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-11-13T21:32:25.000Z"
+  },
+  {
+   "id": 50265,
+   "title": "Spy x Family",
+   "url": "https://myanimelist.net/anime/50265/Spy_x_Family",
+   "image": "https://cdn.myanimelist.net/images/anime/1441/122795.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2022,
+   "genres": [
+    "Action",
+    "Award Winning",
+    "Comedy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:55:24.000Z"
+  },
+  {
+   "id": 50602,
+   "title": "Spy x Family Part 2",
+   "url": "https://myanimelist.net/anime/50602/Spy_x_Family_Part_2",
+   "image": "https://cdn.myanimelist.net/images/anime/1111/127508.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 13,
+   "episodes_total": 13,
+   "type": "TV",
+   "year": 2022,
+   "genres": [
+    "Action",
+    "Comedy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:55:39.000Z"
+  },
+  {
+   "id": 59027,
+   "title": "Spy x Family Season 3",
+   "url": "https://myanimelist.net/anime/59027/Spy_x_Family_Season_3",
+   "image": "https://cdn.myanimelist.net/images/anime/1697/151793.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 13,
+   "episodes_total": 13,
+   "type": "TV",
+   "year": 2025,
+   "genres": [
+    "Action",
+    "Comedy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:55:49.000Z"
+  },
+  {
+   "id": 37430,
+   "title": "Tensei shitara Slime Datta Ken",
+   "url": "https://myanimelist.net/anime/37430/Tensei_shitara_Slime_Datta_Ken",
+   "image": "https://cdn.myanimelist.net/images/anime/1069/123309.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 24,
+   "episodes_total": 24,
+   "type": "TV",
+   "year": 2018,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:51:21.000Z"
+  },
+  {
+   "id": 39551,
+   "title": "Tensei shitara Slime Datta Ken 2nd Season",
+   "url": "https://myanimelist.net/anime/39551/Tensei_shitara_Slime_Datta_Ken_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1271/109841.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:52:10.000Z"
+  },
+  {
+   "id": 41487,
+   "title": "Tensei shitara Slime Datta Ken 2nd Season Part 2",
+   "url": "https://myanimelist.net/anime/41487/Tensei_shitara_Slime_Datta_Ken_2nd_Season_Part_2",
+   "image": "https://cdn.myanimelist.net/images/anime/1033/118296.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:51:57.000Z"
+  },
+  {
+   "id": 53580,
+   "title": "Tensei shitara Slime Datta Ken 3rd Season",
+   "url": "https://myanimelist.net/anime/53580/Tensei_shitara_Slime_Datta_Ken_3rd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1211/143476.jpg",
+   "status": "Completed",
+   "score": 7,
+   "episodes_seen": 24,
+   "episodes_total": 24,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:53:02.000Z"
+  },
+  {
+   "id": 59970,
+   "title": "Tensei shitara Slime Datta Ken 4th Season",
+   "url": "https://myanimelist.net/anime/59970/Tensei_shitara_Slime_Datta_Ken_4th_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1695/156389.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 24,
+   "episodes_total": 24,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-11-07T18:33:05.000Z"
+  },
+  {
+   "id": 53446,
+   "title": "Tondemo Skill de Isekai Hourou Meshi",
+   "url": "https://myanimelist.net/anime/53446/Tondemo_Skill_de_Isekai_Hourou_Meshi",
+   "image": "https://cdn.myanimelist.net/images/anime/1661/131889.jpg",
+   "status": "Completed",
+   "score": 6,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2023,
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Gourmet"
+   ],
+   "studios": null,
+   "updated": "2026-08-03T14:57:13.000Z"
+  },
+  {
+   "id": 58059,
+   "title": "Tsue to Tsurugi no Wistoria",
+   "url": "https://myanimelist.net/anime/58059/Tsue_to_Tsurugi_no_Wistoria",
+   "image": "https://cdn.myanimelist.net/images/anime/1281/144104.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-11-07T18:29:35.000Z"
+  },
+  {
+   "id": 59983,
+   "title": "Tsue to Tsurugi no Wistoria Season 2",
+   "url": "https://myanimelist.net/anime/59983/Tsue_to_Tsurugi_no_Wistoria_Season_2",
+   "image": "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-11-07T18:29:49.000Z"
+  }
+ ],
+ "user": "koolkube",
+ "profile": "https://myanimelist.net/animelist/koolkube"
 }

@@ -1,1370 +1,3595 @@
 {
-  "updated": "2026-11-30T00:46:00Z",
-  "source": "Letterboxd export 2026-11-30 + weekly RSS",
-  "films": [
-    {
-      "name": "Parasite",
-      "year": 2019,
-      "uri": "https://boxd.it/hTha",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Jojo Rabbit",
-      "year": 2019,
-      "uri": "https://boxd.it/iEBG",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Interstellar",
-      "year": 2014,
-      "uri": "https://boxd.it/4VZ8",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Inglourious Basterds",
-      "year": 2009,
-      "uri": "https://boxd.it/1JzG",
-      "rating": 4.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Batman",
-      "year": 2022,
-      "uri": "https://boxd.it/eDGs",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Shawshank Redemption",
-      "year": 1994,
-      "uri": "https://boxd.it/2aHi",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Godfather",
-      "year": 1972,
-      "uri": "https://boxd.it/2aNK",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Civil War",
-      "year": 2024,
-      "uri": "https://boxd.it/z1jW",
-      "rating": 2.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Django Unchained",
-      "year": 2012,
-      "uri": "https://boxd.it/2cCk",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Whiplash",
-      "year": 2014,
-      "uri": "https://boxd.it/7bQA",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Hacksaw Ridge",
-      "year": 2016,
-      "uri": "https://boxd.it/azew",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Catch Me If You Can",
-      "year": 2002,
-      "uri": "https://boxd.it/29VS",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Secret Life of Walter Mitty",
-      "year": 2013,
-      "uri": "https://boxd.it/3SWy",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Silence of the Lambs",
-      "year": 1991,
-      "uri": "https://boxd.it/2aHW",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "BlacKkKlansman",
-      "year": 2018,
-      "uri": "https://boxd.it/hxL8",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Coco",
-      "year": 2017,
-      "uri": "https://boxd.it/bYJQ",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "WALL·E",
-      "year": 2008,
-      "uri": "https://boxd.it/1VEo",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Fight Club",
-      "year": 1999,
-      "uri": "https://boxd.it/2a9q",
-      "rating": 4.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Aattam",
-      "year": 2023,
-      "uri": "https://boxd.it/Aaws",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "#Home",
-      "year": 2021,
-      "uri": "https://boxd.it/wupe",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "La La Land",
-      "year": 2016,
-      "uri": "https://boxd.it/a5fa",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Inception",
-      "year": 2010,
-      "uri": "https://boxd.it/1skk",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Scott Pilgrim vs. the World",
-      "year": 2010,
-      "uri": "https://boxd.it/1Aq6",
-      "rating": 4.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Lord of the Rings: The Return of the King",
-      "year": 2003,
-      "uri": "https://boxd.it/2b5u",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Truman Show",
-      "year": 1998,
-      "uri": "https://boxd.it/18U8",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Lord of the Rings: The Fellowship of the Ring",
-      "year": 2001,
-      "uri": "https://boxd.it/2b5O",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Spider-Man: Across the Spider-Verse",
-      "year": 2023,
-      "uri": "https://boxd.it/kSz4",
-      "rating": 4.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Blade Runner 2049",
-      "year": 2017,
-      "uri": "https://boxd.it/b8wK",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Ratatouille",
-      "year": 2007,
-      "uri": "https://boxd.it/27ww",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Titanic",
-      "year": 1997,
-      "uri": "https://boxd.it/2a2k",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Oppenheimer",
-      "year": 2023,
-      "uri": "https://boxd.it/wUow",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Mad Max: Fury Road",
-      "year": 2015,
-      "uri": "https://boxd.it/2DjO",
-      "rating": 4.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Lord of the Rings: The Two Towers",
-      "year": 2002,
-      "uri": "https://boxd.it/2b5E",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Aavesham",
-      "year": 2024,
-      "uri": "https://boxd.it/F2fe",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "American Gangster",
-      "year": 2007,
-      "uri": "https://boxd.it/23wi",
-      "rating": 3.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Green Mile",
-      "year": 1999,
-      "uri": "https://boxd.it/2agG",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Jackpot!",
-      "year": 2024,
-      "uri": "https://boxd.it/FnMI",
-      "rating": 2.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Ricky Stanicky",
-      "year": 2024,
-      "uri": "https://boxd.it/CFjo",
-      "rating": 2.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Road House",
-      "year": 2024,
-      "uri": "https://boxd.it/cdzQ",
-      "rating": 2.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "V for Vendetta",
-      "year": 2005,
-      "uri": "https://boxd.it/29Ik",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Joji",
-      "year": 2021,
-      "uri": "https://boxd.it/tMgS",
-      "rating": 2.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Elvis",
-      "year": 2022,
-      "uri": "https://boxd.it/mK4w",
-      "rating": 2.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "C U Soon",
-      "year": 2020,
-      "uri": "https://boxd.it/rA3S",
-      "rating": 2.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Malik",
-      "year": 2021,
-      "uri": "https://boxd.it/oLgC",
-      "rating": 3.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "A Few Good Men",
-      "year": 1992,
-      "uri": "https://boxd.it/29nw",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Air",
-      "year": 2023,
-      "uri": "https://boxd.it/Arlc",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Dungeons & Dragons: Honor Among Thieves",
-      "year": 2023,
-      "uri": "https://boxd.it/hN1A",
-      "rating": 2.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Enthada Saji",
-      "year": 2023,
-      "uri": "https://boxd.it/xJMu",
-      "rating": 1.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Babylon",
-      "year": 2022,
-      "uri": "https://boxd.it/mM02",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Edge of Tomorrow",
-      "year": 2014,
-      "uri": "https://boxd.it/4pD0",
-      "rating": 3.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Once Upon a Time... in Hollywood",
-      "year": 2019,
-      "uri": "https://boxd.it/gH0O",
-      "rating": 3.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Moneyball",
-      "year": 2011,
-      "uri": "https://boxd.it/glS",
-      "rating": 4.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Irishman",
-      "year": 2019,
-      "uri": "https://boxd.it/dYOq",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Hamilton",
-      "year": 2020,
-      "uri": "https://boxd.it/kmvE",
-      "rating": 5.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Prisoner of Azkaban",
-      "year": 2004,
-      "uri": "https://boxd.it/29Qy",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Philosopher's Stone",
-      "year": 2001,
-      "uri": "https://boxd.it/29QS",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Goblet of Fire",
-      "year": 2005,
-      "uri": "https://boxd.it/29Qo",
-      "rating": 2.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Chamber of Secrets",
-      "year": 2002,
-      "uri": "https://boxd.it/29QI",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Deathly Hallows: Part 2",
-      "year": 2011,
-      "uri": "https://boxd.it/1RYk",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Order of the Phoenix",
-      "year": 2007,
-      "uri": "https://boxd.it/29Qe",
-      "rating": 2.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Half-Blood Prince",
-      "year": 2009,
-      "uri": "https://boxd.it/29FU",
-      "rating": 2.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Harry Potter and the Deathly Hallows: Part 1",
-      "year": 2010,
-      "uri": "https://boxd.it/1RYu",
-      "rating": 3.0,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "tick, tick... BOOM!",
-      "year": 2021,
-      "uri": "https://boxd.it/jz2e",
-      "rating": 3.5,
-      "logged": "2025-02-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Super Mario Bros. Movie",
-      "year": 2023,
-      "uri": "https://boxd.it/i8C8",
-      "rating": 2.0,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Finding Nemo",
-      "year": 2003,
-      "uri": "https://boxd.it/72i",
-      "rating": 4.0,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "A Star Is Born",
-      "year": 2018,
-      "uri": "https://boxd.it/aXgc",
-      "rating": 3.5,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Queen's Gambit",
-      "year": 2020,
-      "uri": "https://boxd.it/s1Ym",
-      "rating": 4.5,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
-      "year": 2020,
-      "uri": "https://boxd.it/nyLU",
-      "rating": 4.5,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Demon Slayer: Kimetsu no Yaiba",
-      "year": 2019,
-      "uri": "https://boxd.it/pKsE",
-      "rating": 4.5,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Demon Slayer: Kimetsu no Yaiba -To the Hashira Training-",
-      "year": 2024,
-      "uri": "https://boxd.it/K9qI",
-      "rating": 4.0,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-",
-      "year": 2023,
-      "uri": "https://boxd.it/EnHw",
-      "rating": 4.0,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Demon Slayer: Kimetsu no Yaiba - Sibling's Bond",
-      "year": 2019,
-      "uri": "https://boxd.it/uTTa",
-      "rating": 4.0,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Challengers",
-      "year": 2024,
-      "uri": "https://boxd.it/zld0",
-      "rating": 2.5,
-      "logged": "2025-03-11",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Moana 2",
-      "year": 2024,
-      "uri": "https://boxd.it/LcjW",
-      "rating": 3.0,
-      "logged": "2025-03-19",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Moana",
-      "year": 2016,
-      "uri": "https://boxd.it/8tfY",
-      "rating": 4.0,
-      "logged": "2025-03-19",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Hunger",
-      "year": 2023,
-      "uri": "https://boxd.it/ExzM",
-      "rating": 2.0,
-      "logged": "2025-03-19",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Argo",
-      "year": 2012,
-      "uri": "https://boxd.it/2czU",
-      "rating": 3.0,
-      "logged": "2025-03-23",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Puss in Boots: The Last Wish",
-      "year": 2022,
-      "uri": "https://boxd.it/aaie",
-      "rating": 4.5,
-      "logged": "2025-03-23",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Draft Day",
-      "year": 2014,
-      "uri": "https://boxd.it/61XO",
-      "rating": 3.5,
-      "logged": "2025-03-24",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Lucifer",
-      "year": 2019,
-      "uri": "https://boxd.it/kHxw",
-      "rating": 3.5,
-      "logged": "2025-03-30",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Kapoor & Sons",
-      "year": 2016,
-      "uri": "https://boxd.it/cZDm",
-      "rating": 3.0,
-      "logged": "2025-04-08",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Glass Onion",
-      "year": 2022,
-      "uri": "https://boxd.it/oCkK",
-      "rating": 2.5,
-      "logged": "2025-04-13",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Knives Out",
-      "year": 2019,
-      "uri": "https://boxd.it/jWEA",
-      "rating": 3.0,
-      "logged": "2025-04-13",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Dune: Part Two",
-      "year": 2024,
-      "uri": "https://boxd.it/pUfA",
-      "rating": 4.0,
-      "logged": "2025-04-13",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Tangled",
-      "year": 2010,
-      "uri": "https://boxd.it/15gO",
-      "rating": 4.0,
-      "logged": "2025-04-13",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Top Gun: Maverick",
-      "year": 2022,
-      "uri": "https://boxd.it/cjr4",
-      "rating": 4.0,
-      "logged": "2025-04-13",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Borderlands",
-      "year": 2024,
-      "uri": "https://boxd.it/cDme",
-      "rating": 2.0,
-      "logged": "2025-04-14",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Master",
-      "year": 2021,
-      "uri": "https://boxd.it/nbII",
-      "rating": 3.0,
-      "logged": "2025-04-21",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "How to Make Millions Before Grandma Dies",
-      "year": 2024,
-      "uri": "https://boxd.it/FLa4",
-      "rating": 4.5,
-      "logged": "2025-04-22",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Intern",
-      "year": 2015,
-      "uri": "https://boxd.it/7AOE",
-      "rating": 3.5,
-      "logged": "2025-04-26",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Jailer",
-      "year": 2023,
-      "uri": "https://boxd.it/zkA8",
-      "rating": 2.5,
-      "logged": "2025-05-04",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Conclave",
-      "year": 2024,
-      "uri": "https://boxd.it/AO8q",
-      "rating": 4.0,
-      "logged": "2025-05-18",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Tag",
-      "year": 2018,
-      "uri": "https://boxd.it/gh7Y",
-      "rating": 2.0,
-      "logged": "2025-05-18",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Hustle",
-      "year": 2022,
-      "uri": "https://boxd.it/qpig",
-      "rating": 3.0,
-      "logged": "2025-05-18",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Gran Turismo",
-      "year": 2023,
-      "uri": "https://boxd.it/B2lS",
-      "rating": 2.5,
-      "logged": "2025-06-08",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Superman",
-      "year": 2025,
-      "uri": "https://boxd.it/E9IU",
-      "rating": 3.5,
-      "logged": "2025-07-31",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Pulp Fiction",
-      "year": 1994,
-      "uri": "https://boxd.it/29Pq",
-      "rating": 4.0,
-      "logged": "2025-08-16",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "BlackBerry",
-      "year": 2023,
-      "uri": "https://boxd.it/CoVK",
-      "rating": 2.5,
-      "logged": "2025-08-23",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Happy Gilmore",
-      "year": 1996,
-      "uri": "https://boxd.it/1Yey",
-      "rating": 3.0,
-      "logged": "2025-08-25",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "KPop Demon Hunters",
-      "year": 2025,
-      "uri": "https://boxd.it/ufwK",
-      "rating": 4.5,
-      "logged": "2025-08-25",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Terminal",
-      "year": 2004,
-      "uri": "https://boxd.it/2a2O",
-      "rating": 3.5,
-      "logged": "2025-08-30",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "American Made",
-      "year": 2017,
-      "uri": "https://boxd.it/bb66",
-      "rating": 3.0,
-      "logged": "2025-08-30",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Internship",
-      "year": 2013,
-      "uri": "https://boxd.it/3SWS",
-      "rating": 3.0,
-      "logged": "2025-09-10",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Manichitrathazhu",
-      "year": 1993,
-      "uri": "https://boxd.it/2Yeg",
-      "rating": 4.0,
-      "logged": "2025-11-03",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Chernobyl",
-      "year": 2019,
-      "uri": "https://boxd.it/mkbG",
-      "rating": 4.5,
-      "logged": "2025-11-03",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Barbie",
-      "year": 2023,
-      "uri": "https://boxd.it/bCLK",
-      "rating": 3.5,
-      "logged": "2026-01-26",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Vaazha",
-      "year": 2024,
-      "uri": "https://boxd.it/J7TG",
-      "rating": 3.5,
-      "logged": "2026-04-08",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Bad Boys: Ride or Die",
-      "year": 2024,
-      "uri": "https://boxd.it/l3Ki",
-      "rating": 2.5,
-      "logged": "2026-04-09",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "War Machine",
-      "year": 2026,
-      "uri": "https://boxd.it/MePC",
-      "rating": 3.0,
-      "logged": "2026-04-09",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Greatest Showman",
-      "year": 2017,
-      "uri": "https://boxd.it/acjI",
-      "rating": 4.0,
-      "logged": "2026-04-12",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Premam",
-      "year": 2015,
-      "uri": "https://boxd.it/bod0",
-      "rating": 4.0,
-      "logged": "2026-04-13",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Coolie",
-      "year": 2025,
-      "uri": "https://boxd.it/HDVK",
-      "rating": 2.0,
-      "logged": "2026-04-17",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Darbar",
-      "year": 2020,
-      "uri": "https://boxd.it/lT1O",
-      "rating": 2.0,
-      "logged": "2026-04-18",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Two Popes",
-      "year": 2019,
-      "uri": "https://boxd.it/k8Xk",
-      "rating": 3.5,
-      "logged": "2026-04-18",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Happy Patel: Khatarnak Jasoos",
-      "year": 2026,
-      "uri": "https://boxd.it/MW04",
-      "rating": 3.0,
-      "logged": "2026-04-19",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Grand Budapest Hotel",
-      "year": 2014,
-      "uri": "https://boxd.it/3ZqO",
-      "rating": 4.0,
-      "logged": "2026-04-19",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Sinners",
-      "year": 2025,
-      "uri": "https://boxd.it/KQMM",
-      "rating": 4.0,
-      "logged": "2026-05-04",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Frieren: Beyond Journey's End",
-      "year": 2023,
-      "uri": "https://boxd.it/MbNo",
-      "rating": 5.0,
-      "logged": "2026-06-12",
-      "watched": null,
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Project Hail Mary",
-      "year": 2026,
-      "uri": "https://boxd.it/pEeQ",
-      "rating": 4.5,
-      "logged": "2026-07-31",
-      "watched": "2026-07-31",
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Minnal Murali",
-      "year": 2021,
-      "uri": "https://boxd.it/osLw",
-      "rating": 3.5,
-      "logged": "2026-08-04",
-      "watched": "2026-08-03",
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The Odyssey",
-      "year": 2026,
-      "uri": "https://boxd.it/QFQU",
-      "rating": 4.5,
-      "logged": "2026-08-13",
-      "watched": "2026-08-11",
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "The End of Oak Street",
-      "year": 2026,
-      "uri": "https://boxd.it/FF9a",
-      "rating": 3.0,
-      "logged": "2026-09-01",
-      "watched": "2026-08-31",
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "Wildwood",
-      "year": 2026,
-      "uri": "https://boxd.it/tLD2",
-      "rating": 5.0,
-      "logged": "2026-11-06",
-      "watched": "2026-11-05",
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    },
-    {
-      "name": "You Can See Everything",
-      "year": 2026,
-      "uri": "https://boxd.it/16mVo",
-      "rating": 5.0,
-      "logged": "2026-11-21",
-      "watched": "2026-11-21",
-      "rewatch": false,
-      "liked": false,
-      "tmdb": null
-    }
-  ]
+ "updated": "2026-11-30T00:57:06.855Z",
+ "source": "Letterboxd export 2026-11-30 + weekly RSS",
+ "films": [
+  {
+   "name": "Parasite",
+   "year": 2019,
+   "uri": "https://boxd.it/hTha",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 496243,
+    "title": "Parasite",
+    "poster": "https://image.tmdb.org/t/p/w185/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "genres": [
+     "Comedy",
+     "Thriller",
+     "Drama"
+    ],
+    "directors": [
+     "Bong Joon Ho"
+    ],
+    "runtime": 133,
+    "countries": [
+     "South Korea"
+    ],
+    "language": "ko"
+   },
+   "tmdbId": 496243
+  },
+  {
+   "name": "Jojo Rabbit",
+   "year": 2019,
+   "uri": "https://boxd.it/iEBG",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 515001,
+    "title": "Jojo Rabbit",
+    "poster": "https://image.tmdb.org/t/p/w185/1mqL7VG4Ix8wmxwypmCA1HTHBky.jpg",
+    "genres": [
+     "Comedy",
+     "War",
+     "Drama"
+    ],
+    "directors": [
+     "Taika Waititi"
+    ],
+    "runtime": 108,
+    "countries": [
+     "New Zealand",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 515001
+  },
+  {
+   "name": "Interstellar",
+   "year": 2014,
+   "uri": "https://boxd.it/4VZ8",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 157336,
+    "title": "Interstellar",
+    "poster": "https://image.tmdb.org/t/p/w185/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "genres": [
+     "Adventure",
+     "Drama",
+     "Science Fiction"
+    ],
+    "directors": [
+     "Christopher Nolan"
+    ],
+    "runtime": 169,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 157336
+  },
+  {
+   "name": "Inglourious Basterds",
+   "year": 2009,
+   "uri": "https://boxd.it/1JzG",
+   "rating": 4.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 16869,
+    "title": "Inglourious Basterds",
+    "poster": "https://image.tmdb.org/t/p/w185/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
+    "genres": [
+     "Drama",
+     "Thriller",
+     "War"
+    ],
+    "directors": [
+     "Quentin Tarantino"
+    ],
+    "runtime": 153,
+    "countries": [
+     "Germany",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 16869
+  },
+  {
+   "name": "The Batman",
+   "year": 2022,
+   "uri": "https://boxd.it/eDGs",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 414906,
+    "title": "The Batman",
+    "poster": "https://image.tmdb.org/t/p/w185/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    "genres": [
+     "Crime",
+     "Mystery",
+     "Thriller"
+    ],
+    "directors": [
+     "Matt Reeves"
+    ],
+    "runtime": 177,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 414906
+  },
+  {
+   "name": "The Shawshank Redemption",
+   "year": 1994,
+   "uri": "https://boxd.it/2aHi",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 278,
+    "title": "The Shawshank Redemption",
+    "poster": "https://image.tmdb.org/t/p/w185/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    "genres": [
+     "Drama",
+     "Crime"
+    ],
+    "directors": [
+     "Frank Darabont"
+    ],
+    "runtime": 142,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 278
+  },
+  {
+   "name": "The Godfather",
+   "year": 1972,
+   "uri": "https://boxd.it/2aNK",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 238,
+    "title": "The Godfather",
+    "poster": "https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "genres": [
+     "Drama",
+     "Crime"
+    ],
+    "directors": [
+     "Francis Ford Coppola"
+    ],
+    "runtime": 175,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 238
+  },
+  {
+   "name": "Civil War",
+   "year": 2024,
+   "uri": "https://boxd.it/z1jW",
+   "rating": 2.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 929590,
+    "title": "Civil War",
+    "poster": "https://image.tmdb.org/t/p/w185/sh7Rg8Er3tFcN9BpKIPOMvALgZd.jpg",
+    "genres": [
+     "War",
+     "Action",
+     "Drama"
+    ],
+    "directors": [
+     "Alex Garland"
+    ],
+    "runtime": 109,
+    "countries": [
+     "Finland",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 929590
+  },
+  {
+   "name": "Django Unchained",
+   "year": 2012,
+   "uri": "https://boxd.it/2cCk",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 68718,
+    "title": "Django Unchained",
+    "poster": "https://image.tmdb.org/t/p/w185/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
+    "genres": [
+     "Drama",
+     "Western"
+    ],
+    "directors": [
+     "Quentin Tarantino"
+    ],
+    "runtime": 165,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 68718
+  },
+  {
+   "name": "Whiplash",
+   "year": 2014,
+   "uri": "https://boxd.it/7bQA",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 244786,
+    "title": "Whiplash",
+    "poster": "https://image.tmdb.org/t/p/w185/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+    "genres": [
+     "Drama",
+     "Music",
+     "Thriller"
+    ],
+    "directors": [
+     "Damien Chazelle"
+    ],
+    "runtime": 107,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 244786
+  },
+  {
+   "name": "Hacksaw Ridge",
+   "year": 2016,
+   "uri": "https://boxd.it/azew",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 324786,
+    "title": "Hacksaw Ridge",
+    "poster": "https://image.tmdb.org/t/p/w185/fnOMP6mjmOmZwmlC1n0K7ivrzt1.jpg",
+    "genres": [
+     "Drama",
+     "History",
+     "War"
+    ],
+    "directors": [
+     "Mel Gibson"
+    ],
+    "runtime": 139,
+    "countries": [
+     "Australia",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 324786
+  },
+  {
+   "name": "Catch Me If You Can",
+   "year": 2002,
+   "uri": "https://boxd.it/29VS",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 640,
+    "title": "Catch Me If You Can",
+    "poster": "https://image.tmdb.org/t/p/w185/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
+    "genres": [
+     "Drama",
+     "Crime"
+    ],
+    "directors": [
+     "Steven Spielberg"
+    ],
+    "runtime": 141,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 640
+  },
+  {
+   "name": "The Secret Life of Walter Mitty",
+   "year": 2013,
+   "uri": "https://boxd.it/3SWy",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 116745,
+    "title": "The Secret Life of Walter Mitty",
+    "poster": "https://image.tmdb.org/t/p/w185/iAo1hlzsPV9XpYcLQp6Ud065tGO.jpg",
+    "genres": [
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Fantasy"
+    ],
+    "directors": [
+     "Ben Stiller"
+    ],
+    "runtime": 114,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 116745
+  },
+  {
+   "name": "The Silence of the Lambs",
+   "year": 1991,
+   "uri": "https://boxd.it/2aHW",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 274,
+    "title": "The Silence of the Lambs",
+    "poster": "https://image.tmdb.org/t/p/w185/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+    "genres": [
+     "Crime",
+     "Thriller",
+     "Drama"
+    ],
+    "directors": [
+     "Jonathan Demme"
+    ],
+    "runtime": 119,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 274
+  },
+  {
+   "name": "BlacKkKlansman",
+   "year": 2018,
+   "uri": "https://boxd.it/hxL8",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 487558,
+    "title": "BlacKkKlansman",
+    "poster": "https://image.tmdb.org/t/p/w185/8jxqAvSDoneSKRczaK8v9X5gqBp.jpg",
+    "genres": [
+     "Crime",
+     "Drama",
+     "History"
+    ],
+    "directors": [
+     "Spike Lee"
+    ],
+    "runtime": 136,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 487558
+  },
+  {
+   "name": "Coco",
+   "year": 2017,
+   "uri": "https://boxd.it/bYJQ",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 354912,
+    "title": "Coco",
+    "poster": "https://image.tmdb.org/t/p/w185/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
+    "genres": [
+     "Family",
+     "Animation",
+     "Music",
+     "Adventure"
+    ],
+    "directors": [
+     "Lee Unkrich"
+    ],
+    "runtime": 105,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 354912
+  },
+  {
+   "name": "WALL·E",
+   "year": 2008,
+   "uri": "https://boxd.it/1VEo",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 10681,
+    "title": "WALL·E",
+    "poster": "https://image.tmdb.org/t/p/w185/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
+    "genres": [
+     "Animation",
+     "Family",
+     "Science Fiction"
+    ],
+    "directors": [
+     "Andrew Stanton"
+    ],
+    "runtime": 98,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 10681
+  },
+  {
+   "name": "Fight Club",
+   "year": 1999,
+   "uri": "https://boxd.it/2a9q",
+   "rating": 4.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 550,
+    "title": "Fight Club",
+    "poster": "https://image.tmdb.org/t/p/w185/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+    "genres": [
+     "Drama",
+     "Thriller"
+    ],
+    "directors": [
+     "David Fincher"
+    ],
+    "runtime": 139,
+    "countries": [
+     "Germany",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 550
+  },
+  {
+   "name": "Aattam",
+   "year": 2023,
+   "uri": "https://boxd.it/Aaws",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 957926,
+    "title": "Aattam",
+    "poster": "https://image.tmdb.org/t/p/w185/gjptPp7YlX1oy9yCjEpOdlrRisL.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Anand Ekarshi"
+    ],
+    "runtime": 139,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 957926
+  },
+  {
+   "name": "#Home",
+   "year": 2021,
+   "uri": "https://boxd.it/wupe",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 634649,
+    "title": "Spider-Man: No Way Home",
+    "poster": "https://image.tmdb.org/t/p/w185/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Science Fiction"
+    ],
+    "directors": [
+     "Jon Watts"
+    ],
+    "runtime": 148,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 634649
+  },
+  {
+   "name": "La La Land",
+   "year": 2016,
+   "uri": "https://boxd.it/a5fa",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 313369,
+    "title": "La La Land",
+    "poster": "https://image.tmdb.org/t/p/w185/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+    "genres": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "directors": [
+     "Damien Chazelle"
+    ],
+    "runtime": 129,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 313369
+  },
+  {
+   "name": "Inception",
+   "year": 2010,
+   "uri": "https://boxd.it/1skk",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 27205,
+    "title": "Inception",
+    "poster": "https://image.tmdb.org/t/p/w185/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "genres": [
+     "Action",
+     "Science Fiction",
+     "Crime"
+    ],
+    "directors": [
+     "Christopher Nolan"
+    ],
+    "runtime": 148,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 27205
+  },
+  {
+   "name": "Scott Pilgrim vs. the World",
+   "year": 2010,
+   "uri": "https://boxd.it/1Aq6",
+   "rating": 4.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 22538,
+    "title": "Scott Pilgrim vs. the World",
+    "poster": "https://image.tmdb.org/t/p/w185/g5IoYeudx9XBEfwNL0fHvSckLBz.jpg",
+    "genres": [
+     "Action",
+     "Comedy",
+     "Romance"
+    ],
+    "directors": [
+     "Edgar Wright"
+    ],
+    "runtime": 113,
+    "countries": [
+     "Japan",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 22538
+  },
+  {
+   "name": "The Lord of the Rings: The Return of the King",
+   "year": 2003,
+   "uri": "https://boxd.it/2b5u",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 122,
+    "title": "The Lord of the Rings: The Return of the King",
+    "poster": "https://image.tmdb.org/t/p/w185/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy",
+     "Action"
+    ],
+    "directors": [
+     "Peter Jackson"
+    ],
+    "runtime": 201,
+    "countries": [
+     "New Zealand",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 122
+  },
+  {
+   "name": "The Truman Show",
+   "year": 1998,
+   "uri": "https://boxd.it/18U8",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 37165,
+    "title": "The Truman Show",
+    "poster": "https://image.tmdb.org/t/p/w185/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "directors": [
+     "Peter Weir"
+    ],
+    "runtime": 103,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 37165
+  },
+  {
+   "name": "The Lord of the Rings: The Fellowship of the Ring",
+   "year": 2001,
+   "uri": "https://boxd.it/2b5O",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 120,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "poster": "https://image.tmdb.org/t/p/w185/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy",
+     "Action"
+    ],
+    "directors": [
+     "Peter Jackson"
+    ],
+    "runtime": 179,
+    "countries": [
+     "New Zealand",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 120
+  },
+  {
+   "name": "Spider-Man: Across the Spider-Verse",
+   "year": 2023,
+   "uri": "https://boxd.it/kSz4",
+   "rating": 4.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 569094,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "poster": "https://image.tmdb.org/t/p/w185/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+    "genres": [
+     "Animation",
+     "Action",
+     "Adventure",
+     "Science Fiction"
+    ],
+    "directors": [
+     "Kemp Powers",
+     "Justin K. Thompson",
+     "Joaquim Dos Santos"
+    ],
+    "runtime": 140,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 569094
+  },
+  {
+   "name": "Blade Runner 2049",
+   "year": 2017,
+   "uri": "https://boxd.it/b8wK",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 335984,
+    "title": "Blade Runner 2049",
+    "poster": "https://image.tmdb.org/t/p/w185/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    "genres": [
+     "Science Fiction",
+     "Drama"
+    ],
+    "directors": [
+     "Denis Villeneuve"
+    ],
+    "runtime": 164,
+    "countries": [
+     "Canada",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 335984
+  },
+  {
+   "name": "Ratatouille",
+   "year": 2007,
+   "uri": "https://boxd.it/27ww",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 2062,
+    "title": "Ratatouille",
+    "poster": "https://image.tmdb.org/t/p/w185/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg",
+    "genres": [
+     "Animation",
+     "Comedy",
+     "Family",
+     "Fantasy"
+    ],
+    "directors": [
+     "Brad Bird"
+    ],
+    "runtime": 111,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 2062
+  },
+  {
+   "name": "Titanic",
+   "year": 1997,
+   "uri": "https://boxd.it/2a2k",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 597,
+    "title": "Titanic",
+    "poster": "https://image.tmdb.org/t/p/w185/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "directors": [
+     "James Cameron"
+    ],
+    "runtime": 194,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 597
+  },
+  {
+   "name": "Oppenheimer",
+   "year": 2023,
+   "uri": "https://boxd.it/wUow",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 872585,
+    "title": "Oppenheimer",
+    "poster": "https://image.tmdb.org/t/p/w185/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "genres": [
+     "Drama",
+     "History",
+     "War"
+    ],
+    "directors": [
+     "Christopher Nolan"
+    ],
+    "runtime": 181,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 872585
+  },
+  {
+   "name": "Mad Max: Fury Road",
+   "year": 2015,
+   "uri": "https://boxd.it/2DjO",
+   "rating": 4.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 76341,
+    "title": "Mad Max: Fury Road",
+    "poster": "https://image.tmdb.org/t/p/w185/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Science Fiction"
+    ],
+    "directors": [
+     "George Miller"
+    ],
+    "runtime": 121,
+    "countries": [
+     "Australia",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 76341
+  },
+  {
+   "name": "The Lord of the Rings: The Two Towers",
+   "year": 2002,
+   "uri": "https://boxd.it/2b5E",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 121,
+    "title": "The Lord of the Rings: The Two Towers",
+    "poster": "https://image.tmdb.org/t/p/w185/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy",
+     "Action"
+    ],
+    "directors": [
+     "Peter Jackson"
+    ],
+    "runtime": 179,
+    "countries": [
+     "New Zealand",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 121
+  },
+  {
+   "name": "Aavesham",
+   "year": 2024,
+   "uri": "https://boxd.it/F2fe",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1084812,
+    "title": "Aavesham",
+    "poster": "https://image.tmdb.org/t/p/w185/k5RWPaNjgRcNvGoawYaQHQwyctI.jpg",
+    "genres": [
+     "Comedy",
+     "Action"
+    ],
+    "directors": [
+     "Jithu Madhavan"
+    ],
+    "runtime": 156,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 1084812
+  },
+  {
+   "name": "American Gangster",
+   "year": 2007,
+   "uri": "https://boxd.it/23wi",
+   "rating": 3.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 4982,
+    "title": "American Gangster",
+    "poster": "https://image.tmdb.org/t/p/w185/sX9idXDqRUxE5ffww3n3RV5gL55.jpg",
+    "genres": [
+     "Drama",
+     "Crime"
+    ],
+    "directors": [
+     "Ridley Scott"
+    ],
+    "runtime": 157,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 4982
+  },
+  {
+   "name": "The Green Mile",
+   "year": 1999,
+   "uri": "https://boxd.it/2agG",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 497,
+    "title": "The Green Mile",
+    "poster": "https://image.tmdb.org/t/p/w185/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
+    "genres": [
+     "Fantasy",
+     "Drama",
+     "Crime"
+    ],
+    "directors": [
+     "Frank Darabont"
+    ],
+    "runtime": 189,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 497
+  },
+  {
+   "name": "Jackpot!",
+   "year": 2024,
+   "uri": "https://boxd.it/FnMI",
+   "rating": 2,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1094138,
+    "title": "Jackpot!",
+    "poster": "https://image.tmdb.org/t/p/w185/7vv0NTaQGOO7M5ZMerp1vMFJsby.jpg",
+    "genres": [
+     "Comedy",
+     "Action"
+    ],
+    "directors": [
+     "Paul Feig"
+    ],
+    "runtime": 107,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1094138
+  },
+  {
+   "name": "Ricky Stanicky",
+   "year": 2024,
+   "uri": "https://boxd.it/CFjo",
+   "rating": 2,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1022690,
+    "title": "Ricky Stanicky",
+    "poster": "https://image.tmdb.org/t/p/w185/oJQdLfrpl4CQsHAKIxd3DJqYTVq.jpg",
+    "genres": [
+     "Comedy"
+    ],
+    "directors": [
+     "Peter Farrelly"
+    ],
+    "runtime": 114,
+    "countries": [
+     "Australia",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1022690
+  },
+  {
+   "name": "Road House",
+   "year": 2024,
+   "uri": "https://boxd.it/cdzQ",
+   "rating": 2,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 359410,
+    "title": "Road House",
+    "poster": "https://image.tmdb.org/t/p/w185/fDEdtS4P0gJsxHDIt8dG8TR5dx1.jpg",
+    "genres": [
+     "Action",
+     "Thriller",
+     "Drama"
+    ],
+    "directors": [
+     "Doug Liman"
+    ],
+    "runtime": 121,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 359410
+  },
+  {
+   "name": "V for Vendetta",
+   "year": 2005,
+   "uri": "https://boxd.it/29Ik",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 752,
+    "title": "V for Vendetta",
+    "poster": "https://image.tmdb.org/t/p/w185/1avD1JeaRiJX5M4ahPdZPypGoGN.jpg",
+    "genres": [
+     "Action",
+     "Thriller",
+     "Science Fiction"
+    ],
+    "directors": [
+     "James McTeigue"
+    ],
+    "runtime": 132,
+    "countries": [
+     "Germany",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 752
+  },
+  {
+   "name": "Joji",
+   "year": 2021,
+   "uri": "https://boxd.it/tMgS",
+   "rating": 2.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 791779,
+    "title": "Joji",
+    "poster": "https://image.tmdb.org/t/p/w185/iXAUPTb8XNSf5B4zyUAEajz2vFu.jpg",
+    "genres": [
+     "Drama",
+     "Crime"
+    ],
+    "directors": [
+     "Dileesh Pothan"
+    ],
+    "runtime": 113,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 791779
+  },
+  {
+   "name": "Elvis",
+   "year": 2022,
+   "uri": "https://boxd.it/mK4w",
+   "rating": 2.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 614934,
+    "title": "Elvis",
+    "poster": "https://image.tmdb.org/t/p/w185/qBOKWqAFbveZ4ryjJJwbie6tXkQ.jpg",
+    "genres": [
+     "Music",
+     "History",
+     "Drama"
+    ],
+    "directors": [
+     "Baz Luhrmann"
+    ],
+    "runtime": 159,
+    "countries": [
+     "Australia",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 614934
+  },
+  {
+   "name": "C U Soon",
+   "year": 2020,
+   "uri": "https://boxd.it/rA3S",
+   "rating": 2.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 735120,
+    "title": "C U Soon",
+    "poster": "https://image.tmdb.org/t/p/w185/or5qouMAtv86TMeSgHpMGMWG4IN.jpg",
+    "genres": [
+     "Thriller",
+     "Mystery",
+     "Drama"
+    ],
+    "directors": [
+     "Mahesh Narayanan"
+    ],
+    "runtime": 98,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 735120
+  },
+  {
+   "name": "Malik",
+   "year": 2021,
+   "uri": "https://boxd.it/oLgC",
+   "rating": 3.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 665133,
+    "title": "Malik",
+    "poster": "https://image.tmdb.org/t/p/w185/kFBvlw5oiHghwqraQNhqpljsg91.jpg",
+    "genres": [
+     "Thriller",
+     "Drama",
+     "Action",
+     "Crime",
+     "Adventure"
+    ],
+    "directors": [
+     "Mahesh Narayanan"
+    ],
+    "runtime": 161,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 665133
+  },
+  {
+   "name": "A Few Good Men",
+   "year": 1992,
+   "uri": "https://boxd.it/29nw",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 881,
+    "title": "A Few Good Men",
+    "poster": "https://image.tmdb.org/t/p/w185/rLOk4z9zL1tTukIYV56P94aZXKk.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Rob Reiner"
+    ],
+    "runtime": 138,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 881
+  },
+  {
+   "name": "Air",
+   "year": 2023,
+   "uri": "https://boxd.it/Arlc",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 964980,
+    "title": "Air",
+    "poster": "https://image.tmdb.org/t/p/w185/76AKQPdH3M8cvsFR9K8JsOzVlY5.jpg",
+    "genres": [
+     "Drama",
+     "History"
+    ],
+    "directors": [
+     "Ben Affleck"
+    ],
+    "runtime": 112,
+    "countries": [
+     "United States",
+     "Hong Kong SAR China"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 964980
+  },
+  {
+   "name": "Dungeons & Dragons: Honor Among Thieves",
+   "year": 2023,
+   "uri": "https://boxd.it/hN1A",
+   "rating": 2,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 493529,
+    "title": "Dungeons & Dragons: Honor Among Thieves",
+    "poster": "https://image.tmdb.org/t/p/w185/v7UF7ypAqjsFZFdjksjQ7IUpXdn.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy",
+     "Comedy"
+    ],
+    "directors": [
+     "Jonathan Goldstein",
+     "John Francis Daley"
+    ],
+    "runtime": 134,
+    "countries": [
+     "Canada",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 493529
+  },
+  {
+   "name": "Enthada Saji",
+   "year": 2023,
+   "uri": "https://boxd.it/xJMu",
+   "rating": 1,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 893055,
+    "title": "Enthada Saji",
+    "poster": "https://image.tmdb.org/t/p/w185/76rfcWNgfdGagFnaEh9SjB2wqlK.jpg",
+    "genres": [
+     "Comedy",
+     "Fantasy",
+     "Drama"
+    ],
+    "directors": [
+     "Godfy Babu"
+    ],
+    "runtime": 123,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 893055
+  },
+  {
+   "name": "Babylon",
+   "year": 2022,
+   "uri": "https://boxd.it/mM02",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 615777,
+    "title": "Babylon",
+    "poster": "https://image.tmdb.org/t/p/w185/wjOHjWCUE0YzDiEzKv8AfqHj3ir.jpg",
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "directors": [
+     "Damien Chazelle"
+    ],
+    "runtime": 189,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 615777
+  },
+  {
+   "name": "Edge of Tomorrow",
+   "year": 2014,
+   "uri": "https://boxd.it/4pD0",
+   "rating": 3.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 137113,
+    "title": "Edge of Tomorrow",
+    "poster": "https://image.tmdb.org/t/p/w185/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg",
+    "genres": [
+     "Action",
+     "Science Fiction"
+    ],
+    "directors": [
+     "Doug Liman"
+    ],
+    "runtime": 114,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 137113
+  },
+  {
+   "name": "Once Upon a Time... in Hollywood",
+   "year": 2019,
+   "uri": "https://boxd.it/gH0O",
+   "rating": 3.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 466272,
+    "title": "Once Upon a Time in... Hollywood",
+    "poster": "https://image.tmdb.org/t/p/w185/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
+    "genres": [
+     "Comedy",
+     "Drama",
+     "Thriller"
+    ],
+    "directors": [
+     "Quentin Tarantino"
+    ],
+    "runtime": 162,
+    "countries": [
+     "China",
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 466272
+  },
+  {
+   "name": "Moneyball",
+   "year": 2011,
+   "uri": "https://boxd.it/glS",
+   "rating": 4,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 60308,
+    "title": "Moneyball",
+    "poster": "https://image.tmdb.org/t/p/w185/4yIQq1e6iOcaZ5rLDG3lZBP3j7a.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Bennett Miller"
+    ],
+    "runtime": 134,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 60308
+  },
+  {
+   "name": "The Irishman",
+   "year": 2019,
+   "uri": "https://boxd.it/dYOq",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 398978,
+    "title": "The Irishman",
+    "poster": "https://image.tmdb.org/t/p/w185/mbm8k3GFhXS0ROd9AD1gqYbIFbM.jpg",
+    "genres": [
+     "Crime",
+     "Drama",
+     "History"
+    ],
+    "directors": [
+     "Martin Scorsese"
+    ],
+    "runtime": 209,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 398978
+  },
+  {
+   "name": "Hamilton",
+   "year": 2020,
+   "uri": "https://boxd.it/kmvE",
+   "rating": 5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 723212,
+    "title": "Hamilton: History Has Its Eyes On You",
+    "poster": "https://image.tmdb.org/t/p/w185/khGZJ70XgR9lU8LvnBvUOaw8lZk.jpg",
+    "genres": [
+     "Documentary"
+    ],
+    "directors": [
+     "Thomas Kail"
+    ],
+    "runtime": 46,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 723212
+  },
+  {
+   "name": "Harry Potter and the Prisoner of Azkaban",
+   "year": 2004,
+   "uri": "https://boxd.it/29Qy",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 673,
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "poster": "https://image.tmdb.org/t/p/w185/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "Alfonso Cuarón"
+    ],
+    "runtime": 141,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 673
+  },
+  {
+   "name": "Harry Potter and the Philosopher's Stone",
+   "year": 2001,
+   "uri": "https://boxd.it/29QS",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 671,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "poster": "https://image.tmdb.org/t/p/w185/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "Chris Columbus"
+    ],
+    "runtime": 152,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 671
+  },
+  {
+   "name": "Harry Potter and the Goblet of Fire",
+   "year": 2005,
+   "uri": "https://boxd.it/29Qo",
+   "rating": 2,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 674,
+    "title": "Harry Potter and the Goblet of Fire",
+    "poster": "https://image.tmdb.org/t/p/w185/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "Mike Newell"
+    ],
+    "runtime": 157,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 674
+  },
+  {
+   "name": "Harry Potter and the Chamber of Secrets",
+   "year": 2002,
+   "uri": "https://boxd.it/29QI",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 672,
+    "title": "Harry Potter and the Chamber of Secrets",
+    "poster": "https://image.tmdb.org/t/p/w185/sdEOH0992YZ0QSxgXNIGLq1ToUi.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "Chris Columbus"
+    ],
+    "runtime": 161,
+    "countries": [
+     "United Kingdom",
+     "United States",
+     "Germany"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 672
+  },
+  {
+   "name": "Harry Potter and the Deathly Hallows: Part 2",
+   "year": 2011,
+   "uri": "https://boxd.it/1RYk",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 12445,
+    "title": "Harry Potter and the Deathly Hallows: Part 2",
+    "poster": "https://image.tmdb.org/t/p/w185/c54HpQmuwXjHq2C9wmoACjxoom3.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "David Yates"
+    ],
+    "runtime": 130,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 12445
+  },
+  {
+   "name": "Harry Potter and the Order of the Phoenix",
+   "year": 2007,
+   "uri": "https://boxd.it/29Qe",
+   "rating": 2.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 675,
+    "title": "Harry Potter and the Order of the Phoenix",
+    "poster": "https://image.tmdb.org/t/p/w185/5aOyriWkPec0zUDxmHFP9qMmBaj.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "David Yates"
+    ],
+    "runtime": 138,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 675
+  },
+  {
+   "name": "Harry Potter and the Half-Blood Prince",
+   "year": 2009,
+   "uri": "https://boxd.it/29FU",
+   "rating": 2,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 767,
+    "title": "Harry Potter and the Half-Blood Prince",
+    "poster": "https://image.tmdb.org/t/p/w185/z7uo9zmQdQwU5ZJHFpv2Upl30i1.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "David Yates"
+    ],
+    "runtime": 153,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 767
+  },
+  {
+   "name": "Harry Potter and the Deathly Hallows: Part 1",
+   "year": 2010,
+   "uri": "https://boxd.it/1RYu",
+   "rating": 3,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 12444,
+    "title": "Harry Potter and the Deathly Hallows: Part 1",
+    "poster": "https://image.tmdb.org/t/p/w185/iGoXIpQb7Pot00EEdwpwPajheZ5.jpg",
+    "genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "David Yates"
+    ],
+    "runtime": 146,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 12444
+  },
+  {
+   "name": "tick, tick... BOOM!",
+   "year": 2021,
+   "uri": "https://boxd.it/jz2e",
+   "rating": 3.5,
+   "logged": "2025-02-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 537116,
+    "title": "tick, tick... BOOM!",
+    "poster": "https://image.tmdb.org/t/p/w185/DPmfcuR8fh8ROYXgdjrAjSGA0o.jpg",
+    "genres": [
+     "Drama",
+     "Music"
+    ],
+    "directors": [
+     "Lin-Manuel Miranda"
+    ],
+    "runtime": 120,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 537116
+  },
+  {
+   "name": "The Super Mario Bros. Movie",
+   "year": 2023,
+   "uri": "https://boxd.it/i8C8",
+   "rating": 2,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 502356,
+    "title": "The Super Mario Bros. Movie",
+    "poster": "https://image.tmdb.org/t/p/w185/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg",
+    "genres": [
+     "Family",
+     "Comedy",
+     "Adventure",
+     "Fantasy",
+     "Animation"
+    ],
+    "directors": [
+     "Aaron Horvath",
+     "Michael Jelenic"
+    ],
+    "runtime": 93,
+    "countries": [
+     "Japan",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 502356
+  },
+  {
+   "name": "Finding Nemo",
+   "year": 2003,
+   "uri": "https://boxd.it/72i",
+   "rating": 4,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 12,
+    "title": "Finding Nemo",
+    "poster": "https://image.tmdb.org/t/p/w185/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
+    "genres": [
+     "Animation",
+     "Family",
+     "Adventure"
+    ],
+    "directors": [
+     "Andrew Stanton"
+    ],
+    "runtime": 100,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 12
+  },
+  {
+   "name": "A Star Is Born",
+   "year": 2018,
+   "uri": "https://boxd.it/aXgc",
+   "rating": 3.5,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 332562,
+    "title": "A Star Is Born",
+    "poster": "https://image.tmdb.org/t/p/w185/wrFpXMNBRj2PBiN4Z5kix51XaIZ.jpg",
+    "genres": [
+     "Music",
+     "Drama",
+     "Romance"
+    ],
+    "directors": [
+     "Bradley Cooper"
+    ],
+    "runtime": 136,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 332562
+  },
+  {
+   "name": "The Queen's Gambit",
+   "year": 2020,
+   "uri": "https://boxd.it/s1Ym",
+   "rating": 4.5,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 784047,
+    "title": "Creating The Queen's Gambit",
+    "poster": "https://image.tmdb.org/t/p/w185/gKxPyeItCrOscP8On4y5sG3WY9A.jpg",
+    "genres": [
+     "Documentary"
+    ],
+    "directors": [],
+    "runtime": 14,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 784047
+  },
+  {
+   "name": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+   "year": 2020,
+   "uri": "https://boxd.it/nyLU",
+   "rating": 4.5,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 635302,
+    "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+    "poster": "https://image.tmdb.org/t/p/w185/h8Rb9gBr48ODIwYUttZNYeMWeUU.jpg",
+    "genres": [
+     "Animation",
+     "Action",
+     "Fantasy"
+    ],
+    "directors": [
+     "Haruo Sotozaki"
+    ],
+    "runtime": 117,
+    "countries": [
+     "Japan"
+    ],
+    "language": "ja"
+   },
+   "tmdbId": 635302
+  },
+  {
+   "name": "Demon Slayer: Kimetsu no Yaiba",
+   "year": 2019,
+   "uri": "https://boxd.it/pKsE",
+   "rating": 4.5,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 820232,
+    "title": "Demon Slayer: Kimetsu no Yaiba - Sibling's Bond",
+    "poster": "https://image.tmdb.org/t/p/w185/vJUDoYNNKvBqbEPUskgvzPXGEFz.jpg",
+    "genres": [
+     "Animation",
+     "Action",
+     "Fantasy",
+     "Adventure"
+    ],
+    "directors": [
+     "Haruo Sotozaki"
+    ],
+    "runtime": 105,
+    "countries": [
+     "Japan"
+    ],
+    "language": "ja"
+   },
+   "tmdbId": 820232
+  },
+  {
+   "name": "Demon Slayer: Kimetsu no Yaiba -To the Hashira Training-",
+   "year": 2024,
+   "uri": "https://boxd.it/K9qI",
+   "rating": 4,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1216221,
+    "title": "Demon Slayer: Kimetsu no Yaiba -To the Hashira Training-",
+    "poster": "https://image.tmdb.org/t/p/w185/3daOEMQCOGU2n9EbUC0PICnUCek.jpg",
+    "genres": [
+     "Action",
+     "Animation",
+     "Fantasy",
+     "Adventure"
+    ],
+    "directors": [
+     "Haruo Sotozaki"
+    ],
+    "runtime": 103,
+    "countries": [
+     "Japan"
+    ],
+    "language": "ja"
+   },
+   "tmdbId": 1216221
+  },
+  {
+   "name": "Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-",
+   "year": 2023,
+   "uri": "https://boxd.it/EnHw",
+   "rating": 4,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1067282,
+    "title": "Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-",
+    "poster": "https://image.tmdb.org/t/p/w185/hEhGrcST85vMd63PBDgPBqih2tR.jpg",
+    "genres": [
+     "Animation",
+     "Action",
+     "Fantasy"
+    ],
+    "directors": [
+     "Haruo Sotozaki"
+    ],
+    "runtime": 115,
+    "countries": [
+     "Japan"
+    ],
+    "language": "ja"
+   },
+   "tmdbId": 1067282
+  },
+  {
+   "name": "Demon Slayer: Kimetsu no Yaiba - Sibling's Bond",
+   "year": 2019,
+   "uri": "https://boxd.it/uTTa",
+   "rating": 4,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 820232,
+    "title": "Demon Slayer: Kimetsu no Yaiba - Sibling's Bond",
+    "poster": "https://image.tmdb.org/t/p/w185/vJUDoYNNKvBqbEPUskgvzPXGEFz.jpg",
+    "genres": [
+     "Animation",
+     "Action",
+     "Fantasy",
+     "Adventure"
+    ],
+    "directors": [
+     "Haruo Sotozaki"
+    ],
+    "runtime": 105,
+    "countries": [
+     "Japan"
+    ],
+    "language": "ja"
+   },
+   "tmdbId": 820232
+  },
+  {
+   "name": "Challengers",
+   "year": 2024,
+   "uri": "https://boxd.it/zld0",
+   "rating": 2.5,
+   "logged": "2025-03-11",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 937287,
+    "title": "Challengers",
+    "poster": "https://image.tmdb.org/t/p/w185/H6vke7zGiuLsz4v4RPeReb9rsv.jpg",
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "directors": [
+     "Luca Guadagnino"
+    ],
+    "runtime": 132,
+    "countries": [
+     "Italy",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 937287
+  },
+  {
+   "name": "Moana 2",
+   "year": 2024,
+   "uri": "https://boxd.it/LcjW",
+   "rating": 3,
+   "logged": "2025-03-19",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1241982,
+    "title": "Moana 2",
+    "poster": "https://image.tmdb.org/t/p/w185/aLVkiINlIeCkcZIzb7XHzPYgO6L.jpg",
+    "genres": [
+     "Adventure",
+     "Animation",
+     "Comedy",
+     "Family",
+     "Fantasy"
+    ],
+    "directors": [
+     "David G. Derrick Jr.",
+     "Jason Hand",
+     "Dana Ledoux Miller"
+    ],
+    "runtime": 100,
+    "countries": [
+     "Canada",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1241982
+  },
+  {
+   "name": "Moana",
+   "year": 2016,
+   "uri": "https://boxd.it/8tfY",
+   "rating": 4,
+   "logged": "2025-03-19",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 277834,
+    "title": "Moana",
+    "poster": "https://image.tmdb.org/t/p/w185/m5MDZOIFEFlxGiLuAzWzFSsWcye.jpg",
+    "genres": [
+     "Adventure",
+     "Comedy",
+     "Family",
+     "Animation"
+    ],
+    "directors": [
+     "John Musker",
+     "Ron Clements"
+    ],
+    "runtime": 107,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 277834
+  },
+  {
+   "name": "Hunger",
+   "year": 2023,
+   "uri": "https://boxd.it/ExzM",
+   "rating": 2,
+   "logged": "2025-03-19",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 695721,
+    "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+    "poster": "https://image.tmdb.org/t/p/w185/mBaXZ95R2OxueZhvQbcEWy2DqyO.jpg",
+    "genres": [
+     "Science Fiction",
+     "Action",
+     "Adventure"
+    ],
+    "directors": [
+     "Francis Lawrence"
+    ],
+    "runtime": 157,
+    "countries": [
+     "Germany",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 695721
+  },
+  {
+   "name": "Argo",
+   "year": 2012,
+   "uri": "https://boxd.it/2czU",
+   "rating": 3,
+   "logged": "2025-03-23",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 68734,
+    "title": "Argo",
+    "poster": "https://image.tmdb.org/t/p/w185/m5gPWFZFIp4UJFABgWyLkbXv8GX.jpg",
+    "genres": [
+     "Drama",
+     "Thriller"
+    ],
+    "directors": [
+     "Ben Affleck"
+    ],
+    "runtime": 120,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 68734
+  },
+  {
+   "name": "Puss in Boots: The Last Wish",
+   "year": 2022,
+   "uri": "https://boxd.it/aaie",
+   "rating": 4.5,
+   "logged": "2025-03-23",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 315162,
+    "title": "Puss in Boots: The Last Wish",
+    "poster": "https://image.tmdb.org/t/p/w185/kuf6dutpsT0vSVehic3EZIqkOBt.jpg",
+    "genres": [
+     "Animation",
+     "Adventure",
+     "Fantasy",
+     "Comedy",
+     "Family"
+    ],
+    "directors": [
+     "Joel Crawford"
+    ],
+    "runtime": 103,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 315162
+  },
+  {
+   "name": "Draft Day",
+   "year": 2014,
+   "uri": "https://boxd.it/61XO",
+   "rating": 3.5,
+   "logged": "2025-03-24",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 200505,
+    "title": "Draft Day",
+    "poster": "https://image.tmdb.org/t/p/w185/bnl2ocjS1io4UCPhjoFuPKmJ9bf.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Ivan Reitman"
+    ],
+    "runtime": 110,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 200505
+  },
+  {
+   "name": "Lucifer",
+   "year": 2019,
+   "uri": "https://boxd.it/kHxw",
+   "rating": 3.5,
+   "logged": "2025-03-30",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 564701,
+    "title": "Lucifer",
+    "poster": "https://image.tmdb.org/t/p/w185/fXgY2RCzoIJPhPDoyKRjaaqjIZs.jpg",
+    "genres": [
+     "Action",
+     "Drama",
+     "Thriller"
+    ],
+    "directors": [
+     "Prithviraj Sukumaran"
+    ],
+    "runtime": 174,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 564701
+  },
+  {
+   "name": "Kapoor & Sons",
+   "year": 2016,
+   "uri": "https://boxd.it/cZDm",
+   "rating": 3,
+   "logged": "2025-04-08",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 374173,
+    "title": "Kapoor & Sons",
+    "poster": "https://image.tmdb.org/t/p/w185/oPdcOInH8TqR5udDTDPiDuLSN90.jpg",
+    "genres": [
+     "Drama",
+     "Romance",
+     "Comedy",
+     "Family"
+    ],
+    "directors": [
+     "Shakun Batra"
+    ],
+    "runtime": 137,
+    "countries": [
+     "India"
+    ],
+    "language": "hi"
+   },
+   "tmdbId": 374173
+  },
+  {
+   "name": "Glass Onion",
+   "year": 2022,
+   "uri": "https://boxd.it/oCkK",
+   "rating": 2.5,
+   "logged": "2025-04-13",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 661374,
+    "title": "Glass Onion: A Knives Out Mystery",
+    "poster": "https://image.tmdb.org/t/p/w185/vDGr1YdrlfbU9wxTOdpf3zChmv9.jpg",
+    "genres": [
+     "Comedy",
+     "Crime",
+     "Mystery"
+    ],
+    "directors": [
+     "Rian Johnson"
+    ],
+    "runtime": 140,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 661374
+  },
+  {
+   "name": "Knives Out",
+   "year": 2019,
+   "uri": "https://boxd.it/jWEA",
+   "rating": 3,
+   "logged": "2025-04-13",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 546554,
+    "title": "Knives Out",
+    "poster": "https://image.tmdb.org/t/p/w185/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
+    "genres": [
+     "Comedy",
+     "Crime",
+     "Mystery"
+    ],
+    "directors": [
+     "Rian Johnson"
+    ],
+    "runtime": 131,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 546554
+  },
+  {
+   "name": "Dune: Part Two",
+   "year": 2024,
+   "uri": "https://boxd.it/pUfA",
+   "rating": 4,
+   "logged": "2025-04-13",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 693134,
+    "title": "Dune: Part Two",
+    "poster": "https://image.tmdb.org/t/p/w185/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "genres": [
+     "Science Fiction",
+     "Adventure"
+    ],
+    "directors": [
+     "Denis Villeneuve"
+    ],
+    "runtime": 167,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 693134
+  },
+  {
+   "name": "Tangled",
+   "year": 2010,
+   "uri": "https://boxd.it/15gO",
+   "rating": 4,
+   "logged": "2025-04-13",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 38757,
+    "title": "Tangled",
+    "poster": "https://image.tmdb.org/t/p/w185/ym7Kst6a4uodryxqbGOxmewF235.jpg",
+    "genres": [
+     "Animation",
+     "Family",
+     "Adventure"
+    ],
+    "directors": [
+     "Nathan Greno",
+     "Byron Howard"
+    ],
+    "runtime": 100,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 38757
+  },
+  {
+   "name": "Top Gun: Maverick",
+   "year": 2022,
+   "uri": "https://boxd.it/cjr4",
+   "rating": 4,
+   "logged": "2025-04-13",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 361743,
+    "title": "Top Gun: Maverick",
+    "poster": "https://image.tmdb.org/t/p/w185/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg",
+    "genres": [
+     "Action",
+     "Drama"
+    ],
+    "directors": [
+     "Joseph Kosinski"
+    ],
+    "runtime": 131,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 361743
+  },
+  {
+   "name": "Borderlands",
+   "year": 2024,
+   "uri": "https://boxd.it/cDme",
+   "rating": 2,
+   "logged": "2025-04-14",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 365177,
+    "title": "Borderlands",
+    "poster": "https://image.tmdb.org/t/p/w185/4JGoZu1ZKFpMJTWAP35PCfkMgu8.jpg",
+    "genres": [
+     "Action",
+     "Science Fiction",
+     "Comedy"
+    ],
+    "directors": [
+     "Eli Roth"
+    ],
+    "runtime": 101,
+    "countries": [
+     "United States",
+     "Luxembourg"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 365177
+  },
+  {
+   "name": "Master",
+   "year": 2021,
+   "uri": "https://boxd.it/nbII",
+   "rating": 3,
+   "logged": "2025-04-21",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 626392,
+    "title": "Master",
+    "poster": "https://image.tmdb.org/t/p/w185/wjbOlovDadOdPKkSAMohLCjbIsc.jpg",
+    "genres": [
+     "Action",
+     "Drama"
+    ],
+    "directors": [
+     "Lokesh Kanagaraj"
+    ],
+    "runtime": 179,
+    "countries": [
+     "India"
+    ],
+    "language": "ta"
+   },
+   "tmdbId": 626392
+  },
+  {
+   "name": "How to Make Millions Before Grandma Dies",
+   "year": 2024,
+   "uri": "https://boxd.it/FLa4",
+   "rating": 4.5,
+   "logged": "2025-04-22",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1103621,
+    "title": "How to Make Millions Before Grandma Dies",
+    "poster": "https://image.tmdb.org/t/p/w185/9Xa0Grd2jq2lM2gqcoTB4F9TjMd.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Pat Boonnitipat"
+    ],
+    "runtime": 126,
+    "countries": [
+     "Thailand"
+    ],
+    "language": "th"
+   },
+   "tmdbId": 1103621
+  },
+  {
+   "name": "The Intern",
+   "year": 2015,
+   "uri": "https://boxd.it/7AOE",
+   "rating": 3.5,
+   "logged": "2025-04-26",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 257211,
+    "title": "The Intern",
+    "poster": "https://image.tmdb.org/t/p/w185/rdWkIocdGPEPn9no4wKwQ9LmlY.jpg",
+    "genres": [
+     "Comedy"
+    ],
+    "directors": [
+     "Nancy Meyers"
+    ],
+    "runtime": 121,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 257211
+  },
+  {
+   "name": "Jailer",
+   "year": 2023,
+   "uri": "https://boxd.it/zkA8",
+   "rating": 2.5,
+   "logged": "2025-05-04",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 937020,
+    "title": "Jailer",
+    "poster": "https://image.tmdb.org/t/p/w185/pTmMxAHqX4vsIDE6HPPxOR0Q6TN.jpg",
+    "genres": [
+     "Action",
+     "Comedy"
+    ],
+    "directors": [
+     "Nelson"
+    ],
+    "runtime": 165,
+    "countries": [
+     "India"
+    ],
+    "language": "ta"
+   },
+   "tmdbId": 937020
+  },
+  {
+   "name": "Conclave",
+   "year": 2024,
+   "uri": "https://boxd.it/AO8q",
+   "rating": 4,
+   "logged": "2025-05-18",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 974576,
+    "title": "Conclave",
+    "poster": "https://image.tmdb.org/t/p/w185/m5x8D0bZ3eKqIVWZ5y7TnZ2oTVg.jpg",
+    "genres": [
+     "Drama",
+     "Thriller"
+    ],
+    "directors": [
+     "Edward Berger"
+    ],
+    "runtime": 120,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 974576
+  },
+  {
+   "name": "Tag",
+   "year": 2018,
+   "uri": "https://boxd.it/gh7Y",
+   "rating": 2,
+   "logged": "2025-05-18",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 455980,
+    "title": "Tag",
+    "poster": "https://image.tmdb.org/t/p/w185/eXXpuW2xaq5Aen9N5prFlARVIvr.jpg",
+    "genres": [
+     "Comedy",
+     "Action"
+    ],
+    "directors": [
+     "Jeff Tomsic"
+    ],
+    "runtime": 101,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 455980
+  },
+  {
+   "name": "Hustle",
+   "year": 2022,
+   "uri": "https://boxd.it/qpig",
+   "rating": 3,
+   "logged": "2025-05-18",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 705861,
+    "title": "Hustle",
+    "poster": "https://image.tmdb.org/t/p/w185/xWic7kPq13oRxYjbGLApXCnc7pz.jpg",
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "directors": [
+     "Jeremiah Zagar"
+    ],
+    "runtime": 117,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 705861
+  },
+  {
+   "name": "Gran Turismo",
+   "year": 2023,
+   "uri": "https://boxd.it/B2lS",
+   "rating": 2.5,
+   "logged": "2025-06-08",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 980489,
+    "title": "Gran Turismo",
+    "poster": "https://image.tmdb.org/t/p/w185/51tqzRtKMMZEYUpSYkrUE7v9ehm.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Neill Blomkamp"
+    ],
+    "runtime": 135,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 980489
+  },
+  {
+   "name": "Superman",
+   "year": 2025,
+   "uri": "https://boxd.it/E9IU",
+   "rating": 3.5,
+   "logged": "2025-07-31",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1061474,
+    "title": "Superman",
+    "poster": "https://image.tmdb.org/t/p/w185/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+    "genres": [
+     "Science Fiction",
+     "Adventure",
+     "Action"
+    ],
+    "directors": [
+     "James Gunn"
+    ],
+    "runtime": 130,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1061474
+  },
+  {
+   "name": "Pulp Fiction",
+   "year": 1994,
+   "uri": "https://boxd.it/29Pq",
+   "rating": 4,
+   "logged": "2025-08-16",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 680,
+    "title": "Pulp Fiction",
+    "poster": "https://image.tmdb.org/t/p/w185/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+    "genres": [
+     "Thriller",
+     "Crime",
+     "Comedy"
+    ],
+    "directors": [
+     "Quentin Tarantino"
+    ],
+    "runtime": 154,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 680
+  },
+  {
+   "name": "BlackBerry",
+   "year": 2023,
+   "uri": "https://boxd.it/CoVK",
+   "rating": 2.5,
+   "logged": "2025-08-23",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1016084,
+    "title": "BlackBerry",
+    "poster": "https://image.tmdb.org/t/p/w185/nQSvHZDuMlrZdm7ooMo8gb4CXhW.jpg",
+    "genres": [
+     "Comedy",
+     "Drama",
+     "History"
+    ],
+    "directors": [
+     "Matt Johnson"
+    ],
+    "runtime": 120,
+    "countries": [
+     "Canada",
+     "United States",
+     "Finland"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1016084
+  },
+  {
+   "name": "Happy Gilmore",
+   "year": 1996,
+   "uri": "https://boxd.it/1Yey",
+   "rating": 3,
+   "logged": "2025-08-25",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 9614,
+    "title": "Happy Gilmore",
+    "poster": "https://image.tmdb.org/t/p/w185/4RnCeRzvI1xk5tuNWjpDKzSnJDk.jpg",
+    "genres": [
+     "Comedy"
+    ],
+    "directors": [
+     "Dennis Dugan"
+    ],
+    "runtime": 92,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 9614
+  },
+  {
+   "name": "KPop Demon Hunters",
+   "year": 2025,
+   "uri": "https://boxd.it/ufwK",
+   "rating": 4.5,
+   "logged": "2025-08-25",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 803796,
+    "title": "KPop Demon Hunters",
+    "poster": "https://image.tmdb.org/t/p/w185/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg",
+    "genres": [
+     "Fantasy",
+     "Music",
+     "Comedy",
+     "Animation"
+    ],
+    "directors": [
+     "Chris Appelhans",
+     "Maggie Kang"
+    ],
+    "runtime": 96,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 803796
+  },
+  {
+   "name": "The Terminal",
+   "year": 2004,
+   "uri": "https://boxd.it/2a2O",
+   "rating": 3.5,
+   "logged": "2025-08-30",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 594,
+    "title": "The Terminal",
+    "poster": "https://image.tmdb.org/t/p/w185/cPB3ZMM4UdsSAhNdS4c7ps5nypY.jpg",
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "directors": [
+     "Steven Spielberg"
+    ],
+    "runtime": 128,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 594
+  },
+  {
+   "name": "American Made",
+   "year": 2017,
+   "uri": "https://boxd.it/bb66",
+   "rating": 3,
+   "logged": "2025-08-30",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 337170,
+    "title": "American Made",
+    "poster": "https://image.tmdb.org/t/p/w185/23ILgoPSO5ShKcTZOuiTVfqFAUB.jpg",
+    "genres": [
+     "Comedy",
+     "Crime",
+     "Drama"
+    ],
+    "directors": [
+     "Doug Liman"
+    ],
+    "runtime": 115,
+    "countries": [
+     "United States",
+     "Luxembourg"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 337170
+  },
+  {
+   "name": "The Internship",
+   "year": 2013,
+   "uri": "https://boxd.it/3SWS",
+   "rating": 3,
+   "logged": "2025-09-10",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 116741,
+    "title": "The Internship",
+    "poster": "https://image.tmdb.org/t/p/w185/hIh3ZgsZ31nbUAGn5SKIZGKiKCX.jpg",
+    "genres": [
+     "Comedy"
+    ],
+    "directors": [
+     "Shawn Levy"
+    ],
+    "runtime": 119,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 116741
+  },
+  {
+   "name": "Manichitrathazhu",
+   "year": 1993,
+   "uri": "https://boxd.it/2Yeg",
+   "rating": 4,
+   "logged": "2025-11-03",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 84368,
+    "title": "Manichitrathazhu",
+    "poster": "https://image.tmdb.org/t/p/w185/5YccrqvJFTfAVyEZp08I3fLx15y.jpg",
+    "genres": [
+     "Horror",
+     "Comedy",
+     "Mystery"
+    ],
+    "directors": [
+     "Fazil"
+    ],
+    "runtime": 169,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 84368
+  },
+  {
+   "name": "Chernobyl",
+   "year": 2019,
+   "uri": "https://boxd.it/mkbG",
+   "rating": 4.5,
+   "logged": "2025-11-03",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 608558,
+    "title": "Mother of Chernobyl",
+    "poster": "https://image.tmdb.org/t/p/w185/1lAxvdtv8lAlDgUnMikkh6bmZ8b.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Alexander Shuryepov"
+    ],
+    "runtime": 29,
+    "countries": [
+     "United States"
+    ],
+    "language": "ru"
+   },
+   "tmdbId": 608558
+  },
+  {
+   "name": "Barbie",
+   "year": 2023,
+   "uri": "https://boxd.it/bCLK",
+   "rating": 3.5,
+   "logged": "2026-01-26",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 346698,
+    "title": "Barbie",
+    "poster": "https://image.tmdb.org/t/p/w185/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
+    "genres": [
+     "Comedy",
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "Greta Gerwig"
+    ],
+    "runtime": 114,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 346698
+  },
+  {
+   "name": "Vaazha",
+   "year": 2024,
+   "uri": "https://boxd.it/J7TG",
+   "rating": 3.5,
+   "logged": "2026-04-08",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1189518,
+    "title": "Vaazha",
+    "poster": "https://image.tmdb.org/t/p/w185/6SFL0Z5x4FQTNYoDCp6SbbyydQm.jpg",
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "directors": [
+     "Anand Menen"
+    ],
+    "runtime": 125,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 1189518
+  },
+  {
+   "name": "Bad Boys: Ride or Die",
+   "year": 2024,
+   "uri": "https://boxd.it/l3Ki",
+   "rating": 2.5,
+   "logged": "2026-04-09",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 573435,
+    "title": "Bad Boys: Ride or Die",
+    "poster": "https://image.tmdb.org/t/p/w185/oGythE98MYleE6mZlGs5oBGkux1.jpg",
+    "genres": [
+     "Action",
+     "Comedy",
+     "Crime"
+    ],
+    "directors": [
+     "Adil El Arbi",
+     "Bilall Fallah"
+    ],
+    "runtime": 116,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 573435
+  },
+  {
+   "name": "War Machine",
+   "year": 2026,
+   "uri": "https://boxd.it/MePC",
+   "rating": 3,
+   "logged": "2026-04-09",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1265609,
+    "title": "War Machine",
+    "poster": "https://image.tmdb.org/t/p/w185/rFhKkXhk7ClU03jQ5rHIApJDwev.jpg",
+    "genres": [
+     "Action",
+     "Science Fiction",
+     "Thriller"
+    ],
+    "directors": [
+     "Patrick Hughes"
+    ],
+    "runtime": 110,
+    "countries": [
+     "Australia",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1265609
+  },
+  {
+   "name": "The Greatest Showman",
+   "year": 2017,
+   "uri": "https://boxd.it/acjI",
+   "rating": 4,
+   "logged": "2026-04-12",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 316029,
+    "title": "The Greatest Showman",
+    "poster": "https://image.tmdb.org/t/p/w185/b9CeobiihCx1uG1tpw8hXmpi7nm.jpg",
+    "genres": [
+     "Drama"
+    ],
+    "directors": [
+     "Michael Gracey"
+    ],
+    "runtime": 105,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 316029
+  },
+  {
+   "name": "Premam",
+   "year": 2015,
+   "uri": "https://boxd.it/bod0",
+   "rating": 4,
+   "logged": "2026-04-13",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 341895,
+    "title": "Premam",
+    "poster": "https://image.tmdb.org/t/p/w185/wfMgsfDrtouYOM6MbrkHtU96Xij.jpg",
+    "genres": [
+     "Comedy",
+     "Romance"
+    ],
+    "directors": [
+     "Alphonse Puthren"
+    ],
+    "runtime": 157,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 341895
+  },
+  {
+   "name": "Coolie",
+   "year": 2025,
+   "uri": "https://boxd.it/HDVK",
+   "rating": 2,
+   "logged": "2026-04-17",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1153399,
+    "title": "Coolie",
+    "poster": "https://image.tmdb.org/t/p/w185/kr36awqmziEI5mfUElsHB0pj9zP.jpg",
+    "genres": [
+     "Action",
+     "Thriller",
+     "Crime"
+    ],
+    "directors": [
+     "Lokesh Kanagaraj"
+    ],
+    "runtime": 170,
+    "countries": [
+     "India"
+    ],
+    "language": "ta"
+   },
+   "tmdbId": 1153399
+  },
+  {
+   "name": "Darbar",
+   "year": 2020,
+   "uri": "https://boxd.it/lT1O",
+   "rating": 2,
+   "logged": "2026-04-18",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 594139,
+    "title": "Darbar",
+    "poster": "https://image.tmdb.org/t/p/w185/39kVh9CWrY8cE6rIzRqwo6Dn1cZ.jpg",
+    "genres": [
+     "Action",
+     "Drama",
+     "Thriller"
+    ],
+    "directors": [
+     "A. R. Murugadoss"
+    ],
+    "runtime": 159,
+    "countries": [
+     "India"
+    ],
+    "language": "ta"
+   },
+   "tmdbId": 594139
+  },
+  {
+   "name": "The Two Popes",
+   "year": 2019,
+   "uri": "https://boxd.it/k8Xk",
+   "rating": 3.5,
+   "logged": "2026-04-18",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 551332,
+    "title": "The Two Popes",
+    "poster": "https://image.tmdb.org/t/p/w185/4d4mTSfDIFIbUbMLUfaKodvxYXA.jpg",
+    "genres": [
+     "Drama",
+     "History"
+    ],
+    "directors": [
+     "Fernando Meirelles"
+    ],
+    "runtime": 125,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 551332
+  },
+  {
+   "name": "Happy Patel: Khatarnak Jasoos",
+   "year": 2026,
+   "uri": "https://boxd.it/MW04",
+   "rating": 3,
+   "logged": "2026-04-19",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1282440,
+    "title": "Happy Patel: Khatarnak Jasoos",
+    "poster": "https://image.tmdb.org/t/p/w185/vsCkxiY2c26C6y4RyTVkpdXIfCW.jpg",
+    "genres": [
+     "Comedy",
+     "Action",
+     "Romance"
+    ],
+    "directors": [
+     "Vir Das",
+     "Kavi Shastri"
+    ],
+    "runtime": 122,
+    "countries": [
+     "India"
+    ],
+    "language": "hi"
+   },
+   "tmdbId": 1282440
+  },
+  {
+   "name": "The Grand Budapest Hotel",
+   "year": 2014,
+   "uri": "https://boxd.it/3ZqO",
+   "rating": 4,
+   "logged": "2026-04-19",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 120467,
+    "title": "The Grand Budapest Hotel",
+    "poster": "https://image.tmdb.org/t/p/w185/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "directors": [
+     "Wes Anderson"
+    ],
+    "runtime": 100,
+    "countries": [
+     "United States",
+     "Germany"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 120467
+  },
+  {
+   "name": "Sinners",
+   "year": 2025,
+   "uri": "https://boxd.it/KQMM",
+   "rating": 4,
+   "logged": "2026-05-04",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1233413,
+    "title": "Sinners",
+    "poster": "https://image.tmdb.org/t/p/w185/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+    "genres": [
+     "Horror",
+     "Action",
+     "Thriller"
+    ],
+    "directors": [
+     "Ryan Coogler"
+    ],
+    "runtime": 138,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1233413
+  },
+  {
+   "name": "Frieren: Beyond Journey's End",
+   "year": 2023,
+   "uri": "https://boxd.it/MbNo",
+   "rating": 5,
+   "logged": "2026-06-12",
+   "watched": null,
+   "rewatch": false,
+   "liked": false,
+   "tmdb": null,
+   "tmdbMissing": true
+  },
+  {
+   "name": "Project Hail Mary",
+   "year": 2026,
+   "uri": "https://boxd.it/pEeQ",
+   "rating": 4.5,
+   "logged": "2026-07-31",
+   "watched": "2026-07-31",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 687163,
+    "title": "Project Hail Mary",
+    "poster": "https://image.tmdb.org/t/p/w185/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+    "genres": [
+     "Science Fiction",
+     "Adventure"
+    ],
+    "directors": [
+     "Phil Lord",
+     "Christopher Miller"
+    ],
+    "runtime": 157,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 687163
+  },
+  {
+   "name": "Minnal Murali",
+   "year": 2021,
+   "uri": "https://boxd.it/osLw",
+   "rating": 3.5,
+   "logged": "2026-08-04",
+   "watched": "2026-08-03",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 657644,
+    "title": "Minnal Murali",
+    "poster": "https://image.tmdb.org/t/p/w185/efetKFDyptrRpoHBb103Tg3Auw5.jpg",
+    "genres": [
+     "Action",
+     "Comedy",
+     "Fantasy"
+    ],
+    "directors": [
+     "Basil Joseph"
+    ],
+    "runtime": 158,
+    "countries": [
+     "India"
+    ],
+    "language": "ml"
+   },
+   "tmdbId": 657644
+  },
+  {
+   "name": "The Odyssey",
+   "year": 2026,
+   "uri": "https://boxd.it/QFQU",
+   "rating": 4.5,
+   "logged": "2026-08-13",
+   "watched": "2026-08-11",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1368337,
+    "title": "The Odyssey",
+    "poster": "https://image.tmdb.org/t/p/w185/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+    "genres": [
+     "Adventure",
+     "Action",
+     "Fantasy"
+    ],
+    "directors": [
+     "Christopher Nolan"
+    ],
+    "runtime": 173,
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1368337
+  },
+  {
+   "name": "The End of Oak Street",
+   "year": 2026,
+   "uri": "https://boxd.it/FF9a",
+   "rating": 3,
+   "logged": "2026-09-01",
+   "watched": "2026-08-31",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1101383,
+    "title": "The End of Oak Street",
+    "poster": "https://image.tmdb.org/t/p/w185/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg",
+    "genres": [
+     "Science Fiction",
+     "Mystery",
+     "Thriller"
+    ],
+    "directors": [
+     "David Robert Mitchell"
+    ],
+    "runtime": 100,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1101383
+  },
+  {
+   "name": "Wildwood",
+   "year": 2026,
+   "uri": "https://boxd.it/tLD2",
+   "rating": 5,
+   "logged": "2026-11-06",
+   "watched": "2026-11-05",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 791523,
+    "title": "Wildwood",
+    "poster": "https://image.tmdb.org/t/p/w185/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+    "genres": [
+     "Animation",
+     "Adventure",
+     "Fantasy"
+    ],
+    "directors": [
+     "Travis Knight"
+    ],
+    "runtime": 132,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 791523
+  },
+  {
+   "name": "You Can See Everything",
+   "year": 2026,
+   "uri": "https://boxd.it/16mVo",
+   "rating": 5,
+   "logged": "2026-11-21",
+   "watched": "2026-11-21",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1765072,
+    "title": "You Can See Everything",
+    "poster": "https://image.tmdb.org/t/p/w185/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+    "genres": [
+     "Documentary"
+    ],
+    "directors": [
+     "Nathan Fielder",
+     "Lance Oppenheim"
+    ],
+    "runtime": 175,
+    "countries": [
+     "United States"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1765072
+  }
+ ]
 }

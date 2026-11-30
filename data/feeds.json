@@ -1,136 +1,148 @@
 {
-  "updated": "2026-11-30T00:43:07.070Z",
-  "letterboxd": {
-    "user": "zhekev",
-    "profile": "https://letterboxd.com/zhekev/",
-    "films": [
-      {
-        "title": "You Can See Everything",
-        "year": "2026",
-        "rating": 5,
-        "rewatch": false,
-        "liked": false,
-        "watched": "2026-11-21",
-        "url": "https://letterboxd.com/zhekev/film/you-can-see-everything/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-600-0-900-crop.jpg?v=84f6724d74"
-      },
-      {
-        "title": "Wildwood",
-        "year": "2026",
-        "rating": 5,
-        "rewatch": false,
-        "liked": false,
-        "watched": "2026-11-05",
-        "url": "https://letterboxd.com/zhekev/film/wildwood-2026/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=e0b4be5769"
-      },
-      {
-        "title": "The End of Oak Street",
-        "year": "2026",
-        "rating": 3,
-        "rewatch": false,
-        "liked": false,
-        "watched": "2026-08-31",
-        "url": "https://letterboxd.com/zhekev/film/the-end-of-oak-street/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/9/9/2/9/6/2/992962-the-end-of-oak-street-0-600-0-900-crop.jpg?v=b06dbfb4c9"
-      },
-      {
-        "title": "The Odyssey",
-        "year": "2026",
-        "rating": 4.5,
-        "rewatch": false,
-        "liked": false,
-        "watched": "2026-08-11",
-        "url": "https://letterboxd.com/zhekev/film/the-odyssey-2026/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c"
-      },
-      {
-        "title": "Project Hail Mary",
-        "year": "2026",
-        "rating": 4.5,
-        "rewatch": false,
-        "liked": false,
-        "watched": "2026-07-31",
-        "url": "https://letterboxd.com/zhekev/film/project-hail-mary/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=ac31b6ec03"
-      },
-      {
-        "title": "Minnal Murali",
-        "year": "2021",
-        "rating": 3.5,
-        "rewatch": false,
-        "liked": false,
-        "watched": "2026-08-03",
-        "url": "https://letterboxd.com/zhekev/film/minnal-murali/1/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/5/8/3/0/4/5/583045-minnal-murali-0-600-0-900-crop.jpg?v=9af1da705d"
-      }
-    ]
-  },
-  "mal": {
-    "user": "koolkube",
-    "profile": "https://myanimelist.net/profile/koolkube",
-    "recent": [
-      {
-        "title": "Re:Zero kara Hajimeru Isekai Seikatsu",
-        "url": "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
-        "image": "https://cdn.myanimelist.net/images/anime/1522/128039.jpg",
-        "status": "Completed",
-        "episodes_seen": 25,
-        "episodes_total": 25,
-        "score": 8,
-        "date": "2026-11-13T21:33:08.000Z"
-      },
-      {
-        "title": "Sousou no Frieren 2nd Season",
-        "url": "https://myanimelist.net/anime/59978/Sousou_no_Frieren_2nd_Season",
-        "image": "https://cdn.myanimelist.net/images/anime/1921/154528.jpg",
-        "status": "Completed",
-        "episodes_seen": 10,
-        "episodes_total": 10,
-        "score": 9,
-        "date": "2026-11-13T21:32:25.000Z"
-      },
-      {
-        "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
-        "url": "https://myanimelist.net/anime/55888/Mushoku_Tensei_II__Isekai_Ittara_Honki_Dasu_Part_2",
-        "image": "https://cdn.myanimelist.net/images/anime/1876/141251.jpg",
-        "status": "Completed",
-        "episodes_seen": 12,
-        "episodes_total": 12,
-        "score": 7,
-        "date": "2026-11-13T21:30:34.000Z"
-      },
-      {
-        "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
-        "url": "https://myanimelist.net/anime/59193/Mushoku_Tensei_III__Isekai_Ittara_Honki_Dasu",
-        "image": "https://cdn.myanimelist.net/images/anime/1527/158340.jpg",
-        "status": "Completed",
-        "episodes_seen": 14,
-        "episodes_total": 14,
-        "score": 9,
-        "date": "2026-11-13T21:29:38.000Z"
-      },
-      {
-        "title": "Tensei shitara Slime Datta Ken 4th Season",
-        "url": "https://myanimelist.net/anime/59970/Tensei_shitara_Slime_Datta_Ken_4th_Season",
-        "image": "https://cdn.myanimelist.net/images/anime/1695/156389.jpg",
-        "status": "Completed",
-        "episodes_seen": 24,
-        "episodes_total": 24,
-        "score": 9,
-        "date": "2026-11-07T18:33:05.000Z"
-      },
-      {
-        "title": "Tsue to Tsurugi no Wistoria Season 2",
-        "url": "https://myanimelist.net/anime/59983/Tsue_to_Tsurugi_no_Wistoria_Season_2",
-        "image": "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
-        "status": "Completed",
-        "episodes_seen": 12,
-        "episodes_total": 12,
-        "score": 8,
-        "date": "2026-11-07T18:29:49.000Z"
-      }
-    ],
-    "favorites": []
-  }
+ "updated": "2026-11-30T00:57:06.855Z",
+ "letterboxd": {
+  "user": "zhekev",
+  "profile": "https://letterboxd.com/zhekev/",
+  "films": [
+   {
+    "title": "You Can See Everything",
+    "year": 2026,
+    "rating": 5,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-11-21",
+    "logged": "2026-11-21",
+    "url": "https://letterboxd.com/zhekev/film/you-can-see-everything/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-600-0-900-crop.jpg?v=84f6724d74",
+    "tmdbId": 1765072
+   },
+   {
+    "title": "Wildwood",
+    "year": 2026,
+    "rating": 5,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-11-05",
+    "logged": "2026-11-05",
+    "url": "https://letterboxd.com/zhekev/film/wildwood-2026/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=e0b4be5769",
+    "tmdbId": 791523
+   },
+   {
+    "title": "The End of Oak Street",
+    "year": 2026,
+    "rating": 3,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-08-31",
+    "logged": "2026-08-31",
+    "url": "https://letterboxd.com/zhekev/film/the-end-of-oak-street/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/9/9/2/9/6/2/992962-the-end-of-oak-street-0-600-0-900-crop.jpg?v=b06dbfb4c9",
+    "tmdbId": 1101383
+   },
+   {
+    "title": "The Odyssey",
+    "year": 2026,
+    "rating": 4.5,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-08-11",
+    "logged": "2026-08-12",
+    "url": "https://letterboxd.com/zhekev/film/the-odyssey-2026/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c",
+    "tmdbId": 1368337
+   },
+   {
+    "title": "Project Hail Mary",
+    "year": 2026,
+    "rating": 4.5,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-07-31",
+    "logged": "2026-08-04",
+    "url": "https://letterboxd.com/zhekev/film/project-hail-mary/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=ac31b6ec03",
+    "tmdbId": 687163
+   },
+   {
+    "title": "Minnal Murali",
+    "year": 2021,
+    "rating": 3.5,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-08-03",
+    "logged": "2026-08-04",
+    "url": "https://letterboxd.com/zhekev/film/minnal-murali/1/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/8/3/0/4/5/583045-minnal-murali-0-600-0-900-crop.jpg?v=9af1da705d",
+    "tmdbId": 657644
+   }
+  ]
+ },
+ "mal": {
+  "user": "koolkube",
+  "profile": "https://myanimelist.net/profile/koolkube",
+  "recent": [
+   {
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "url": "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
+    "image": "https://cdn.myanimelist.net/images/anime/1522/128039.jpg",
+    "status": "Completed",
+    "episodes_seen": 25,
+    "episodes_total": 25,
+    "score": 8,
+    "date": "2026-11-13T21:33:08.000Z"
+   },
+   {
+    "title": "Sousou no Frieren 2nd Season",
+    "url": "https://myanimelist.net/anime/59978/Sousou_no_Frieren_2nd_Season",
+    "image": "https://cdn.myanimelist.net/images/anime/1921/154528.jpg",
+    "status": "Completed",
+    "episodes_seen": 10,
+    "episodes_total": 10,
+    "score": 9,
+    "date": "2026-11-13T21:32:25.000Z"
+   },
+   {
+    "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+    "url": "https://myanimelist.net/anime/55888/Mushoku_Tensei_II__Isekai_Ittara_Honki_Dasu_Part_2",
+    "image": "https://cdn.myanimelist.net/images/anime/1876/141251.jpg",
+    "status": "Completed",
+    "episodes_seen": 12,
+    "episodes_total": 12,
+    "score": 7,
+    "date": "2026-11-13T21:30:34.000Z"
+   },
+   {
+    "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+    "url": "https://myanimelist.net/anime/59193/Mushoku_Tensei_III__Isekai_Ittara_Honki_Dasu",
+    "image": "https://cdn.myanimelist.net/images/anime/1527/158340.jpg",
+    "status": "Completed",
+    "episodes_seen": 14,
+    "episodes_total": 14,
+    "score": 9,
+    "date": "2026-11-13T21:29:38.000Z"
+   },
+   {
+    "title": "Tensei shitara Slime Datta Ken 4th Season",
+    "url": "https://myanimelist.net/anime/59970/Tensei_shitara_Slime_Datta_Ken_4th_Season",
+    "image": "https://cdn.myanimelist.net/images/anime/1695/156389.jpg",
+    "status": "Completed",
+    "episodes_seen": 24,
+    "episodes_total": 24,
+    "score": 9,
+    "date": "2026-11-07T18:33:05.000Z"
+   },
+   {
+    "title": "Tsue to Tsurugi no Wistoria Season 2",
+    "url": "https://myanimelist.net/anime/59983/Tsue_to_Tsurugi_no_Wistoria_Season_2",
+    "image": "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
+    "status": "Completed",
+    "episodes_seen": 12,
+    "episodes_total": 12,
+    "score": 8,
+    "date": "2026-11-07T18:29:49.000Z"
+   }
+  ],
+  "favorites": []
+ }
 }
