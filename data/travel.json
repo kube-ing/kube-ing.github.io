@@ -1,0 +1,69 @@
+{
+ "about": "Countries I've been to, shown on the Travel tab. Add one by copying an entry; 'name' should match the country's English name on a world map (e.g. 'Czechia', 'United Arab Emirates').",
+ "countries": [
+  {
+   "name": "Austria",
+   "region": "Europe"
+  },
+  {
+   "name": "Belgium",
+   "region": "Europe"
+  },
+  {
+   "name": "Czechia",
+   "region": "Europe"
+  },
+  {
+   "name": "Denmark",
+   "region": "Europe"
+  },
+  {
+   "name": "France",
+   "region": "Europe"
+  },
+  {
+   "name": "Hungary",
+   "region": "Europe"
+  },
+  {
+   "name": "Luxembourg",
+   "region": "Europe"
+  },
+  {
+   "name": "Netherlands",
+   "region": "Europe"
+  },
+  {
+   "name": "Portugal",
+   "region": "Europe"
+  },
+  {
+   "name": "Sweden",
+   "region": "Europe"
+  },
+  {
+   "name": "Switzerland",
+   "region": "Europe"
+  },
+  {
+   "name": "United Kingdom",
+   "region": "Europe"
+  },
+  {
+   "name": "India",
+   "region": "Asia"
+  },
+  {
+   "name": "Japan",
+   "region": "Asia"
+  },
+  {
+   "name": "Qatar",
+   "region": "Asia"
+  },
+  {
+   "name": "United Arab Emirates",
+   "region": "Asia"
+  }
+ ]
+}

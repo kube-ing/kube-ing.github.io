@@ -41,7 +41,7 @@ const N=5;
 const voters=Array.from({length:25},(_,i)=>i%N<2?'b':'o');
 const P={cols:Array.from({length:25},(_,i)=>i%N),blue:[0,0,0,0,3,0,1,1,1,3,1,1,2,3,3,2,2,2,3,4,2,4,4,4,4]};
 let plan=P.cols.slice(),brush=0,down=false,won=false;const hist=[];
-const tint=['#ff8f8f','#b9b2aa','#d6b48c','#8f99a6','#d4909c'];
+const tint=['#f5c542','#3fb8a9','#5b9cf0','#9b7bea','#ec7ec4']; // keep in step with .t0–.t4 in css/site.css
 const grid=$('grid'),tools=$('tools');
 
 grid.innerHTML=voters.map((v,i)=>`<button type="button" class="cell ${v}" data-i="${i}"><span></span></button>`).join('');

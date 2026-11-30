@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=15">
 <script>try{const t=localStorage.getItem('kka-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -189,6 +189,7 @@
         <a href="#films" data-view="films">Films</a>
         <a href="#anime" data-view="anime">Anime</a>
         <a href="#food" data-view="food">Food</a>
+        <a href="#travel" data-view="travel">Travel</a>
       </nav>
       <button class="close" id="closeSecret" type="button">Back to the serious stuff</button>
     </div>
@@ -209,6 +210,7 @@
           <p>Maths is a surprisingly good excuse to see the world. Research has taken me to:</p>
           <ul class="stops"><li>Prague</li><li>Glasgow</li><li>Oxford</li><li>Lisbon</li></ul>
           <p style="margin-top:10px">And I'm always plotting the next trip.</p>
+          <p class="go"><a href="#travel">My travels →</a></p>
         </article>
         <article>
           <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 44 h64 a32 26 0 0 1 -64 0 Z"/><path d="M30 70 h24"/><path d="M50 40 L72 8 M58 40 L78 14"/><path d="M24 34 q4 -8 0 -16 M36 34 q4 -8 0 -16"/></svg>
@@ -239,13 +241,19 @@
       <div id="foodView"><p class="empty">Counting…</p></div>
     </section>
 
+    <section class="view" data-view="travel" hidden>
+      <h2>My travels.</h2>
+      <p class="src">The countries I've been to so far.</p>
+      <div id="travelView"><p class="empty">Counting…</p></div>
+    </section>
+
     <div class="foot"><span>Recommendations welcome: <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a></span><span>Shh. Don't tell the reviewers.</span></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/site.js?v=10"></script>
-<script src="js/food-map.js?v=10"></script>
-<script src="js/secret.js?v=10"></script>
+<script src="js/site.js?v=15"></script>
+<script src="js/food-map.js?v=15"></script>
+<script src="js/secret.js?v=15"></script>
 </body>
 </html>

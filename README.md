@@ -10,13 +10,14 @@ Personal academic website of Kevin Kurien Alex, PhD researcher in Computer Scien
 | `css/site.css` | All styles: the red and black theme, light/dark mode, the puzzle, and the chalkboard secret page |
 | `js/site.js` | Main page behaviour: light/dark toggle, monogram fun facts, the gerrymandering puzzle |
 | `js/secret.js` | The secret blackboard: its tabs, stats and tiles for films, anime and food |
-| `js/food-map.js` | The Food tab's chalk map, street map and cuisine doodles |
+| `js/food-map.js` | The chalk maps (Food and Travel tabs), the street map and the cuisine doodles |
 | `data/feeds.json` | Most recent films and anime, shown as posters (updated automatically) |
 | `data/films.json` | Every film logged on Letterboxd, with TMDB details (updated automatically) |
 | `data/anime.json` | The full MyAnimeList anime list (updated automatically) |
 | `data/food.json` | Restaurants ranked on Beli (edited by hand, see below) |
 | `data/food-geo.json` | Map positions for the Food tab (cities by hand, restaurants looked up automatically) |
 | `data/film-overrides.json` | Film corrections: TV series, hidden films (edited by hand, see below) |
+| `data/travel.json` | Countries I've been to, for the Travel tab (edited by hand) |
 | `scripts/update-data.mjs` | The script that refreshes the three data files |
 | `.github/workflows/update-data.yml` | Runs that script every Monday and commits the results |
 | `CNAME` | Tells GitHub Pages to serve the site at kevinkurienalex.com |
@@ -37,7 +38,8 @@ Opens with the Konami code (↑ ↑ ↓ ↓ ← → ← → B A), five quick cli
 - **kevinkurienalex.com/#secret**: welcome page with the hobby cards
 - **#films**: film stats and every film as a poster tile, most recently watched first
 - **#anime**: anime stats and every anime as a tile, most recently updated first
-- **#food**: restaurant stats and every place ranked on Beli
+- **#food**: restaurant stats, a map, and every place ranked on Beli
+- **#travel**: a map of the countries I've been to
 
 ## Updating the Food tab
 
@@ -60,6 +62,10 @@ To fix a pin by hand, find the place in Google Maps or OpenStreetMap, copy its c
 ```json
 "Inji|Birmingham": { "lat": 52.4791, "lon": -1.9021, "manual": true }
 ```
+
+## Updating the Travel tab
+
+Open `data/travel.json` and add a line like `{"name": "Spain", "region": "Europe"}` to the list. Use the country's usual English name (for example `Czechia`, `United Arab Emirates`) so the map can find it.
 
 ## Fixing a film
 

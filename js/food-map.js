@@ -1,7 +1,8 @@
 // kevinkurienalex.com: maps and doodles for the Food tab on the secret blackboard.
-//   window.foodMap.render(root, places, geo): two chalk maps (UK cities; other countries, which
-//     zoom in when clicked), plus a dark street map with a pin per place for any city you click.
+//   window.foodMap.render(root, places, geo): a chalk map of countries (click one to zoom in to its
+//     cities), plus a dark street map with a pin per place for any city you click.
 //   window.foodMap.doodle(place): a small chalk drawing for a tile, picked from the cuisine.
+//   window.foodMap.travelMap(box, countryNames): chalk world map for the Travel tab.
 // Libraries and map data load from CDNs only when the Food tab is opened. If they fail,
 // the map quietly says so and the rest of the tab still works.
 (()=>{
@@ -35,7 +36,6 @@ function topoToGeo(topo,obj){
 //   UK: every city as its own dot.
 //   Everywhere else: one dot per country. Hovering a country lights it up; clicking zooms
 //   into it and shows its cities. Clicking a city (on either map) opens the street map.
-const HOME='United Kingdom';
 function cityStats(places,geo){
   const m=new Map();
   for(const p of places){
@@ -57,97 +57,74 @@ function fitTo(d3,W,H,pts,pad,minKm){
   return d3.geoMercator().fitExtent([[pad[0],pad[1]],[W-pad[0],H-pad[1]]],{type:'MultiPoint',coordinates:box}).clipExtent([[0,0],[W,H]]);
 }
 // Dots for cities, grouped if they'd touch, with labels placed so they don't collide.
-function cityDots(cities,proj,W,H,small){
-  const r=n=>4+Math.sqrt(n)*(small?2.4:3.2),gap=small?4:6;
-  const base=cities.map(c=>{const [x,y]=proj([c.ll[1],c.ll[0]]);return {c,x,y,r:r(c.n)}});
-  const parent=base.map((_,i)=>i),root=i=>parent[i]===i?i:(parent[i]=root(parent[i]));
-  for(let a=0;a<base.length;a++)for(let b=a+1;b<base.length;b++){const A=base[a],B=base[b];if(Math.hypot(A.x-B.x,A.y-B.y)<A.r+B.r+gap)parent[root(a)]=root(b)}
-  const groups=new Map();base.forEach((p,i)=>{const k=root(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
-  const pts=[...groups.values()].map(ms=>{ms.sort((a,b)=>b.c.n-a.c.n);const n=ms.reduce((t,m)=>t+m.c.n,0);
-    return {x:ms[0].x,y:ms[0].y,n,r:r(n),name:ms[0].c.city,extra:ms.length-1,keys:ms.map(m=>m.c.key).join('|'),who:ms.map(m=>`${m.c.city} ${m.c.n}`).join(', ')}}).sort((a,b)=>b.n-a.n);
-  return dotsSvg(pts,W,H,small,'city');
-}
-function dotsSvg(pts,W,H,small,kind){
-  const max=pts.length?pts[0].n:0,fs=small?15:19,boxes=pts.map(p=>[p.x-p.r,p.y-p.r,p.x+p.r,p.y+p.r]),labels=[];
-  const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
-  const inside=p=>p.r>=12;
-  for(const p of pts){
-    const text=p.name+(p.extra?` +${p.extra}`:'')+(inside(p)?'':` ${p.n}`),w=text.length*fs*.46,h=fs;
-    for(const [x,y,a] of [[p.x+p.r+6,p.y+h*.33,'start'],[p.x-p.r-6,p.y+h*.33,'end'],[p.x,p.y+p.r+h,'middle'],[p.x,p.y-p.r-6,'middle']]){
-      const x0=a==='start'?x:a==='end'?x-w:x-w/2,b=[x0,y-h,x0+w,y+3];
-      if(!hit(b)){boxes.push(b);labels.push({p,x,y,a});break}
-    }
-  }
-  return pts.map(p=>`<g class="cm-city${p.n===max?' hot':''}" tabindex="0" role="button" ${kind==='country'?`data-country="${esc(p.name)}"`:`data-key="${esc(p.keys)}" data-label="${esc(p.name+(p.extra?` and ${p.extra} nearby`:''))}"`} aria-label="${esc(p.who)} places. ${kind==='country'?'Zoom in':'Show on the street map'}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" filter="url(#chalkF)"/>${inside(p)?`<text x="${p.x.toFixed(1)}" y="${(p.y+p.r*.36).toFixed(1)}" text-anchor="middle" class="cm-num" style="font-size:${Math.round(p.r*1.05)}px">${p.n}</text>`:''}<title>${esc(p.who)}</title></g>`).join('')
-   +labels.map(l=>`<text x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" text-anchor="${l.a}" class="cm-lbl" style="font-size:${fs}px">${esc(l.p.name)}${l.p.extra?`<tspan class="more"> +${l.p.extra}</tspan>`:''}${inside(l.p)?'':` <tspan>${l.p.n}</tspan>`}</text>`).join('');
-}
 function sizeSvg(box,svg,ratio,maxH){
   const W=box.clientWidth,H=Math.round(Math.max(260,Math.min(maxH,W*ratio)));
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
   return [W,H];
 }
-async function drawChalk(ukBox,worldBox,cities,onPick){
+// Text labels ("Birmingham 26") placed so they don't collide; ones with no room are left out.
+function labelsSvg(items,W,H,fs,attrs){
+  const boxes=[],out=[];
+  const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  for(const it of items){
+    const text=`${it.name} ${it.n}`,w=text.length*fs*.46,h=fs;
+    for(const [dx,dy] of [[0,0],[0,h],[0,-h],[w*.55,0],[-w*.55,0]]){
+      const x=it.x+dx,y=it.y+dy+h*.33,b=[x-w/2,y-h,x+w/2,y+3];
+      if(!hit(b)){boxes.push(b);out.push(`<g class="cm-pick" tabindex="0" role="button" ${attrs(it)}><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="cm-lbl" style="font-size:${fs}px">${esc(it.name)} <tspan>${it.n}</tspan></text><title>${esc(it.title||text)}</title></g>`);break}
+    }
+  }
+  return out.join('');
+}
+// One chalk map. Countries where I've eaten are filled in (deeper red = more places); hovering lights
+// a country up and clicking zooms into it, where its cities appear as labels. Clicking a city label
+// opens the street map.
+async function drawChalk(box,cities,onPick){
   await loadScript(LIB.d3array);await loadScript(LIB.d3geo);
   const features=await loadCountries();
-  const d3=window.d3;
+  const d3=window.d3,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
   const feat=name=>features.find(f=>sameName(f.properties.name,name));
-  const uk=cities.filter(c=>c.country===HOME),rest=cities.filter(c=>c.country!==HOME);
-  const countries=[...new Set(rest.map(c=>c.country))].map(name=>{const cs=rest.filter(c=>c.country===name);return {name,cities:cs,n:cs.reduce((t,c)=>t+c.n,0),f:feat(name)}}).sort((a,b)=>b.n-a.n);
+  const countries=[...new Set(cities.map(c=>c.country))].map(name=>{const cs=cities.filter(c=>c.country===name);return {name,cities:cs,n:cs.reduce((t,c)=>t+c.n,0),f:feat(name)}}).sort((a,b)=>b.n-a.n);
+  const panel=box.closest('.cm-panel'),svg=box.querySelector('svg'),back=panel.querySelector('.cm-back'),title=panel.querySelector('.cm-title');
+  const max=countries.length?countries[0].n:1;
+  // far-away countries (Japan) are left out of the overview framing so Europe stays readable
+  const near=countries.filter(c=>c.cities.some(x=>x.ll[1]>-30&&x.ll[1]<45&&x.ll[0]>30)),far=countries.filter(c=>!near.includes(c));
   let zoomed=null;
-
-  // UK map
-  const ukSvg=ukBox.querySelector('svg');
-  const drawUK=()=>{
-    if(!uk.length){ukBox.closest('.cm-panel').hidden=true;return}
-    const [W,H]=sizeSvg(ukBox,ukSvg,1.05,520),small=W<420;
-    const proj=fitTo(d3,W,H,uk.map(c=>[c.ll[1],c.ll[0]]),[W*.16,H*.14],420),path=d3.geoPath(proj);
-    ukSvg.innerHTML=CHALK_FILTER+features.map(f=>`<path d="${path(f)||''}" class="cm-land${sameName(f.properties.name,HOME)?' home':''}" filter="url(#chalkF)"/>`).join('')+cityDots(uk,proj,W,H,small);
-  };
-
-  // Rest of the world: countries, or one country's cities when zoomed in
-  const wSvg=worldBox.querySelector('svg'),back=worldBox.closest('.cm-panel').querySelector('.cm-back'),wTitle=worldBox.closest('.cm-panel').querySelector('.cm-title');
-  const near=countries.filter(c=>c.cities.some(x=>Math.abs(x.ll[1])<45&&x.ll[0]>30)),far=countries.filter(c=>!near.includes(c));
-  const drawWorld=()=>{
-    if(!countries.length){worldBox.closest('.cm-panel').hidden=true;return}
-    const [W,H]=sizeSvg(worldBox,wSvg,.78,520),small=W<420;
-    back.hidden=!zoomed;wTitle.textContent=zoomed?zoomed.name:'Everywhere else';
+  const draw=()=>{
+    const [W,H]=sizeSvg(box,svg,.62,540),fs=W<500?15:19;
+    back.hidden=!zoomed;title.textContent=zoomed?zoomed.name:'Where I\'ve eaten';
     if(zoomed){
-      const proj=fitTo(d3,W,H,zoomed.cities.map(c=>[c.ll[1],c.ll[0]]),[W*.16,H*.16],220),path=d3.geoPath(proj);
-      wSvg.innerHTML=CHALK_FILTER+features.map(f=>{const me=f===zoomed.f;return `<path d="${path(f)||''}" class="cm-land${me?' on':''}" filter="url(#chalkF)"/>`}).join('')+cityDots(zoomed.cities,proj,W,H,small);
+      const proj=fitTo(d3,W,H,zoomed.cities.map(c=>[c.ll[1],c.ll[0]]),[W*.14,H*.16],zoomed.cities.length>1?160:120),path=d3.geoPath(proj);
+      const items=zoomed.cities.map(c=>{const [x,y]=proj([c.ll[1],c.ll[0]]);return {x,y,n:c.n,name:c.city,key:c.key}});
+      svg.innerHTML=CHALK_FILTER+features.map(f=>`<path d="${path(f)||''}" class="cm-land${f===zoomed.f?' on':''}" filter="url(#chalkF)"/>`).join('')
+        +items.map(it=>`<path d="M${(it.x-5).toFixed(1)},${(it.y-5).toFixed(1)}l10,10m0,-10l-10,10" class="cm-x"/>`).join('')
+        +labelsSvg(items.map(it=>({...it,y:it.y-16})),W,H,fs,it=>`data-key="${esc(it.key)}" data-label="${esc(it.name)}" aria-label="${esc(it.name)}: ${it.n} places. Show on the street map"`);
       return;
     }
-    const pts=(near.length?near:countries).flatMap(c=>c.cities.map(x=>[x.ll[1],x.ll[0]]));
-    const proj=fitTo(d3,W,H,pts,[W*.1,H*.12],600),path=d3.geoPath(proj);
-    const dots=near.map(c=>{const [x,y]=c.f?path.centroid(c.f):proj([avg(c.cities.map(k=>k.ll[1])),avg(c.cities.map(k=>k.ll[0]))]);
-      // a country whose middle is off-screen (or far from its cities) gets its dot at its cities instead
+    const proj=fitTo(d3,W,H,near.flatMap(c=>c.cities.map(x=>[x.ll[1],x.ll[0]])),[W*.08,H*.1],700),path=d3.geoPath(proj);
+    const items=near.map(c=>{let [x,y]=c.f?path.centroid(c.f):[NaN,NaN];
       const [cx,cy]=proj([avg(c.cities.map(k=>k.ll[1])),avg(c.cities.map(k=>k.ll[0]))]);
-      const ok=x>0&&x<W&&y>0&&y<H&&Math.hypot(x-cx,y-cy)<Math.min(W,H)*.25;
-      return {x:ok?x:cx,y:ok?y:cy,n:c.n,r:4+Math.sqrt(c.n)*(small?2.4:3.2),name:c.name,extra:0,who:`${c.name}: ${c.n}`}}).sort((a,b)=>b.n-a.n);
-    wSvg.innerHTML=CHALK_FILTER+features.map(f=>{const c=near.find(k=>k.f===f);
-      return `<path d="${path(f)||''}" class="cm-land${c?' has':''}${sameName(f.properties.name,HOME)?' muted':''}" ${c?`data-country="${esc(c.name)}"`:''} filter="url(#chalkF)"/>`}).join('')
-      +dotsSvg(dots,W,H,small,'country')
-      +far.map((c,i)=>`<g class="cm-far" tabindex="0" role="button" data-country="${esc(c.name)}" aria-label="${esc(c.name)}: ${c.n} places, far away. Zoom in" transform="translate(${W-150},${H-24-i*44})"><text x="0" y="-8" class="cm-lbl" style="font-size:${small?15:19}px">${esc(c.name)} <tspan>${c.n}</tspan></text><path d="M0,0 H110 M103,-6 L111,0 L103,6" class="cm-arrow"/></g>`).join('');
+      if(!(x>0&&x<W&&y>0&&y<H)||Math.hypot(x-cx,y-cy)>Math.min(W,H)*.22){x=cx;y=cy}
+      return {x,y,n:c.n,name:c.name}});
+    svg.innerHTML=CHALK_FILTER+features.map(f=>{const c=near.find(k=>k.f===f);
+      return `<path d="${path(f)||''}" class="cm-land${c?' has':''}" ${c?`data-country="${esc(c.name)}" style="--heat:${(.18+.5*c.n/max).toFixed(2)}"`:''} filter="url(#chalkF)"><title>${c?`${esc(c.name)}: ${c.n}`:''}</title></path>`}).join('')
+      +labelsSvg(items,W,H,fs,it=>`data-country="${esc(it.name)}" aria-label="${esc(it.name)}: ${it.n} places. Zoom in"`)
+      +far.map((c,i)=>`<g class="cm-far" tabindex="0" role="button" data-country="${esc(c.name)}" aria-label="${esc(c.name)}: ${c.n} places, far away. Zoom in" transform="translate(${W-150},${H-24-i*44})"><text x="0" y="-8" class="cm-lbl" style="font-size:${fs}px">${esc(c.name)} <tspan>${c.n}</tspan></text><path d="M0,0 H110 M103,-6 L111,0 L103,6" class="cm-arrow"/></g>`).join('');
   };
-  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-  const light=(name,on)=>wSvg.querySelectorAll(`path[data-country="${CSS.escape(name)}"]`).forEach(p=>p.classList.toggle('lit',on));
-
-  drawUK();drawWorld();
-  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{drawUK();drawWorld()},150)}).observe(worldBox.closest('.cm-wrap'));
+  const light=(name,on)=>svg.querySelectorAll(`path[data-country="${CSS.escape(name)}"]`).forEach(p=>p.classList.toggle('lit',on));
+  draw();
+  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,150)}).observe(box);
   const act=e=>{
     const g=e.target.closest('[data-key],[data-country]');if(!g)return;
     if(g.dataset.key)return onPick(g.dataset.key,g.dataset.label);
-    zoomed=countries.find(c=>c.name===g.dataset.country)||null;drawWorld();
-    const first=wSvg.querySelector('.cm-city');if(first&&e.type==='keydown')first.focus();
+    zoomed=countries.find(c=>c.name===g.dataset.country)||null;draw();
+    if(e.type==='keydown'){const first=svg.querySelector('.cm-pick');if(first)first.focus()}
   };
-  for(const svg of [ukSvg,wSvg]){
-    svg.addEventListener('click',act);
-    svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
-  }
-  // hovering or focusing a country's dot or shape lights the whole country up
+  svg.addEventListener('click',act);
+  svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
   const hover=on=>e=>{if(zoomed)return;const g=e.target.closest('[data-country]');if(g)light(g.dataset.country,on)};
-  wSvg.addEventListener('mouseover',hover(true));wSvg.addEventListener('mouseout',hover(false));
-  wSvg.addEventListener('focusin',hover(true));wSvg.addEventListener('focusout',hover(false));
-  back.addEventListener('click',()=>{zoomed=null;drawWorld()});
+  svg.addEventListener('mouseover',hover(true));svg.addEventListener('mouseout',hover(false));
+  svg.addEventListener('focusin',hover(true));svg.addEventListener('focusout',hover(false));
+  back.addEventListener('click',()=>{zoomed=null;draw()});
 }
 
 /* ---------------- street map ---------------- */
@@ -188,22 +165,40 @@ function render(root,places,geo){
   geo=geo||{cities:{},places:{}};
   const cities=cityStats(places,geo);
   if(!cities.length){root.hidden=true;return}
-  root.innerHTML=`<div class="cm-wrap">
-      <div class="cm-panel"><div class="cm-head"><span class="cm-title">United Kingdom</span></div><div class="cm-box"><svg class="cm" role="img" aria-label="Chalk map of the UK cities where I've eaten"></svg></div></div>
-      <div class="cm-panel"><div class="cm-head"><span class="cm-title">Everywhere else</span><button type="button" class="cm-back" hidden>← All countries</button></div><div class="cm-box"><svg class="cm" role="img" aria-label="Chalk map of the other countries where I've eaten"></svg></div></div>
-    </div>
+  root.innerHTML=`<div class="cm-panel"><div class="cm-head"><span class="cm-title">Where I've eaten</span><button type="button" class="cm-back" hidden>← All countries</button></div><div class="cm-box"><svg class="cm" role="img" aria-label="Chalk map of the countries where I've eaten"></svg></div></div>
     <p class="cm-hint">Click a country to zoom in, and a city to see its places on a street map.</p>
     <div class="sm" hidden><div class="sm-bar"><span class="sm-title"></span><span class="sm-note"></span><button type="button" class="sm-all">All places</button><button type="button" class="sm-close" aria-label="Close street map">Close</button></div><div class="sm-map"></div></div>`;
   const panel=root.querySelector('.sm');
   const go=(key,label)=>{openStreet(panel,places,geo,key,label);panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})};
   root.querySelector('.sm-all').addEventListener('click',()=>openStreet(panel,places,geo,null));
   root.querySelector('.sm-close').addEventListener('click',()=>{panel.hidden=true});
-  const boxes=root.querySelectorAll('.cm-box');
-  drawChalk(boxes[0],boxes[1],cities,go).catch(()=>{
-    root.querySelector('.cm-wrap').innerHTML='<p class="empty">The chalk maps couldn\'t load right now.</p>';
+  drawChalk(root.querySelector('.cm-box'),cities,go).catch(()=>{
+    root.querySelector('.cm-panel').innerHTML='<p class="empty">The chalk map couldn\'t load right now.</p>';
     root.querySelector('.cm-hint').innerHTML='<button type="button" class="sm-all">Open the street map instead</button>';
     root.querySelector('.cm-hint .sm-all').addEventListener('click',()=>openStreet(panel,places,geo,null));
   });
+}
+
+/* ---------------- travel map ---------------- */
+// Chalk world map with the countries I've been to filled in. Hover a country to see its name.
+const ALIASES={'czech republic':'czechia','uae':'united arab emirates','uk':'united kingdom','great britain':'united kingdom'};
+const norm=n=>{const k=String(n||'').toLowerCase().trim();return ALIASES[k]||k};
+async function travelMap(box,names){
+  await loadScript(LIB.d3array);await loadScript(LIB.d3geo);
+  const features=await loadCountries();
+  const d3=window.d3,want=new Set(names.map(norm));
+  const visited=features.filter(f=>want.has(norm(f.properties.name)));
+  const svg=box.querySelector('svg');
+  const draw=()=>{
+    const [W,H]=sizeSvg(box,svg,.5,540);
+    const proj=d3.geoNaturalEarth1().fitExtent([[W*.04,H*.08],[W*.96,H*.92]],{type:'FeatureCollection',features:visited}).clipExtent([[0,0],[W,H]]);
+    const path=d3.geoPath(proj);
+    svg.innerHTML=CHALK_FILTER+features.map(f=>{const v=want.has(norm(f.properties.name));
+      return `<path d="${path(f)||''}" class="tm-land${v?' been':''}" filter="url(#chalkF)">${v?`<title>${esc(f.properties.name)}</title>`:''}</path>`}).join('');
+  };
+  draw();
+  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,150)}).observe(box);
+  return names.filter(n=>!features.some(f=>norm(f.properties.name)===norm(n))); // names the map didn't recognise
 }
 
 /* ---------------- doodles ---------------- */
@@ -242,5 +237,5 @@ function doodle(p){
   return `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true">${D[key]}</svg>`;
 }
 
-window.foodMap={render,doodle};
+window.foodMap={render,doodle,travelMap};
 })();

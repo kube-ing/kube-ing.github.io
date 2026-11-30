@@ -4,6 +4,7 @@
 //   #secret  welcome page with the hobby cards
 //   #films   film stats and every film as a tile (data/films.json, posters from TMDB)
 //   #anime   anime stats and every anime as a tile (data/anime.json)
+//   #travel  chalk map of the countries I've been to (data/travel.json, edited by hand)
 //   #food    restaurant stats, maps and every place ranked on Beli (data/food.json, edited by hand;
 //            maps and doodles in js/food-map.js)
 (()=>{
@@ -131,10 +132,12 @@ function renderFood(doc,geo){
   const cuis=count(rest,p=>p.cuisines).slice(0,8);
   let html=`<div class="tiles">${tile(nf(places.length),`places ranked (${nf(rest.length)} restaurants, ${nf(bak.length)} bakeries)`)}${tile(nf(cities.length),'cities')}${tile(nf(countries.length),'countries')}${rest.length?tile(esc(rest[0].name),`favourite restaurant (${esc(rest[0].city)})`):''}${bak.length?tile(esc(bak[0].name),`favourite bakery (${esc(bak[0].city)})`):''}</div><div id="foodMap" class="foodmap"></div><div class="charts">`;
   if(cuis.length)html+=chart('What I eat',bars(cuis,{hot:top(cuis)}),'restaurant cuisines, a place can have several');
-  const best=count(rest,p=>p.city).filter(([,n])=>n>=3).map(([c])=>[c,avg(rest.filter(p=>p.city===c).map(p=>p.score))]).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  if(best.length)html+=chart('Best food cities',bars(best.map(([c,v])=>[c,v,v.toFixed(1)]),{max:10,hot:top(best)}),'average restaurant score, cities with 3+ restaurants');
+  const cityAvg=count(rest,p=>p.city).map(([c,n])=>[c,avg(rest.filter(p=>p.city===c).map(p=>p.score)),n]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+  const best=cityAvg.filter(([,,n])=>n>=3).slice(0,6),everyCity=cityAvg.slice(0,8);
+  const scoreRows=rows=>rows.map(([c,v,n])=>[c,v,`${v.toFixed(1)} <small>(${n})</small>`]);
+  if(best.length)html+=chart('Best food cities',bars(scoreRows(best),{max:10,hot:top(best)}),'average restaurant score, cities with 3+ restaurants');
   html+='</div>';
-  html+=more(chart('Places per city',bars(cities.slice(0,10),{hot:top(cities.slice(0,10))}))+chart('Countries',bars(countries,{hot:top(countries)})));
+  html+=more(chart('Every city, by score',bars(scoreRows(everyCity),{max:10,hot:top(everyCity)}),'average restaurant score, number of restaurants in brackets')+chart('Places per city',bars(cities.slice(0,10),{hot:top(cities.slice(0,10))}))+chart('Countries',bars(countries,{hot:top(countries)})));
   html+=`<h3 class="gh">Ranked, best first</h3><div class="cats" role="group" aria-label="Category">${FOOD_CATS.filter(([c])=>byCat[c].length).map(([c,label],i)=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${i===0}">${esc(label)}</button>`).join('')}</div><div id="foodTiles"></div>`;
   root.innerHTML=html;
   if(window.foodMap)window.foodMap.render($('foodMap'),places,geo);else $('foodMap').hidden=true;
@@ -148,16 +151,30 @@ function renderFood(doc,geo){
   show(rest.length?'Restaurant':'Bakery');
 }
 
+/* ---------- travel ---------- */
+function renderTravel(doc){
+  const root=$('travelView');
+  const list=(doc&&doc.countries)||[];
+  if(!list.length){root.innerHTML='<p class="empty">No countries yet.</p>';return}
+  const regions=count(list,c=>c.region||'Elsewhere');
+  root.innerHTML=`<div class="tiles">${tile(nf(list.length),'countries visited')}${tile(nf(regions.length),regions.length===1?'continent':'continents')}</div>
+    <div class="tm-box cm-box"><svg class="cm" role="img" aria-label="Chalk map of the ${nf(list.length)} countries I've been to"></svg></div>
+    <div class="tm-lists">${regions.map(([r])=>`<div><h4>${esc(r)}</h4><ul class="stops">${list.filter(c=>(c.region||'Elsewhere')===r).map(c=>c.name).sort().map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  const box=root.querySelector('.tm-box');
+  if(!window.foodMap){box.hidden=true;return}
+  window.foodMap.travelMap(box,list.map(c=>c.name)).catch(()=>{box.innerHTML='<p class="empty">The map couldn\'t load right now.</p>'});
+}
+
 let loaded=false;
 const loadData=async()=>{
   if(loaded)return;loaded=true;
-  const [films,anime,feeds,food,foodGeo,filmOv]=await Promise.all([getJson('data/films.json'),getJson('data/anime.json'),getJson('data/feeds.json'),getJson('data/food.json'),getJson('data/food-geo.json'),getJson('data/film-overrides.json')]);
-  renderFilms(films,feeds,filmOv);renderAnime(anime);renderFood(food,foodGeo);
+  const [films,anime,feeds,food,foodGeo,filmOv,travel]=await Promise.all([getJson('data/films.json'),getJson('data/anime.json'),getJson('data/feeds.json'),getJson('data/food.json'),getJson('data/food-geo.json'),getJson('data/film-overrides.json'),getJson('data/travel.json')]);
+  renderFilms(films,feeds,filmOv);renderAnime(anime);renderFood(food,foodGeo);renderTravel(travel);
 };
 
 /* ---------- opening, closing and switching pages ---------- */
 const secret=$('secret');let lastFocus=null;
-const VIEWS=['secret','films','anime','food'];
+const VIEWS=['secret','films','anime','food','travel'];
 const route=()=>{
   const view=location.hash.slice(1);
   const open=VIEWS.includes(view);
