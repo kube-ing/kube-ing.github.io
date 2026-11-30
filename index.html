@@ -133,9 +133,44 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:9;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 
-/* secret chalkboard mode */
-body.chalk{--bg:#1f3b2d;--ink:#f3f1e4;--muted:#c4d1c4;--rule:#3d5a4a;--card:#27463a;--sun:#2a4a39;--sun-ink:#fff6c9;--blue:#9fd3ff;--orange:#ffc48a;font-family:Caveat,cursive;font-size:22px}
-body.chalk h1,body.chalk h2,body.chalk h3,body.chalk .items .t,body.chalk .score b{font-family:Caveat,cursive}
+/* secret page (black chalkboard, red and white chalk) */
+.secret{position:fixed;inset:0;z-index:8;overflow-y:auto;background:#0b0b0b radial-gradient(ellipse at 25% 0%,#1d1d1d,#0b0b0b 65%);color:#f4f2ee;border-top:6px solid #e3241b;font:22px/1.4 Caveat,cursive;opacity:0;transform:scale(.98);transition:opacity .35s,transform .35s;padding:clamp(24px,5vw,56px) max(5vw,20px) 48px}
+.secret[hidden]{display:block;visibility:hidden;pointer-events:none}
+.secret.on{opacity:1;transform:none;visibility:visible}
+.secret .in{padding:0;max-width:1100px}
+.secret .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(24px,4vw,48px);font-family:Inter,system-ui,sans-serif;font-size:14.5px}
+.secret .close{background:#e3241b;border:2px solid #e3241b;color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+.secret h2{font:700 clamp(48px,8vw,88px)/1 Caveat,cursive;margin:0 0 6px;transform:rotate(-1.5deg);text-shadow:0 0 1px rgba(255,255,255,.6),0 0 12px rgba(255,255,255,.08)}
+.secret .sub{font-size:26px;color:#bdbab4;margin:0 0 clamp(28px,4vw,48px)}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.boards article{border:2px dashed rgba(244,242,238,.38);box-shadow:inset 0 0 40px rgba(255,255,255,.03);border-radius:18px;padding:22px 22px 20px;transition:transform .25s}
+.boards article:nth-child(1){transform:rotate(-1.2deg)}.boards article:nth-child(2){transform:rotate(.8deg)}.boards article:nth-child(3){transform:rotate(-.6deg)}
+.boards article:hover{transform:rotate(0) translateY(-4px)}
+.boards svg{width:84px;height:84px;display:block;margin-bottom:8px;fill:none;stroke:#f4f2ee;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.boards h3{font:700 36px/1.05 Caveat,cursive;margin:0 0 8px;color:#ff4a3d}
+.boards p{margin:0 0 10px}
+.stops{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.stops li::before{content:"✕ ";color:#ff4a3d}
+.secret .foot{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#bdbab4}
+.secret a{color:#ff6a5f;background-image:linear-gradient(currentColor,currentColor)}
+.screen{margin-top:clamp(32px,5vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.screen h3{font:700 34px/1.05 Caveat,cursive;margin:0 0 4px;color:#ff4a3d}
+.screen .src{font:500 13.5px Inter,system-ui,sans-serif;color:#bdbab4;margin:0 0 14px}
+.screen h4{font:700 26px/1.1 Caveat,cursive;margin:18px 0 8px;color:#f4f2ee}
+.posters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
+.posters li{transition:transform .2s}
+.posters li:nth-child(odd){transform:rotate(-1.2deg)}.posters li:nth-child(even){transform:rotate(1deg)}
+.posters li:hover{transform:rotate(0) translateY(-3px)}
+.posters a{background:none;color:inherit;display:block}
+.pimg{aspect-ratio:2/3;border:2px solid rgba(244,242,238,.7);border-radius:8px;overflow:hidden;background:#1a1a1a;display:grid;place-items:center;font:700 30px Caveat,cursive;color:#555}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:19px;line-height:1.15;margin-top:6px}
+.cap small{display:block;font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:#bdbab4;margin-top:2px}
+.stars{color:#ff4a3d;letter-spacing:1px}
+.empty{color:#bdbab4;font-size:20px}
+@media (max-width:820px){.screen{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.boards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.secret .bar span{display:none}.secret .bar{justify-content:flex-end}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:10;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -316,24 +351,6 @@ body.chalk h1,body.chalk h2,body.chalk h3,body.chalk .items .t,body.chalk .score
     </ul>
   </section>
 
-  <!-- Beyond research: hidden for now, fill in and uncomment in a later update
-  <section class="s" id="me">
-    <h2 class="h">Beyond research</h2>
-    <p class="draftnote">Highlighted text is placeholder. Send me your details and I'll fill these in.</p>
-    <div class="me">
-      <div class="photo" aria-label="Photo placeholder">KKA</div>
-      <div>
-        <p><span class="todo">A few friendly sentences about you outside work: where you're from, what you like about Birmingham, what keeps you busy.</span></p>
-        <div class="cards">
-          <div><h3>When I'm not proving things</h3><p><span class="todo">Hobbies, sports, music…</span></p></div>
-          <div><h3>Currently reading</h3><p><span class="todo">A book or paper you're enjoying</span></p></div>
-          <div><h3>Ask me about</h3><p><span class="todo">A topic you could talk about for hours</span></p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  -->
-
   <section class="s" id="contact">
     <h2 class="h">Contact</h2>
     <p>Email me at <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a>.</p>
@@ -342,7 +359,49 @@ body.chalk h1,body.chalk h2,body.chalk h3,body.chalk .items .t,body.chalk .score
   </div>
 </main>
 
-<footer><div class="in"><span>© 2026 Kevin Kurien Alex</span><span>Psst: try the Konami code.</span></div></footer>
+<footer><div class="in"><span>© 2026 Kevin Kurien Alex</span><span>Psst: ↑ ↑ ↓ ↓ ← → ← → B A</span></div></footer>
+<div class="secret" id="secret" hidden role="dialog" aria-modal="true" aria-labelledby="secret-title">
+  <div class="in">
+    <div class="bar"><span>kevinkurienalex.com/#secret</span><button class="close" id="closeSecret" type="button">Back to the serious stuff</button></div>
+    <h2 id="secret-title">You found the back room.</h2>
+    <p class="sub">No theorems here. Just the things I love when I'm not drawing districts.</p>
+    <div class="boards">
+      <article>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="30" width="64" height="42" rx="4"/><path d="M10 30 L70 14 L74 26"/><path d="M24 26 L30 18 M40 22 L46 14 M56 18 L62 11"/><path d="M36 42 L52 51 L36 60 Z"/></svg>
+        <h3>Movies &amp; anime</h3>
+        <p>Big-screen films, quiet little films, and anime of every genre. A good story is a good story, whether it's live action or drawn by hand.</p>
+        <p>Got a recommendation? I'm always taking them.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M8 40 L76 12 L52 74 L42 48 Z"/><path d="M42 48 L76 12"/><path d="M10 66 q10 -8 20 0 t20 0" stroke-dasharray="3 6"/></svg>
+        <h3>Travelling</h3>
+        <p>Maths is a surprisingly good excuse to see the world. Research has taken me to:</p>
+        <ul class="stops"><li>Prague</li><li>Glasgow</li><li>Oxford</li><li>Lisbon</li></ul>
+        <p style="margin-top:10px">And I'm always plotting the next trip.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 44 h64 a32 26 0 0 1 -64 0 Z"/><path d="M30 70 h24"/><path d="M50 40 L72 8 M58 40 L78 14"/><path d="M24 34 q4 -8 0 -16 M36 34 q4 -8 0 -16"/></svg>
+        <h3>Food</h3>
+        <p>The best way to get to know a new city is to eat your way through it. Every conference trip doubles as a food tour.</p>
+        <p>Know a place I should try? Tell me.</p>
+      </article>
+    </div>
+    <div class="screen" id="screen">
+      <div>
+        <h3>Lately on my screen: films</h3>
+        <p class="src">From my <a href="https://letterboxd.com/zhekev/">Letterboxd</a>, updated weekly</p>
+        <div id="lbFilms"><p class="empty">Checking the projector…</p></div>
+      </div>
+      <div>
+        <h3>Lately on my screen: anime</h3>
+        <p class="src">From my <a href="https://myanimelist.net/profile/koolkube">MyAnimeList</a>, updated weekly</p>
+        <div id="malRecent"><p class="empty">Checking the projector…</p></div>
+        <div id="malFavs"></div>
+      </div>
+    </div>
+    <div class="foot"><span>Recommendations welcome: <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a></span><span>Shh. Don't tell the reviewers.</span></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -369,10 +428,14 @@ const facts=[
   'Any 5 points in the plane, no three on a line, contain 4 that form a convex quadrilateral. It is called the Happy Ending problem because it led to George Szekeres marrying Esther Klein.',
   'Erdős and Szekeres conjectured that 2^(n−2) + 1 points always contain a convex n-gon. It is still open in general.',
   'Parameterized complexity asks: is this problem only hard because some small number in it is large? If so, we can often solve it fast anyway.',
+  'Some say this site has a secret room. Keep clicking me…',
   'With 40% of the votes, Red can win 60% of the seats in the puzzle below. Real maps are much bigger, and finding the worst map can be computationally hard.'
 ];
 let fi=0,turns=0;const mark=$('mark'),bubble=$('bubble');let bT;
+let clicks=[];
 mark.addEventListener('click',()=>{
+  const now=Date.now();clicks=clicks.filter(t=>now-t<2500);clicks.push(now);
+  if(clicks.length>=5){clicks=[];location.hash='secret';return}
   turns++;mark.querySelector('svg').style.transform=`rotate(${turns*360}deg)`;
   bubble.textContent=facts[fi];fi=(fi+1)%facts.length;bubble.classList.add('on');
   clearTimeout(bT);bT=setTimeout(()=>bubble.classList.remove('on'),7000);
@@ -457,14 +520,46 @@ $('reset').addEventListener('click',()=>{snap();plan=P.cols.slice();draw()});
 $('hintbtn').addEventListener('click',()=>{snap();plan=P.blue.slice();draw()});
 draw();
 
-/* ---------- Konami code: chalkboard mode ---------- */
+/* ---------- weekly feeds (Letterboxd + MyAnimeList), loaded on first visit to the secret page ---------- */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const stars=r=>{if(r==null)return'';const f=Math.floor(r);return '<span class="stars" aria-label="'+esc(r)+' out of 5 stars">'+'★'.repeat(f)+(r-f>=.5?'½':'')+'</span>'};
+const fmtDate=d=>{const t=Date.parse(d);return isNaN(t)?'':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const card=(title,url,img,meta)=>`<li><a href="${safeUrl(url)}"><div class="pimg">${safeUrl(img)?`<img src="${safeUrl(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('?')">`:'?'}</div><div class="cap">${esc(title)}${meta?`<small>${meta}</small>`:''}</div></a></li>`;
+const statusText=a=>{const st=esc(a.status||'');const ep=a.episodes_seen!=null?` · ep ${esc(a.episodes_seen)}${a.episodes_total?'/'+esc(a.episodes_total):''}`:'';return st+ep};
+let feedsLoaded=false;
+const loadFeeds=async()=>{
+  if(feedsLoaded)return;feedsLoaded=true;
+  const none='<p class="empty">Nothing here yet. This fills in once a week, so check back soon.</p>';
+  let d=null;
+  try{const r=await fetch('data/feeds.json',{cache:'no-cache'});if(r.ok)d=await r.json()}catch(e){}
+  const films=d&&d.letterboxd&&d.letterboxd.films||[];
+  $('lbFilms').innerHTML=films.length?`<ul class="posters">${films.map(f=>card(f.title,f.url,f.poster,[f.year?esc(f.year):'',stars(f.rating),f.rewatch?'rewatch':'',f.liked?'<span style="color:#ff4a3d">♥</span>':''].filter(Boolean).join(' · '))).join('')}</ul>`:none;
+  const rec=d&&d.mal&&d.mal.recent||[],fav=d&&d.mal&&d.mal.favorites||[];
+  $('malRecent').innerHTML=rec.length?`<ul class="posters">${rec.map(a=>card(a.title,a.url,a.image,statusText(a))).join('')}</ul>`:none;
+  $('malFavs').innerHTML=fav.length?`<h4>All-time favourites</h4><ul class="posters">${fav.map(a=>card(a.title,a.url,a.image,'')).join('')}</ul>`:'';
+};
+
+/* ---------- secret page: #secret, Konami code, or 5 quick monogram clicks ---------- */
+const secret=$('secret');let lastFocus=null;
+const route=()=>{
+  const open=location.hash==='#secret';
+  if(open&&secret.hidden){loadFeeds();lastFocus=document.activeElement;secret.hidden=false;requestAnimationFrame(()=>secret.classList.add('on'));document.body.style.overflow='hidden';$('closeSecret').focus();toast('You found the secret page.')}
+  else if(!open&&!secret.hidden){secret.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{secret.hidden=true},reduce?0:350);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+};
+const closeSecret=()=>{if(location.hash==='#secret'){history.pushState('',document.title,location.pathname+location.search);route()}};
+$('closeSecret').addEventListener('click',closeSecret);
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let pos=0;
 document.addEventListener('keydown',e=>{
-  pos=(e.key===code[pos]||e.key.toLowerCase()===code[pos])?pos+1:(e.key===code[0]?1:0);
-  if(pos===code.length){pos=0;const on=document.body.classList.toggle('chalk');toast(on?'Chalkboard mode on. Every good proof starts here. (Enter the code again to switch back.)':'Back to normal.')}
+  if(e.key==='Escape'&&!secret.hidden){closeSecret();return}
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  pos=k===code[pos]?pos+1:(k===code[0]?1:0);
+  if(pos===code.length){pos=0;location.hash='secret'}
 });
+route();
 
-console.log('%cHello, curious person!','font:bold 16px sans-serif','\nYou found the console. Try the Konami code on the page: ↑ ↑ ↓ ↓ ← → ← → B A');
+console.log('%cHello, curious person!','font:bold 16px sans-serif','\nYou found the console. There is a secret room on this site: try ↑ ↑ ↓ ↓ ← → ← → B A, or click the monogram five times fast.');
 }
 </script>
 </body>
