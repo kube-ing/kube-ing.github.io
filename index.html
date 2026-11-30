@@ -5,120 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Kurien Alex</title>
 <meta name="description" content="Kevin Kurien Alex — PhD researcher in Computer Science at the University of Birmingham, working on fine-grained algorithms for computational social choice.">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: quiet, precise, academic — a researcher's calling card, not a sales page.
-IDEA: the title page of a journal article — name as the title, affiliation beneath, links as the citation line.
-PICTURE: a fine-line monogram plate (KKA) drawn in SVG, like an ex-libris stamp.
-COLOUR and TYPE: white / near-black ink, one ultramarine accent; Spectral for names and headings, Inter for text.
-LAYOUT: one reading column, generous air, sections separated by hairline rules.
+VOICE: a researcher who enjoys his subject — warm, curious, a little playful, still precise.
+IDEA: an election map you can redraw — the site behaves like a district board, with voters and borders.
+PICTURE: a 5×5 gerrymandering puzzle you paint by hand; the score updates live.
+COLOUR and TYPE: black and signal red — black hero band, red rule and accents, "Red" and "Black" parties; Fraunces display, Inter text.
+LAYOUT: black hero band, full-width play band, then a calm reading column with lively hover details.
 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0e0e10);
-  --ink:light-dark(#14110f,#ecebe8);
-  --muted:light-dark(#5d5a57,#a19f9b);
-  --rule:light-dark(#e4e2df,#26262a);
-  --accent:light-dark(#1d2bd8,#8f98ff);
-  --todo-bg:light-dark(#fff4c2,#3a3313);
+  --bg:light-dark(#ffffff,#121214);
+  --ink:light-dark(#16141c,#f1efe9);
+  --muted:light-dark(#5b5866,#a8a5b0);
+  --rule:light-dark(#e7e4ee,#2a2a31);
+  --sun:light-dark(#0b0b0b,#000000);
+  --sun-ink:#ffffff;
+  --blue:light-dark(#d90a0a,#ff4a3d);
+  --orange:#111111;
+  --ring:light-dark(transparent,#8d8d93);
+  --card:light-dark(#f6f5fa,#1b1b20);
+  --todo-bg:light-dark(#fff1b0,#3a3313);
   --todo-ink:light-dark(#6b5600,#f3dc7a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:clamp(40px,8vw,96px) max(6vw,20px) 48px}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-a:hover{border-color:currentColor}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--rule)}
-h1{font:500 clamp(36px,6vw,52px)/1.05 Spectral,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
-.role{font-size:17px;color:var(--muted);margin:0}
-.bio{margin:18px 0 0;max-width:58ch}
-.mark{width:132px;height:132px;color:var(--ink)}
-.mark .ring{stroke:var(--rule)}
-.mark text{font:500 30px Spectral,Georgia,serif;fill:currentColor;letter-spacing:.02em}
-
-.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;font-weight:500}
-.links a,.links span{display:inline-flex;align-items:center;min-height:32px}
-
-nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding:16px 0 0;font-size:14.5px}
-nav a{color:var(--muted)}
-nav a:hover{color:var(--accent)}
-
-section{padding:40px 0 8px}
-h2{font:500 26px/1.2 Spectral,Georgia,serif;margin:0 0 16px}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.col{max-width:none}
+a{color:var(--blue);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+a:hover{background-size:100% 2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0 0 14px}
-.interests{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
-.interests li{border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:14.5px}
 
+/* hero */
+.hero{background:var(--sun);color:var(--sun-ink);border-bottom:6px solid var(--blue);padding:22px 0 clamp(40px,6vw,72px);position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(28px,5vw,56px)}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14.5px;font-weight:500}
+.top nav a{color:inherit}
+.toggle{border:2px solid currentColor;background:transparent;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;flex:none}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,84px);letter-spacing:-.02em;margin-bottom:16px}
+.role{font-size:18px;font-weight:500;margin:0}
+.bio{margin:16px 0 0;max-width:58ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;transition:transform .15s}
+.links a:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.mark{width:150px;height:150px;border:0;background:none;padding:0;color:var(--sun-ink);position:relative}
+.mark svg{width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.mark text{font:700 32px Fraunces,Georgia,serif;fill:currentColor}
+.bubble{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,80vw);background:#fff;color:#111;border-top:4px solid var(--blue);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);font-size:14px;line-height:1.45;padding:12px 14px;border-radius:12px;text-align:left;opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none;z-index:3}
+.bubble.on{opacity:1;transform:none}
+.hint{font-size:13px;opacity:.7;margin-top:6px;text-align:center}
+
+/* play band */
+.play{padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--rule)}
+.play h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:10px}
+.lede{color:var(--muted);max-width:62ch;margin-bottom:26px}
+.board{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);aspect-ratio:1;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 18px 40px -24px rgba(20,20,60,.5)}
+.cell{position:relative;border:0 solid var(--ink);background:var(--card);display:grid;place-items:center;padding:0;transition:background-color .15s}
+.cell::after{content:"";width:46%;aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .2s}
+.cell:hover::after{transform:scale(1.12)}
+.cell.b{--c:var(--blue)}.cell.o{--c:var(--orange)}
+.cell.o::after{box-shadow:inset 0 -4px 0 rgba(255,255,255,.12),0 0 0 2px var(--ring)}
+.cell span{position:absolute;left:6px;top:3px;font-size:11px;font-weight:600;color:var(--muted)}
+.t0{background:color-mix(in srgb,#ff8f8f 30%,var(--card))}.t1{background:color-mix(in srgb,#b9b2aa 34%,var(--card))}
+.t2{background:color-mix(in srgb,#d6b48c 38%,var(--card))}.t3{background:color-mix(in srgb,#8f99a6 30%,var(--card))}
+.t4{background:color-mix(in srgb,#d4909c 34%,var(--card))}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tools .lbl{font-size:14px;color:var(--muted);margin-right:2px}
+.sw{width:44px;height:44px;border-radius:10px;border:2px solid transparent;font-weight:700}
+.sw[aria-pressed=true]{border-color:var(--ink);transform:translateY(-2px)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);font-size:14.5px;font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.score b{font:700 clamp(40px,6vw,56px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.score .bl{color:var(--blue)}.score .or{color:var(--ink)}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 16px}
+.seats i{height:14px;border-radius:4px;background:var(--rule);box-shadow:inset 0 0 0 1px var(--ring);transition:background-color .3s}
+.msg{font-weight:500;min-height:3.2em;margin-bottom:14px}
+.dl{list-style:none;margin:0;padding:0;font-size:14.5px}
+.dl li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule)}
+.dl .n{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.dl .w{font-weight:600;white-space:nowrap}
+.dl .bad{color:var(--muted);font-weight:500}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+
+/* sections */
+section.s{padding:clamp(36px,5vw,56px) 0 4px}
+@media (min-width:900px){section.s{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 48px;border-top:1px solid var(--rule)}section.s:first-child{border-top:0}section.s>.h{grid-row:1/span 20;position:sticky;top:24px;align-self:start}section.s>*:not(.h){grid-column:2}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+h2.h{font-size:32px;margin-bottom:18px}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.interests li{border:1.5px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:14.5px;transition:transform .15s,border-color .15s,background-color .15s;cursor:default}
+.interests li:hover{transform:rotate(-2deg) scale(1.05);border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
 .items{list-style:none;margin:0;padding:0}
-.items li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}
-.items li:first-child{border-top:0;padding-top:4px}
-.items .t{font:500 18px/1.35 Spectral,Georgia,serif;display:block}
+.items li{padding:16px 18px;margin:0 -18px;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;transition:background-color .2s,transform .2s}
+.items li:hover{background:var(--card);transform:translateX(4px)}
+.items .t{font:600 19px/1.3 Fraunces,Georgia,serif;display:block}
 .items .m{color:var(--muted);font-size:14.5px;display:block}
 .items .m b{color:var(--ink);font-weight:600}
 .items .v{font-style:italic}
 .items .d{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .items .x{font-size:14.5px;display:inline-block;margin-top:4px}
+.plain{margin:0;padding:0 0 0 1.1em}.plain li{padding:3px 0}
 
-.plain{margin:0;padding:0 0 0 1.1em}
-.plain li{padding:3px 0}
-
+.me{display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;align-items:start}
+.photo{width:140px;aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font:700 38px Fraunces,Georgia,serif;transform:rotate(-4deg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cards div{background:var(--card);border-radius:14px;padding:16px;transition:transform .2s}
+.cards div:hover{transform:translateY(-3px) rotate(.6deg)}
+.cards h3{font-size:18px;margin-bottom:6px}
 .todo{background:var(--todo-bg);color:var(--todo-ink);border-radius:4px;padding:1px 6px;font-size:.92em}
-.draftnote{font-size:13.5px;color:var(--todo-ink);background:var(--todo-bg);border-radius:8px;padding:10px 14px;margin:0 0 36px}
+.draftnote{font-size:13.5px;color:var(--todo-ink);background:var(--todo-bg);border-radius:8px;padding:10px 14px;margin:0 0 18px}
 
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
-.mark{animation:fade 1.2s ease both}
-@keyframes fade{from{opacity:0;transform:rotate(-8deg)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mark{animation:none}}
+/* confetti */
+.conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:9;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 
+/* secret chalkboard mode */
+body.chalk{--bg:#1f3b2d;--ink:#f3f1e4;--muted:#c4d1c4;--rule:#3d5a4a;--card:#27463a;--sun:#2a4a39;--sun-ink:#fff6c9;--blue:#9fd3ff;--orange:#ffc48a;font-family:Caveat,cursive;font-size:22px}
+body.chalk h1,body.chalk h2,body.chalk h3,body.chalk .items .t,body.chalk .score b{font-family:Caveat,cursive}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:10;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  .grid{max-width:460px}
+}
 @media (max-width:600px){
-  header{grid-template-columns:minmax(0,1fr)}
-  .mark{order:-1;width:84px;height:84px}
+  .herogrid{grid-template-columns:minmax(0,1fr)}
+  .mark{order:-1;width:96px;height:96px}
+  .bubble{left:0;right:auto}
+  .hint{text-align:left}
+  .top nav{display:none}
   .items li{grid-template-columns:minmax(0,1fr)}
   .items .d{text-align:left;order:-1}
+  .me{grid-template-columns:minmax(0,1fr)}
+  .photo{width:110px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <div>
-      <h1>Kevin Kurien Alex</h1>
-      <p class="role">PhD researcher, School of Computer Science, University of Birmingham</p>
-      <p class="bio">I design and analyse algorithms for problems in computational social choice, such as fair gerrymandering, with a focus on fine-grained and parameterized complexity. I also work on the complexity of connectivity problems in directed graphs. My PhD is supervised by Rajesh Chitnis.</p>
-      <ul class="links">
-        <li><a href="https://github.com/kube-ing">GitHub</a></li>
-        <li><a href="https://scholar.google.com/citations?user=EPyfO5EAAAAJ&amp;hl=en">Google Scholar</a></li>
-        <li><a href="https://orcid.org/0009-0003-2179-9974">ORCID</a></li>
-      </ul>
+<div class="hero">
+  <div class="in">
+    <div class="top">
+      <nav aria-label="Sections">
+        <a href="#play">Play</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="toggle" id="theme" type="button" aria-label="Switch light or dark mode">Dark mode</button>
     </div>
-    <svg class="mark" viewBox="0 0 132 132" role="img" aria-label="KKA monogram">
-      <circle class="ring" cx="66" cy="66" r="64" fill="none" stroke-width="1"/>
-      <circle cx="66" cy="66" r="54" fill="none" stroke="currentColor" stroke-width="1.25"/>
-      <text x="66" y="77" text-anchor="middle">KKA</text>
-      <circle cx="66" cy="12" r="2.2" fill="var(--accent)"/>
-    </svg>
-  </header>
+    <div class="herogrid">
+      <div>
+        <h1>Kevin Kurien Alex</h1>
+        <p class="role">PhD researcher, School of Computer Science, University of Birmingham</p>
+        <p class="bio">I design and analyse algorithms for problems in computational social choice, such as fair gerrymandering, with a focus on fine-grained and parameterized complexity. I also work on the complexity of connectivity problems in directed graphs. My PhD is supervised by Rajesh Chitnis.</p>
+        <ul class="links">
+          <li><a href="https://scholar.google.com/citations?user=EPyfO5EAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0003-2179-9974">ORCID</a></li>
+        </ul>
+      </div>
+      <div>
+        <button class="mark" id="mark" type="button" aria-label="Show a fun fact">
+          <svg viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="62" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="66" cy="66" r="52" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="66" y="77" text-anchor="middle">KKA</text>
+            <circle cx="66" cy="14" r="4" fill="var(--blue)"/>
+            <circle cx="66" cy="118" r="4" fill="#ffffff"/>
+          </svg>
+          <span class="bubble" id="bubble" role="status"></span>
+        </button>
+        <p class="hint">Click me</p>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <nav aria-label="Sections">
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#talks">Talks</a>
-    <a href="#teaching">Teaching</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<section class="play" id="play">
+  <div class="in">
+    <h2>Can you rig this election?</h2>
+    <p class="lede">25 voters: 15 black, 10 red. Split them into 5 districts of 5 connected squares, and each district elects whoever has its majority. Right now Black wins 3 seats to 2. Your challenge is to redraw the map so that <strong>Red, with only 40% of the vote, wins 3 seats</strong>. Pick a district number, then paint squares.</p>
+    <div class="board">
+      <div>
+        <div class="grid" id="grid" aria-label="Voter map, 5 by 5"></div>
+        <div class="tools" id="tools">
+          <span class="lbl">Paint district</span>
+        </div>
+        <div class="tools">
+          <button class="btn" id="undo" type="button">Undo</button>
+          <button class="btn" id="reset" type="button">Reset</button>
+          <button class="btn" id="hintbtn" type="button">Show me a solution</button>
+        </div>
+      </div>
+      <div>
+        <div class="score"><b class="or" id="so">3</b><span>Black</span><b class="bl" id="sb">2</b><span>Red</span></div>
+        <div class="seats" id="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <ul class="dl" id="dl"></ul>
+        <p class="note">This is a gerrymander, the same thing my research studies: how hard it is to draw districts like this, and how to stop it.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section id="research">
-    <h2>Research</h2>
+<main class="in">
+  <div class="col">
+
+  <section class="s" id="research">
+    <h2 class="h">Research</h2>
     <p>My doctoral work is on fine-grained algorithms for computational social choice: understanding exactly how hard problems such as districting and fair gerrymandering are, and finding the fastest possible algorithms for them. Before my PhD I studied mathematics, writing my master's dissertation on the Erdős–Szekeres convex polygon problem.</p>
     <ul class="interests">
       <li>Computational social choice</li>
@@ -130,8 +236,8 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-si
     </ul>
   </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
+  <section class="s" id="publications">
+    <h2 class="h">Publications</h2>
     <ul class="items">
       <li>
         <div>
@@ -145,8 +251,8 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-si
     </ul>
   </section>
 
-  <section id="talks">
-    <h2>Talks</h2>
+  <section class="s" id="talks">
+    <h2 class="h">Talks</h2>
     <ul class="items">
       <li>
         <div>
@@ -172,8 +278,8 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-si
     </ul>
   </section>
 
-  <section id="teaching">
-    <h2>Teaching</h2>
+  <section class="s" id="teaching">
+    <h2 class="h">Teaching</h2>
     <p>Teaching assistant at the University of Birmingham for:</p>
     <ul class="plain">
       <li>Algorithms and Complexity</li>
@@ -183,8 +289,8 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-si
     </ul>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
+  <section class="s" id="education">
+    <h2 class="h">Education</h2>
     <ul class="items">
       <li>
         <div>
@@ -210,15 +316,156 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-si
     </ul>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
+  <!-- Beyond research: hidden for now, fill in and uncomment in a later update
+  <section class="s" id="me">
+    <h2 class="h">Beyond research</h2>
+    <p class="draftnote">Highlighted text is placeholder. Send me your details and I'll fill these in.</p>
+    <div class="me">
+      <div class="photo" aria-label="Photo placeholder">KKA</div>
+      <div>
+        <p><span class="todo">A few friendly sentences about you outside work: where you're from, what you like about Birmingham, what keeps you busy.</span></p>
+        <div class="cards">
+          <div><h3>When I'm not proving things</h3><p><span class="todo">Hobbies, sports, music…</span></p></div>
+          <div><h3>Currently reading</h3><p><span class="todo">A book or paper you're enjoying</span></p></div>
+          <div><h3>Ask me about</h3><p><span class="todo">A topic you could talk about for hours</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <section class="s" id="contact">
+    <h2 class="h">Contact</h2>
     <p>Email me at <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a>.</p>
   </section>
 
-  <footer>
-    <span>© 2026 Kevin Kurien Alex</span>
-    <span>kevinkurienalex.com</span>
-  </footer>
-</div>
+  </div>
+</main>
+
+<footer><div class="in"><span>© 2026 Kevin Kurien Alex</span><span>Psst: try the Konami code.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- theme toggle ---------- */
+const themeBtn=$('theme');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncTheme=()=>{themeBtn.textContent=isDark()?'Light mode':'Dark mode'};
+try{const t=localStorage.getItem('kka-theme');if(t)root.dataset.theme=t}catch(e){}
+syncTheme();
+themeBtn.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kka-theme',root.dataset.theme)}catch(e){}syncTheme()});
+
+/* ---------- toast ---------- */
+let toastT;
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3200)};
+
+/* ---------- monogram fun facts ---------- */
+const facts=[
+  'The word "gerrymander" comes from Governor Elbridge Gerry, whose 1812 Massachusetts district map had a district shaped like a salamander.',
+  'Any 5 points in the plane, no three on a line, contain 4 that form a convex quadrilateral. It is called the Happy Ending problem because it led to George Szekeres marrying Esther Klein.',
+  'Erdős and Szekeres conjectured that 2^(n−2) + 1 points always contain a convex n-gon. It is still open in general.',
+  'Parameterized complexity asks: is this problem only hard because some small number in it is large? If so, we can often solve it fast anyway.',
+  'With 40% of the votes, Red can win 60% of the seats in the puzzle below. Real maps are much bigger, and finding the worst map can be computationally hard.'
+];
+let fi=0,turns=0;const mark=$('mark'),bubble=$('bubble');let bT;
+mark.addEventListener('click',()=>{
+  turns++;mark.querySelector('svg').style.transform=`rotate(${turns*360}deg)`;
+  bubble.textContent=facts[fi];fi=(fi+1)%facts.length;bubble.classList.add('on');
+  clearTimeout(bT);bT=setTimeout(()=>bubble.classList.remove('on'),7000);
+});
+
+/* ---------- gerrymandering puzzle ---------- */
+const N=5;
+const voters=Array.from({length:25},(_,i)=>i%N<2?'b':'o');
+const P={cols:Array.from({length:25},(_,i)=>i%N),blue:[0,0,0,0,3,0,1,1,1,3,1,1,2,3,3,2,2,2,3,4,2,4,4,4,4]};
+let plan=P.cols.slice(),brush=0,down=false,won=false;const hist=[];
+const tint=['#ff8f8f','#b9b2aa','#d6b48c','#8f99a6','#d4909c'];
+const grid=$('grid'),tools=$('tools');
+
+grid.innerHTML=voters.map((v,i)=>`<button type="button" class="cell ${v}" data-i="${i}"><span></span></button>`).join('');
+const cells=[...grid.children];
+tools.insertAdjacentHTML('beforeend',tint.map((c,d)=>`<button type="button" class="sw" data-d="${d}" style="background:${c};color:#16141c" aria-pressed="${d===0}" aria-label="District ${d+1}">${d+1}</button>`).join(''));
+const sws=[...tools.querySelectorAll('.sw')];
+const setBrush=d=>{brush=d;sws.forEach((s,k)=>s.setAttribute('aria-pressed',k===d))};
+sws.forEach(s=>s.addEventListener('click',()=>setBrush(+s.dataset.d)));
+
+const contiguous=idx=>{
+  if(!idx.length)return false;const set=new Set(idx),seen=new Set([idx[0]]),q=[idx[0]];
+  while(q.length){const i=q.pop(),r=Math.floor(i/N),c=i%N;
+    for(const j of [r>0?i-N:-1,r<N-1?i+N:-1,c>0?i-1:-1,c<N-1?i+1:-1])if(j>=0&&set.has(j)&&!seen.has(j)){seen.add(j);q.push(j)}}
+  return seen.size===idx.length;
+};
+
+const confetti=()=>{
+  if(reduce)return;
+  for(let k=0;k<40;k++){const s=document.createElement('i');s.className='conf';
+    s.style.left=Math.random()*100+'vw';s.style.background=['#d90a0a','#111111','#ffffff','#ff4a3d','#111111'][k%5];
+    s.style.animationDelay=Math.random()*.5+'s';s.style.animationDuration=1.4+Math.random()+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}
+};
+
+const draw=()=>{
+  cells.forEach((el,i)=>{
+    const d=plan[i],r=Math.floor(i/N),c=i%N,th=3,tn=.5;
+    el.className=`cell ${voters[i]} t${d}`;
+    el.style.borderTopWidth=(r===0||plan[i-N]!==d?th:tn)+'px';
+    el.style.borderBottomWidth=(r===N-1||plan[i+N]!==d?th:tn)+'px';
+    el.style.borderLeftWidth=(c===0||plan[i-1]!==d?th:tn)+'px';
+    el.style.borderRightWidth=(c===N-1||plan[i+1]!==d?th:tn)+'px';
+    el.firstChild.textContent=d+1;
+    el.setAttribute('aria-label',`Row ${r+1}, column ${c+1}: ${voters[i]==='b'?'red':'black'} voter, district ${d+1}`);
+  });
+  let sb=0,so=0,ok=true;const rows=[],seatCols=[];
+  for(let d=0;d<N;d++){
+    const idx=plan.map((x,i)=>x===d?i:-1).filter(i=>i>=0);
+    const b=idx.filter(i=>voters[i]==='b').length,o=idx.length-b;
+    const valid=idx.length===N&&contiguous(idx);
+    let w;
+    if(!valid){ok=false;w=`<span class="bad">${idx.length!==N?`${idx.length} of 5 squares`:'not connected'}</span>`}
+    else if(b>o){sb++;seatCols.push('var(--blue)');w='<span style="color:var(--blue)">Red</span>'}
+    else{so++;seatCols.push('#111');w='<span style="color:var(--ink)">Black</span>'}
+    rows.push(`<li><span class="n" style="background:${tint[d]};color:#16141c">${d+1}</span><span>${b} red · ${o} black</span><span class="w">${w}</span></li>`);
+  }
+  $('dl').innerHTML=rows.join('');
+  $('sb').textContent=ok?sb:'–';$('so').textContent=ok?so:'–';
+  const seatEls=[...$('seats').children];
+  const sorted=ok?[...Array(so).fill('#111'),...Array(sb).fill('var(--blue)')]:[];
+  seatEls.forEach((s,k)=>s.style.background=sorted[k]||'');
+  let m;
+  if(!ok)m='Every district needs exactly 5 connected squares before the votes are counted.';
+  else if(sb>=3)m=`Red wins ${sb} seats with only 40% of the vote. That's a gerrymander. Nicely (and slightly worryingly) done.`;
+  else if(so===5)m='Black wins every seat with 60% of the vote. Also a gerrymander, the other way. Now try to make Red win.';
+  else m=`Black ${so}, Red ${sb}. Keep redrawing: can Red get 3?`;
+  $('msg').textContent=m;
+  if(ok&&sb>=3&&!won){won=true;confetti()}
+  if(!(ok&&sb>=3))won=false;
+};
+
+const paint=el=>{if(!el||!el.classList.contains('cell'))return;const i=+el.dataset.i;if(plan[i]!==brush){plan[i]=brush;draw()}};
+const snap=()=>{hist.push(plan.slice());if(hist.length>100)hist.shift()};
+grid.addEventListener('pointerdown',e=>{const el=e.target.closest('.cell');if(!el)return;e.preventDefault();snap();down=true;paint(el)});
+grid.addEventListener('pointermove',e=>{if(down)paint(document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell'))});
+window.addEventListener('pointerup',()=>{down=false});
+grid.addEventListener('click',e=>{if(e.detail===0){const el=e.target.closest('.cell');if(el){snap();paint(el)}}});
+document.addEventListener('keydown',e=>{if(/^[1-5]$/.test(e.key)&&e.target.closest&&e.target.closest('.play'))setBrush(+e.key-1)});
+$('undo').addEventListener('click',()=>{if(hist.length){plan=hist.pop();draw()}});
+$('reset').addEventListener('click',()=>{snap();plan=P.cols.slice();draw()});
+$('hintbtn').addEventListener('click',()=>{snap();plan=P.blue.slice();draw()});
+draw();
+
+/* ---------- Konami code: chalkboard mode ---------- */
+const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let pos=0;
+document.addEventListener('keydown',e=>{
+  pos=(e.key===code[pos]||e.key.toLowerCase()===code[pos])?pos+1:(e.key===code[0]?1:0);
+  if(pos===code.length){pos=0;const on=document.body.classList.toggle('chalk');toast(on?'Chalkboard mode on. Every good proof starts here. (Enter the code again to switch back.)':'Back to normal.')}
+});
+
+console.log('%cHello, curious person!','font:bold 16px sans-serif','\nYou found the console. Try the Konami code on the page: ↑ ↑ ↓ ↓ ← → ← → B A');
+}
+</script>
 </body>
 </html>
