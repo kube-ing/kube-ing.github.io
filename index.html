@@ -183,53 +183,53 @@
 <footer><div class="in"><span>© 2026 Kevin Kurien Alex</span><span>Psst: ↑ ↑ ↓ ↓ ← → ← → B A</span></div></footer>
 <div class="secret" id="secret" hidden role="dialog" aria-modal="true" aria-labelledby="secret-title">
   <div class="in">
-    <div class="bar"><span>kevinkurienalex.com/#secret</span><button class="close" id="closeSecret" type="button">Back to the serious stuff</button></div>
-    <h2 id="secret-title">You found the back room.</h2>
-    <p class="sub">No theorems here. Just the things I love when I'm not drawing districts.</p>
-    <div class="boards">
-      <article>
-        <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="30" width="64" height="42" rx="4"/><path d="M10 30 L70 14 L74 26"/><path d="M24 26 L30 18 M40 22 L46 14 M56 18 L62 11"/><path d="M36 42 L52 51 L36 60 Z"/></svg>
-        <h3>Movies &amp; anime</h3>
-        <p>Big-screen films, quiet little films, and anime of every genre. A good story is a good story, whether it's live action or drawn by hand.</p>
-        <p>Got a recommendation? I'm always taking them.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M8 40 L76 12 L52 74 L42 48 Z"/><path d="M42 48 L76 12"/><path d="M10 66 q10 -8 20 0 t20 0" stroke-dasharray="3 6"/></svg>
-        <h3>Travelling</h3>
-        <p>Maths is a surprisingly good excuse to see the world. Research has taken me to:</p>
-        <ul class="stops"><li>Prague</li><li>Glasgow</li><li>Oxford</li><li>Lisbon</li></ul>
-        <p style="margin-top:10px">And I'm always plotting the next trip.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 44 h64 a32 26 0 0 1 -64 0 Z"/><path d="M30 70 h24"/><path d="M50 40 L72 8 M58 40 L78 14"/><path d="M24 34 q4 -8 0 -16 M36 34 q4 -8 0 -16"/></svg>
-        <h3>Food</h3>
-        <p>The best way to get to know a new city is to eat your way through it. Every conference trip doubles as a food tour.</p>
-        <p>Know a place I should try? Tell me.</p>
-      </article>
+    <div class="bar">
+      <nav class="stabs" aria-label="Blackboard pages">
+        <a href="#secret" data-view="secret">Welcome</a>
+        <a href="#films" data-view="films">Films</a>
+        <a href="#anime" data-view="anime">Anime</a>
+      </nav>
+      <button class="close" id="closeSecret" type="button">Back to the serious stuff</button>
     </div>
-    <div class="screen">
-      <div>
-        <h3>Lately on my screen: films</h3>
-        <p class="src">From my <a href="https://letterboxd.com/zhekev/">Letterboxd</a>, updated weekly</p>
-        <div id="lbFilms"><p class="empty">Checking the projector…</p></div>
+
+    <section class="view" data-view="secret">
+      <h2 id="secret-title">You found my blackboard.</h2>
+      <p class="sub">No theorems here. Just the things I love when I'm not drawing districts.</p>
+      <div class="boards">
+        <article>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="30" width="64" height="42" rx="4"/><path d="M10 30 L70 14 L74 26"/><path d="M24 26 L30 18 M40 22 L46 14 M56 18 L62 11"/><path d="M36 42 L52 51 L36 60 Z"/></svg>
+          <h3>Movies &amp; anime</h3>
+          <p>Big-screen films, quiet little films, and anime of every genre. A good story is a good story, whether it's live action or drawn by hand.</p>
+          <p class="go"><a href="#films">My films →</a><a href="#anime">My anime →</a></p>
+        </article>
+        <article>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M8 40 L76 12 L52 74 L42 48 Z"/><path d="M42 48 L76 12"/><path d="M10 66 q10 -8 20 0 t20 0" stroke-dasharray="3 6"/></svg>
+          <h3>Travelling</h3>
+          <p>Maths is a surprisingly good excuse to see the world. Research has taken me to:</p>
+          <ul class="stops"><li>Prague</li><li>Glasgow</li><li>Oxford</li><li>Lisbon</li></ul>
+          <p style="margin-top:10px">And I'm always plotting the next trip.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 44 h64 a32 26 0 0 1 -64 0 Z"/><path d="M30 70 h24"/><path d="M50 40 L72 8 M58 40 L78 14"/><path d="M24 34 q4 -8 0 -16 M36 34 q4 -8 0 -16"/></svg>
+          <h3>Food</h3>
+          <p>The best way to get to know a new city is to eat your way through it. Every conference trip doubles as a food tour.</p>
+          <p>Know a place I should try? Tell me.</p>
+        </article>
       </div>
-      <div>
-        <h3>Lately on my screen: anime</h3>
-        <p class="src">From my <a href="https://myanimelist.net/profile/koolkube">MyAnimeList</a>, updated weekly</p>
-        <div id="malRecent"><p class="empty">Checking the projector…</p></div>
-        <div id="malFavs"></div>
-      </div>
-    </div>
-    <section class="nums" aria-labelledby="nums-title">
-      <h3 id="nums-title">By the numbers</h3>
-      <p class="src">Every film I've logged on Letterboxd and every anime on my MyAnimeList, updated weekly. Film details from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabFilms" aria-selected="true" aria-controls="panelFilms">Films</button>
-        <button type="button" role="tab" id="tabAnime" aria-selected="false" aria-controls="panelAnime">Anime</button>
-      </div>
-      <div id="panelFilms" role="tabpanel" aria-labelledby="tabFilms"><p class="empty">Counting…</p></div>
-      <div id="panelAnime" role="tabpanel" aria-labelledby="tabAnime" hidden><p class="empty">Counting…</p></div>
     </section>
+
+    <section class="view" data-view="films" hidden>
+      <h2>My films.</h2>
+      <p class="src">Everything I've logged on <a href="https://letterboxd.com/zhekev/">Letterboxd</a>, updated weekly. Film details from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <div id="filmsView"><p class="empty">Counting…</p></div>
+    </section>
+
+    <section class="view" data-view="anime" hidden>
+      <h2>My anime.</h2>
+      <p class="src">Everything on my <a href="https://myanimelist.net/animelist/koolkube">MyAnimeList</a>, updated weekly. Genres via <a href="https://jikan.moe/">Jikan</a>.</p>
+      <div id="animeView"><p class="empty">Counting…</p></div>
+    </section>
+
     <div class="foot"><span>Recommendations welcome: <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a></span><span>Shh. Don't tell the reviewers.</span></div>
   </div>
 </div>
