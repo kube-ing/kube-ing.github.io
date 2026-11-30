@@ -190,14 +190,27 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .foodmap{margin:0 0 30px}
 .cm-box{border:2px dashed rgba(244,242,238,.35);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#1b1b1b,#0b0b0b 70%)}
 .cm{display:block;width:100%;height:420px}
-.cm-grat{fill:none;stroke:rgba(244,242,238,.07);stroke-dasharray:2 6}
-.cm-land{fill:rgba(244,242,238,.035);stroke:rgba(244,242,238,.55);stroke-width:1.2}
+.cm-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.cm-panel[hidden]{display:none}
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;margin-bottom:6px}
+.cm-title{font:700 26px/1 Caveat,cursive;color:#f4f2ee}
+.cm-back{font:600 13px Inter,system-ui,sans-serif;background:transparent;color:#f4f2ee;border:1.5px solid rgba(244,242,238,.5);border-radius:999px;min-height:36px;padding:0 14px}
+.cm-back[hidden]{display:none}
+.cm-land{fill:rgba(244,242,238,.02);stroke:rgba(244,242,238,.4);stroke-width:1;transition:fill .2s,stroke .2s}
+.cm-land.home,.cm-land.on{fill:rgba(244,242,238,.06);stroke:rgba(244,242,238,.75);stroke-width:1.4}
+.cm-land.has{stroke:rgba(244,242,238,.7);stroke-width:1.3;cursor:pointer}
+.cm-land.has.lit,.cm-land.has:hover{fill:rgba(227,36,27,.28);stroke:#ff4a3d}
+.cm-land.muted{fill:rgba(244,242,238,.01);stroke:rgba(244,242,238,.22)}
+@media (max-width:760px){.cm-wrap{grid-template-columns:minmax(0,1fr)}}
 .cm-city{cursor:pointer;outline:none}
 .cm-city circle{fill:rgba(244,242,238,.14);stroke:#f4f2ee;stroke-width:2;transition:fill .2s}
 .cm-city.hot circle{fill:rgba(227,36,27,.4);stroke:#ff4a3d}
 .cm-city:hover circle,.cm-city:focus-visible circle{fill:rgba(227,36,27,.6);stroke:#ff4a3d}
 .cm-lbl{font-family:Caveat,cursive;font-weight:700;fill:#f4f2ee;pointer-events:none;paint-order:stroke;stroke:#0b0b0b;stroke-width:4px}
 .cm-lbl tspan{fill:#ff4a3d}
+.cm-lbl tspan.more{fill:#9d9a94}
+.cm-num{font-family:Caveat,cursive;font-weight:700;fill:#f4f2ee;pointer-events:none}
+.cm-city.hot .cm-num{fill:#fff}
 .cm-far{cursor:pointer}.cm-far .cm-lbl{pointer-events:auto}
 .cm-arrow{fill:none;stroke:#f4f2ee;stroke-width:2;stroke-dasharray:5 6}
 .cm-hint{font:500 13px Inter,system-ui,sans-serif;color:#9d9a94;margin:8px 0 0}
@@ -215,6 +228,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .sm .leaflet-popup-content b{font:700 20px Caveat,cursive;color:#ff4a3d}
 .sm .leaflet-container a.leaflet-popup-close-button{color:#f4f2ee}
 .sm .leaflet-control-attribution{background:rgba(11,11,11,.8);color:#9d9a94}.sm .leaflet-control-attribution a{color:#bdbab4}
+.credit{font:500 11.5px Inter,system-ui,sans-serif;color:#6f6c67;margin:28px 0 0}
 details.more{margin:-8px 0 32px}
 details.more summary{cursor:pointer;font:700 24px Caveat,cursive;color:#ff4a3d;min-height:44px;display:inline-flex;align-items:center;list-style:none}
 details.more summary::-webkit-details-marker{display:none}
@@ -222,6 +236,7 @@ details.more summary::before{content:"+ ";margin-right:4px}
 details.more[open] summary::before{content:"− "}
 details.more .charts{margin:12px 0 0}
 .gh{font:700 clamp(32px,4vw,40px)/1.05 Caveat,cursive;margin:0 0 12px;color:#f4f2ee;border-top:2px dashed rgba(244,242,238,.3);padding-top:28px}
+.gridbar[hidden]{display:none}
 .gridbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;font:500 14px Inter,system-ui,sans-serif}
 .gridbar input{flex:0 1 320px;font:500 16px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid rgba(244,242,238,.45);background:#141414;color:#f4f2ee;padding:0 12px}
 .gridbar .count{color:#9d9a94;font-size:13.5px}

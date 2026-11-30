@@ -30,9 +30,9 @@ const top=rows=>(l,v)=>rows.length&&v===Math.max(...rows.map(r=>r[1]));
 const more=body=>`<details class="more"><summary>More stats</summary><div class="charts">${body}</div></details>`;
 
 // A grid of poster tiles with a search box and "Show more".
-function tileGrid(root,{items,noun,search,render,listClass='posters big',filter=null}){
-  let shown=PAGE;
-  root.innerHTML=`<div class="gridbar"><input type="search" placeholder="Search ${noun}…" aria-label="Search ${noun}">${filter?`<select aria-label="${esc(filter.label)}"><option value="">${esc(filter.all)}</option>${filter.values.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:''}<span class="count"></span></div><ul class="${listClass}"></ul><button type="button" class="moreBtn">Show more</button>`;
+function tileGrid(root,{items,noun,search,render,listClass='posters big',filter=null,page=PAGE,bare=false}){
+  let shown=page;
+  root.innerHTML=`<div class="gridbar"${bare?' hidden':''}><input type="search" placeholder="Search ${noun}…" aria-label="Search ${noun}">${filter?`<select aria-label="${esc(filter.label)}"><option value="">${esc(filter.all)}</option>${filter.values.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:''}<span class="count"></span></div><ul class="${listClass}"></ul><button type="button" class="moreBtn">Show more</button>`;
   const [input,sel,countEl,list,btn]=[root.querySelector('input'),root.querySelector('select'),root.querySelector('.count'),root.querySelector('ul'),root.querySelector('.moreBtn')];
   const draw=()=>{
     const q=input.value.toLowerCase().trim(),f=sel?sel.value:'';
@@ -42,9 +42,9 @@ function tileGrid(root,{items,noun,search,render,listClass='posters big',filter=
     btn.hidden=rows.length<=shown;
     btn.textContent=`Show more (${nf(rows.length-shown)} left)`;
   };
-  input.addEventListener('input',()=>{shown=PAGE;draw()});
-  if(sel)sel.addEventListener('input',()=>{shown=PAGE;draw()});
-  btn.addEventListener('click',()=>{shown+=PAGE;draw()});
+  input.addEventListener('input',()=>{shown=page;draw()});
+  if(sel)sel.addEventListener('input',()=>{shown=page;draw()});
+  btn.addEventListener('click',()=>{shown+=page;draw()});
   draw();
 }
 const poster=(src,alt)=>`<div class="pimg">${safeUrl(src)?`<img src="${safeUrl(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('?')">`:`<span aria-hidden="true">?</span>`}</div>`;
@@ -120,6 +120,7 @@ function renderAnime(doc){
 // Places without a score (Beli's padlock: fewer than 10 ratings in that category) are left out for now.
 const scoreClass=s=>s>=6.8?'hi':s>=3.5?'mid':'lo';
 const FOOD_CATS=[['Restaurant','Restaurants'],['Bakery','Bakeries']];
+const TOP_FOOD=20; // tiles shown at first; "Show more" adds 20 at a time
 function renderFood(doc,geo){
   const root=$('foodView');
   const places=((doc&&doc.places)||[]).filter(p=>p.score!=null).sort((a,b)=>a.rank-b.rank);
@@ -134,15 +135,13 @@ function renderFood(doc,geo){
   if(best.length)html+=chart('Best food cities',bars(best.map(([c,v])=>[c,v,v.toFixed(1)]),{max:10,hot:top(best)}),'average restaurant score, cities with 3+ restaurants');
   html+='</div>';
   html+=more(chart('Places per city',bars(cities.slice(0,10),{hot:top(cities.slice(0,10))}))+chart('Countries',bars(countries,{hot:top(countries)})));
-  html+=`<h3 class="gh">Ranked, best first</h3><div class="cats" role="group" aria-label="Category">${FOOD_CATS.filter(([c])=>byCat[c].length).map(([c,label],i)=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${i===0}">${esc(label)} <span>${nf(byCat[c].length)}</span></button>`).join('')}</div><div id="foodTiles"></div>`;
+  html+=`<h3 class="gh">Ranked, best first</h3><div class="cats" role="group" aria-label="Category">${FOOD_CATS.filter(([c])=>byCat[c].length).map(([c,label],i)=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${i===0}">${esc(label)}</button>`).join('')}</div><div id="foodTiles"></div>`;
   root.innerHTML=html;
   if(window.foodMap)window.foodMap.render($('foodMap'),places,geo);else $('foodMap').hidden=true;
   const show=cat=>{
     const items=byCat[cat];
     root.querySelectorAll('.cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
-    tileGrid($('foodTiles'),{items,noun:cat==='Bakery'?'bakeries':'restaurants',listClass:'plates',
-      filter:{label:'Filter by city',all:'All cities',values:count(items,p=>p.city).map(c=>c[0]).sort(),get:p=>p.city},
-      search:p=>[p.name,p.city,p.country,p.area,...(p.cuisines||[])].join(' '),
+    tileGrid($('foodTiles'),{items,noun:cat==='Bakery'?'bakeries':'restaurants',listClass:'plates',page:TOP_FOOD,bare:true,search:()=>'',
       render:p=>`<li><span class="rk">${window.foodMap?window.foodMap.doodle(p):''}<b>${esc(p.pos)}</b></span><span class="sc ${scoreClass(p.score)}">${esc(p.score.toFixed(1))}</span><div class="pn">${esc(p.name)}</div><small>${[esc(p.city),esc(p.country)].join(', ')}</small>${(p.cuisines&&p.cuisines.length)||p.price?`<small>${[p.price?esc(p.price):'',esc((p.cuisines||[]).join(', '))].filter(Boolean).join(' · ')}</small>`:''}</li>`});
   };
   root.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));

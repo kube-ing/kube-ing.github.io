@@ -239,46 +239,92 @@ export function parseMalFavorites(json, limit = 6) {
 }
 
 /* ------------------------------ Food map ------------------------------ */
-// data/food.json is edited by hand. This looks up a map position for each place once
-// (OpenStreetMap Nominatim: at most one request a second, results kept in data/food-geo.json).
-const MAX_GEOCODE_PER_RUN = 150;
+// data/food.json is edited by hand. This finds a map position for each place once and keeps it
+// in data/food-geo.json. Two free OpenStreetMap-based geocoders are used, politely (about one
+// request a second): Photon (komoot), which is good at fuzzy place names, then Nominatim.
+// A match only counts if its name really matches and it is near where the place should be
+// (its neighbourhood, a branch hint in the name such as "(Stirchley)", or the city). If nothing
+// matches, the pin goes at the neighbourhood and is marked approximate. Entries with
+// "manual": true are never changed, so a pin can be fixed by hand.
+const GEO_VERSION = 2;
+const MAX_GEOCODE_PER_RUN = 120;
 const km = (a, b) => { const R = 6371, r = x => x * Math.PI / 180; const dLat = r(b[0] - a[0]), dLon = r(b[1] - a[1]);
   return 2 * R * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLon / 2) ** 2)); };
-async function nominatim(q) {
-  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`;
-  const res = await get(url);
-  await sleep(1100);
-  return Array.isArray(res) && res[0] ? [Number(Number(res[0].lat).toFixed(5)), Number(Number(res[0].lon).toFixed(5))] : null;
+const round5 = x => Number(Number(x).toFixed(5));
+const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss');
+const STOP = new Set(['the', 'and', 'of', 'a', 'de', 'la', 'le', 'do', 'da', 'restaurant', 'restaurang', 'cafe', 'caffe', 'bar', 'grill', 'kitchen', 'house', 'eatery', 'co', 'place', 'street', 'food']);
+const tokens = s => fold(s).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(t => t.length > 1 && !STOP.has(t));
+export const cleanPlaceName = n => String(n).replace(/\(.*?\)/g, '').split(/\s[-|–]\s/)[0].replace(/[®™]/g, '').replace(/\s+/g, ' ').trim();
+// A location hint inside the name: "(Stirchley)", "- Castle Bromwich", "Brindleyplace", "Granby Street"...
+export function branchHint(name, city) {
+  const parts = [...String(name).matchAll(/\(([^)]*)\)/g)].map(m => m[1]);
+  const dash = String(name).replace(/\(.*?\)/g, '').split(/\s[-–]\s/).slice(1);
+  const generic = /street food|wine|gourmet|restaurant|formerly|indian|^\s*$/i;
+  const c = fold(city);
+  return [...parts, ...dash].map(h => h.replace(new RegExp(c, 'i'), '').trim()).filter(h => h && !generic.test(h) && !fold(h).includes(c))[0] || null;
 }
-export const cleanPlaceName = n => String(n).replace(/\(.*?\)/g, '').split(/\s[-|–]\s/)[0].replace(/[®™]/g, '').trim();
-async function geocodeFood() {
+// How well a found name matches: share of our name's words it has, or (slightly less) of its own words
+// we have, so "Panko" matches "Panko and Sushi Brindleyplace" but "Momo Station" doesn't match "Momos".
+export function nameScore(want, got) {
+  const a = tokens(cleanPlaceName(want)), bt = tokens(got), b = new Set(bt);
+  if (!a.length || !b.size) return 0;
+  if (a.join('') === bt.join('')) return 1; // "Beach Club" vs "Beachclub"
+  const m = a.filter(t => b.has(t)).length;
+  return Math.max(m / a.length, (m / bt.length) * 0.8);
+}
+async function photon(q, near) {
+  const u = `https://photon.komoot.io/api/?limit=10&q=${encodeURIComponent(q)}${near ? `&lat=${near[0]}&lon=${near[1]}` : ''}`;
+  const res = await get(u); await sleep(1100);
+  return ((res && res.features) || []).map(f => ({ name: f.properties && f.properties.name, ll: [round5(f.geometry.coordinates[1]), round5(f.geometry.coordinates[0])] }));
+}
+async function nominatim(q) {
+  const res = await get(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(q)}`); await sleep(1100);
+  return (Array.isArray(res) ? res : []).map(r => ({ name: r.name || String(r.display_name || '').split(',')[0], ll: [round5(r.lat), round5(r.lon)] }));
+}
+async function point(q) { const r = await nominatim(q); return r[0] ? r[0].ll : null; }
+// Best candidate: name must match; then the closest to the expected spot, within reach.
+export function pick(cands, want, anchor, reachKm) {
+  return cands.map(c => ({ ...c, s: nameScore(want, c.name), d: anchor ? km(c.ll, anchor) : 0 }))
+    .filter(c => c.s >= 0.6 && c.d <= reachKm).sort((x, y) => (y.s - x.s) || (x.d - y.d))[0] || null;
+}
+export async function geocodeFood() {
   const food = await readJson('data/food.json', null);
   if (!food || !Array.isArray(food.places)) return;
   const geo = await readJson('data/food-geo.json', { cities: {}, places: {} });
-  geo.cities ||= {}; geo.places ||= {};
-  let looked = 0, found = 0;
+  geo.cities ||= {}; geo.areas ||= {}; geo.places ||= {};
+  let done = 0, exact = 0, approx = 0;
   for (const p of food.places) {
-    if (looked >= MAX_GEOCODE_PER_RUN) break;
-    const cityKey = `${p.city}, ${p.country}`;
+    const key = `${p.name}|${p.city}`, old = geo.places[key];
+    if (old && (old.manual || old.v === GEO_VERSION)) continue;
+    if (done >= MAX_GEOCODE_PER_RUN) break;
+    done++;
     try {
-      if (!geo.cities[cityKey]) { looked++; const c = await nominatim(cityKey); if (c) geo.cities[cityKey] = c; }
-      const key = `${p.name}|${p.city}`;
-      if (geo.places[key]) continue;
-      const near = geo.cities[cityKey];
-      const tries = [...new Set([`${p.name}, ${p.city}, ${p.country}`, `${cleanPlaceName(p.name)}, ${p.city}, ${p.country}`])];
-      let hit = null;
-      for (const q of tries) {
-        looked++;
-        const c = await nominatim(q);
-        if (c && (!near || km(c, near) < 30)) { hit = c; break; } // ignore matches in the wrong town
+      const cityKey = `${p.city}, ${p.country}`;
+      if (!geo.cities[cityKey]) { const c = await point(cityKey); if (c) geo.cities[cityKey] = c; }
+      const city = geo.cities[cityKey];
+      const hint = branchHint(p.name, p.city);
+      const where = hint || p.area;
+      let anchor = city, reach = 15;
+      if (where) {
+        const ak = `${where}, ${cityKey}`;
+        if (!(ak in geo.areas)) { const a = await point(`${where}, ${p.city}, ${p.country}`); geo.areas[ak] = a && (!city || km(a, city) < 25) ? a : null; }
+        if (geo.areas[ak]) { anchor = geo.areas[ak]; reach = hint ? 3 : 5; }
       }
-      geo.places[key] = hit ? { lat: hit[0], lon: hit[1] } : { missing: true };
-      if (hit) found++;
+      const brand = cleanPlaceName(p.name);
+      let best = pick(await photon(`${brand} ${p.city}`, anchor), p.name, anchor, reach);
+      if (!best && brand !== p.name) best = pick(await photon(`${p.name} ${p.city}`, anchor), p.name, anchor, reach);
+      if (!best) best = pick(await nominatim(`${brand}, ${where ? where + ', ' : ''}${p.city}, ${p.country}`), p.name, anchor, reach);
+      if (!best && brand !== p.name) best = pick(await nominatim(`${p.name}, ${p.city}, ${p.country}`), p.name, anchor, reach);
+      if (best) { geo.places[key] = { lat: best.ll[0], lon: best.ll[1], v: GEO_VERSION }; exact++; }
+      else if (anchor && anchor !== city) { geo.places[key] = { lat: anchor[0], lon: anchor[1], approx: true, v: GEO_VERSION }; approx++; }
+      else geo.places[key] = { missing: true, v: GEO_VERSION };
     } catch (e) { console.warn(`Map: ${p.name}: ${e.message}`); }
   }
+  // drop places no longer in food.json
+  const keep = new Set(food.places.map(p => `${p.name}|${p.city}`));
+  for (const k of Object.keys(geo.places)) if (!keep.has(k)) delete geo.places[k];
   await writeJson('data/food-geo.json', geo);
-  const missing = Object.values(geo.places).filter(x => x.missing).length;
-  if (looked) console.log(`Map: looked up ${found} new places${missing ? `, ${missing} not found (shown at the city instead)` : ''}`);
+  if (done) console.log(`Map: checked ${done} places: ${exact} pinned exactly, ${approx} at their neighbourhood, ${done - exact - approx} not found`);
 }
 
 /* --------------------------------- main --------------------------------- */

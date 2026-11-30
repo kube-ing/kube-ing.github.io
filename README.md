@@ -53,7 +53,13 @@ Beli has no public API, so `data/food.json` is edited by hand. To add a place, o
 
 Commas matter in JSON: every entry except the last needs a comma after its closing `}`.
 
-**Maps:** the weekly update looks up each new place on OpenStreetMap and saves its position in `data/food-geo.json`. If a pin lands in the wrong spot, edit its `lat`/`lon` there. A place in a new city also needs that city found; the update handles that too.
+**Maps:** the weekly update looks up each new place on OpenStreetMap (Photon, then Nominatim) and saves its position in `data/food-geo.json`. A branch in the name, like "(Stirchley)" or "- Castle Bromwich", is used to pick the right branch. If a place can't be found, it is pinned at its neighbourhood as a hollow "rough location" pin, or left off the map.
+
+To fix a pin by hand, find the place in Google Maps or OpenStreetMap, copy its coordinates, and set them in `data/food-geo.json` with `"manual": true` so the update never changes it:
+
+```json
+"Inji|Birmingham": { "lat": 52.4791, "lon": -1.9021, "manual": true }
+```
 
 ## Fixing a film
 
