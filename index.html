@@ -168,6 +168,43 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .cap small{display:block;font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:#bdbab4;margin-top:2px}
 .stars{color:#ff4a3d;letter-spacing:1px}
 .empty{color:#bdbab4;font-size:20px}
+.nums{margin-top:clamp(40px,6vw,72px);border-top:2px dashed rgba(244,242,238,.3);padding-top:clamp(28px,4vw,44px)}
+.nums>h3{font:700 clamp(44px,6vw,64px)/1 Caveat,cursive;margin:0 0 6px;transform:rotate(-1deg)}
+.nums .src{font:500 13.5px Inter,system-ui,sans-serif;color:#bdbab4;margin:0 0 18px}
+.tabs{display:flex;gap:10px;margin:0 0 24px}
+.tabs button{font:700 26px Caveat,cursive;background:transparent;color:#f4f2ee;border:2px solid rgba(244,242,238,.5);border-radius:999px;min-height:46px;padding:0 22px}
+.tabs button[aria-selected=true]{background:#e3241b;border-color:#e3241b;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.tile{border:2px solid rgba(244,242,238,.55);border-radius:14px;padding:12px 16px}
+.tile b{display:block;font:700 clamp(38px,5vw,52px)/1 Caveat,cursive;color:#ff4a3d;font-variant-numeric:tabular-nums}
+.tile span{display:block;font:500 13.5px/1.35 Inter,system-ui,sans-serif;color:#d8d5cf;margin-top:4px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 32px;margin-bottom:32px}
+.chart h4{font:700 28px/1.1 Caveat,cursive;margin:0 0 8px;color:#f4f2ee}
+.chart .why{font:500 12.5px Inter,system-ui,sans-serif;color:#9d9a94;margin:-4px 0 8px}
+.bars{list-style:none;margin:0;padding:0;font:500 13.5px/1.3 Inter,system-ui,sans-serif}
+.bars li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:3px 0}
+.bars .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d8d5cf}
+.bars .tr{height:14px;border-bottom:1px dashed rgba(244,242,238,.25);position:relative}
+.bars .f{position:absolute;left:0;top:1px;bottom:1px;border-radius:3px;background:#f4f2ee;opacity:.9;transition:width .6s ease}
+.bars .f.hot{background:#e3241b;opacity:1}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:#bdbab4;white-space:nowrap}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;border:2px solid rgba(244,242,238,.55);margin:6px 0 8px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 13px Inter,system-ui,sans-serif;color:#d8d5cf}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.listbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;font:500 14.5px Inter,system-ui,sans-serif}
+.listbar input,.listbar select{font:500 16px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid rgba(244,242,238,.45);background:#141414;color:#f4f2ee;padding:0 12px}
+.listbar input{flex:1 1 220px}
+.listbar .count{color:#9d9a94;font-size:13.5px;margin-left:auto}
+.all{list-style:none;margin:0;padding:0;max-height:640px;overflow-y:auto;border-top:2px dashed rgba(244,242,238,.25)}
+.all li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px dashed rgba(244,242,238,.15)}
+.all .th{width:40px;aspect-ratio:2/3;border-radius:4px;background:#1c1c1c;overflow:hidden;border:1px solid rgba(244,242,238,.3)}
+.all .th img{width:100%;height:100%;object-fit:cover;display:block}
+.all .nm{font-size:21px;line-height:1.15}
+.all .nm a{color:#f4f2ee;background:none}
+.all .nm small{font:500 12.5px Inter,system-ui,sans-serif;color:#9d9a94;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.all .rt{font:500 14px Inter,system-ui,sans-serif;white-space:nowrap;text-align:right}
+@media (max-width:600px){.bars li{grid-template-columns:minmax(0,6em) minmax(0,1fr) 2.8em}.all .nm small{white-space:normal}}
 @media (max-width:820px){.screen{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:820px){.boards{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.secret .bar span{display:none}.secret .bar{justify-content:flex-end}}
@@ -399,6 +436,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <div id="malFavs"></div>
       </div>
     </div>
+    <section class="nums" aria-labelledby="nums-title">
+      <h3 id="nums-title">By the numbers</h3>
+      <p class="src" id="numsSrc">Every film I've logged on Letterboxd and every anime on my MyAnimeList, updated weekly. Film details from TMDB.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabFilms" aria-selected="true" aria-controls="panelFilms">Films</button>
+        <button type="button" role="tab" id="tabAnime" aria-selected="false" aria-controls="panelAnime">Anime</button>
+      </div>
+      <div id="panelFilms" role="tabpanel" aria-labelledby="tabFilms"><p class="empty">Counting…</p></div>
+      <div id="panelAnime" role="tabpanel" aria-labelledby="tabAnime" hidden><p class="empty">Counting…</p></div>
+    </section>
     <div class="foot"><span>Recommendations welcome: <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a></span><span>Shh. Don't tell the reviewers.</span></div>
   </div>
 </div>
@@ -529,7 +576,7 @@ const card=(title,url,img,meta)=>`<li><a href="${safeUrl(url)}"><div class="pimg
 const statusText=a=>{const st=esc(a.status||'');const ep=a.episodes_seen!=null?` · ep ${esc(a.episodes_seen)}${a.episodes_total?'/'+esc(a.episodes_total):''}`:'';return st+ep};
 let feedsLoaded=false;
 const loadFeeds=async()=>{
-  if(feedsLoaded)return;feedsLoaded=true;
+  if(feedsLoaded)return;feedsLoaded=true;loadStats();
   const none='<p class="empty">Nothing here yet. This fills in once a week, so check back soon.</p>';
   let d=null;
   try{const r=await fetch('data/feeds.json',{cache:'no-cache'});if(r.ok)d=await r.json()}catch(e){}
@@ -538,6 +585,96 @@ const loadFeeds=async()=>{
   const rec=d&&d.mal&&d.mal.recent||[],fav=d&&d.mal&&d.mal.favorites||[];
   $('malRecent').innerHTML=rec.length?`<ul class="posters">${rec.map(a=>card(a.title,a.url,a.image,statusText(a))).join('')}</ul>`:none;
   $('malFavs').innerHTML=fav.length?`<h4>All-time favourites</h4><ul class="posters">${fav.map(a=>card(a.title,a.url,a.image,'')).join('')}</ul>`:'';
+};
+
+/* ---------- full history + stats (films.json, anime.json) ---------- */
+const count=(arr,fn)=>{const m=new Map();for(const x of arr)for(const k of [].concat(fn(x)||[]))if(k!=null&&k!=='')m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])))};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const nf=n=>Number(n).toLocaleString('en-GB');
+const bars=(rows,{fmt=v=>nf(v),hot=null,max=null}={})=>{const m=max??Math.max(1,...rows.map(r=>r[1]));return `<ul class="bars">${rows.map(([l,v,extra])=>`<li><span class="l" title="${esc(l)}">${esc(l)}</span><span class="tr"><span class="f${hot&&hot(l,v)?' hot':''}" style="width:${v>0?Math.max(2,v/m*100).toFixed(1):0}%"></span></span><span class="v">${extra??fmt(v)}</span></li>`).join('')}</ul>`};
+const chart=(title,body,why='')=>`<div class="chart"><h4>${esc(title)}</h4>${why?`<p class="why">${esc(why)}</p>`:''}${body}</div>`;
+const tile=(v,label)=>`<div class="tile"><b>${v}</b><span>${label}</span></div>`;
+const starTxt=r=>r==null?'':'★'.repeat(Math.floor(r))+(r%1?'½':'');
+
+function filmPanel(doc){
+  const films=(doc&&doc.films)||[];
+  if(!films.length)return '<p class="empty">No films yet. This fills in after the weekly update.</p>';
+  const rated=films.filter(f=>f.rating!=null),withT=films.filter(f=>f.tmdb);
+  const mins=withT.map(f=>f.tmdb.runtime).filter(Boolean);
+  const decades=count(films,f=>f.year?Math.floor(f.year/10)*10+'s':null).sort((a,b)=>a[0].localeCompare(b[0]));
+  const favDecade=[...decades].sort((a,b)=>b[1]-a[1])[0];
+  const steps=[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(r=>[starTxt(r),rated.filter(f=>f.rating===r).length]).filter((r,i,arr)=>arr.slice(0,i+1).some(x=>x[1]));
+  const top=Math.max(...steps.map(s=>s[1]));
+  const oldest=[...films].filter(f=>f.year).sort((a,b)=>a.year-b.year)[0];
+  let html=`<div class="tiles">${tile(nf(films.length),'films logged')}${rated.length?tile(avg(rated.map(f=>f.rating)).toFixed(2),`average rating, out of 5 (${nf(rated.length)} rated)`):''}${mins.length?tile(nf(Math.round(mins.reduce((a,b)=>a+b,0)/60)),`hours of film${mins.length<films.length?` (from ${nf(mins.length)} films with runtimes)`:''}`):''}${tile(nf(rated.filter(f=>f.rating===5).length),'five-star films')}${favDecade?tile(esc(favDecade[0]),`favourite decade (${nf(favDecade[1])} films)`):''}${oldest?tile(esc(oldest.year),`oldest film: ${esc(oldest.name)}`):''}</div><div class="charts">`;
+  html+=chart('How I rate',bars(steps,{hot:(l,v)=>v===top}),`${nf(rated.length)} rated films`);
+  html+=chart('Films by decade',bars(decades,{hot:(l)=>favDecade&&l===favDecade[0]}),'by release year');
+  if(withT.length){
+    const g=count(withT,f=>f.tmdb.genres).slice(0,8);
+    html+=chart('Top genres',bars(g,{hot:(l,v)=>v===g[0][1]}),'a film can have several genres');
+    const gr=count(withT,f=>f.tmdb.genres).filter(([,n])=>n>=3).map(([gname,n])=>[gname,avg(withT.filter(f=>f.rating!=null&&f.tmdb.genres.includes(gname)).map(f=>f.rating))||0,n]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    if(gr.length)html+=chart('Best-rated genres',bars(gr.map(([l,v,n])=>[l,v,`${v.toFixed(1)}★`]),{max:5,hot:(l,v)=>v===gr[0][1]}),'average rating, genres with 3+ films');
+    const d=count(withT,f=>f.tmdb.directors).filter(([,n])=>n>=2).slice(0,6);
+    if(d.length)html+=chart('Directors I keep coming back to',bars(d,{hot:(l,v)=>v===d[0][1]}),'directors with 2+ films');
+    const c=count(withT,f=>f.tmdb.countries).slice(0,6);
+    if(c.length)html+=chart('Where the films come from',bars(c,{hot:(l,v)=>v===c[0][1]}),'production countries');
+  } else html+=chart('Genres, directors and more','<p class="empty">These appear after the first TMDB update.</p>');
+  html+='</div>';
+  const genres=count(withT,f=>f.tmdb.genres).map(x=>x[0]).sort();
+  html+=`<h4 style="font:700 30px Caveat,cursive;margin:0 0 10px">Every film</h4><div class="listbar"><input id="fq" type="search" placeholder="Search films, directors…" aria-label="Search films"><select id="fs" aria-label="Sort films"><option value="rd">Highest rated</option><option value="ra">Lowest rated</option><option value="yd">Newest release</option><option value="ya">Oldest release</option><option value="az">A to Z</option><option value="lg">Recently logged</option></select>${genres.length?`<select id="fg" aria-label="Filter by genre"><option value="">All genres</option>${genres.map(g=>`<option>${esc(g)}</option>`).join('')}</select>`:''}<span class="count" id="fc"></span></div><ul class="all" id="fl"></ul>`;
+  return html;
+}
+function drawFilmList(films){
+  const q=($('fq').value||'').toLowerCase().trim(),sort=$('fs').value,g=$('fg')?$('fg').value:'';
+  let rows=films.filter(f=>(!g||(f.tmdb&&f.tmdb.genres.includes(g)))&&(!q||[f.name,f.year,...(f.tmdb?f.tmdb.directors:[]),...(f.tmdb?f.tmdb.genres:[])].join(' ').toLowerCase().includes(q)));
+  const by={rd:(a,b)=>(b.rating??-1)-(a.rating??-1),ra:(a,b)=>(a.rating??9)-(b.rating??9),yd:(a,b)=>(b.year||0)-(a.year||0),ya:(a,b)=>(a.year||9999)-(b.year||9999),az:(a,b)=>a.name.localeCompare(b.name),lg:(a,b)=>String(b.watched||b.logged||'').localeCompare(String(a.watched||a.logged||''))};
+  rows.sort((a,b)=>by[sort](a,b)||a.name.localeCompare(b.name));
+  $('fc').textContent=`${nf(rows.length)} of ${nf(films.length)} films`;
+  $('fl').innerHTML=rows.map(f=>{const t=f.tmdb;const meta=[t&&t.directors.length?t.directors.join(', '):'',t?t.genres.slice(0,3).join(', '):'',t&&t.runtime?t.runtime+' min':''].filter(Boolean).map(esc).join(' · ');
+    return `<li><span class="th">${t&&safeUrl(t.poster)?`<img src="${safeUrl(t.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="nm"><a href="${safeUrl(f.uri)}">${esc(f.name)}</a> <span style="color:#9d9a94;font-size:17px">${esc(f.year||'')}</span>${meta?`<small>${meta}</small>`:''}</span><span class="rt">${f.rating!=null?stars(f.rating):'<span style="color:#9d9a94">not rated</span>'}${f.rewatch?' <span title="rewatched" style="color:#9d9a94">↻</span>':''}</span></li>`}).join('')||'<li><span></span><span class="empty">No films match.</span><span></span></li>';
+}
+
+const ST_COL={'Watching':'#e3241b','Completed':'#f4f2ee','On-Hold':'#8d8a85','Dropped':'#4a4744','Plan to Watch':'#2c2c2c'};
+function animePanel(doc){
+  const all=(doc&&doc.anime)||[];
+  if(!all.length)return '<p class="empty">No anime yet. This fills in after the weekly update.</p>';
+  const seen=all.filter(a=>a.status!=='Plan to Watch'),scored=seen.filter(a=>a.score);
+  const eps=seen.reduce((n,a)=>n+(a.episodes_seen||0),0);
+  const st=count(all,a=>a.status);
+  let html=`<div class="tiles">${tile(nf(seen.length),'anime started')}${tile(nf(all.filter(a=>a.status==='Completed').length),'completed')}${tile(nf(eps),'episodes watched')}${tile(nf(Math.round(eps*24/60/24)),'days of anime (at ~24 min an episode)')}${scored.length?tile(avg(scored.map(a=>a.score)).toFixed(2),`mean score, out of 10 (${nf(scored.length)} scored)`):''}${tile(nf(all.filter(a=>a.status==='Watching').length),'watching right now')}</div><div class="charts">`;
+  html+=chart('My list',`<div class="stack" aria-hidden="true">${st.map(([s,n])=>`<i style="width:${n/all.length*100}%;background:${ST_COL[s]||'#666'}"></i>`).join('')}</div><div class="legend">${st.map(([s,n])=>`<span><i style="background:${ST_COL[s]||'#666'};outline:1px solid rgba(244,242,238,.4)"></i>${esc(s)} ${nf(n)}</span>`).join('')}</div>`,'by status');
+  if(scored.length){const sc=[10,9,8,7,6,5,4,3,2,1].map(n=>[String(n),scored.filter(a=>a.score===n).length]).filter((r,i,arr)=>r[1]||arr.slice(i).some(x=>x[1]));const t=Math.max(...sc.map(x=>x[1]));html+=chart('How I score',bars(sc,{hot:(l,v)=>v===t}),'out of 10')}
+  const g=count(seen,a=>a.genres).slice(0,8);
+  if(g.length)html+=chart('Top genres',bars(g,{hot:(l,v)=>v===g[0][1]}),'genres and themes, an anime can have several');
+  const s=count(seen,a=>a.studios).slice(0,6);
+  if(s.length)html+=chart('Favourite studios',bars(s,{hot:(l,v)=>v===s[0][1]}),'by number of anime');
+  const ty=count(seen,a=>a.type).slice(0,6);
+  if(ty.length)html+=chart('Formats',bars(ty,{hot:(l,v)=>v===ty[0][1]}));
+  const dec=count(seen,a=>a.year?Math.floor(a.year/10)*10+'s':null).sort((a,b)=>a[0].localeCompare(b[0]));
+  if(dec.length)html+=chart('Anime by decade',bars(dec,{hot:(l,v)=>v===Math.max(...dec.map(x=>x[1]))}),'by start year');
+  if(!g.length)html+=chart('Genres and studios','<p class="empty">These appear after the next weekly update.</p>');
+  html+=`</div><h4 style="font:700 30px Caveat,cursive;margin:0 0 10px">Every anime</h4><div class="listbar"><input id="aq" type="search" placeholder="Search anime, studios…" aria-label="Search anime"><select id="as" aria-label="Sort anime"><option value="sd">Highest scored</option><option value="up">Recently updated</option><option value="ep">Most episodes</option><option value="az">A to Z</option></select><select id="af" aria-label="Filter by status"><option value="">All statuses</option>${st.map(([x])=>`<option>${esc(x)}</option>`).join('')}</select><span class="count" id="ac"></span></div><ul class="all" id="al"></ul>`;
+  return html;
+}
+function drawAnimeList(all){
+  const q=($('aq').value||'').toLowerCase().trim(),sort=$('as').value,f=$('af').value;
+  let rows=all.filter(a=>(!f||a.status===f)&&(!q||[a.title,...(a.studios||[]),...(a.genres||[])].join(' ').toLowerCase().includes(q)));
+  const by={sd:(a,b)=>(b.score||0)-(a.score||0),up:(a,b)=>String(b.updated||'').localeCompare(String(a.updated||'')),ep:(a,b)=>(b.episodes_seen||0)-(a.episodes_seen||0),az:(a,b)=>a.title.localeCompare(b.title)};
+  rows.sort((a,b)=>by[sort](a,b)||a.title.localeCompare(b.title));
+  $('ac').textContent=`${nf(rows.length)} of ${nf(all.length)} anime`;
+  $('al').innerHTML=rows.map(a=>{const meta=[a.type,a.year,(a.studios||[]).join(', '),(a.genres||[]).slice(0,3).join(', ')].filter(Boolean).map(esc).join(' · ');
+    return `<li><span class="th">${safeUrl(a.image)?`<img src="${safeUrl(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="nm"><a href="${safeUrl(a.url)}">${esc(a.title)}</a>${meta?`<small>${meta}</small>`:''}</span><span class="rt">${a.score?`<span class="stars">${esc(a.score)}</span>/10`:''}<small style="display:block;color:#9d9a94;font-size:12.5px">${esc(a.status||'')}${a.episodes_seen?` · ${esc(a.episodes_seen)}${a.episodes_total?'/'+esc(a.episodes_total):''} ep`:''}</small></span></li>`}).join('')||'<li><span></span><span class="empty">No anime match.</span><span></span></li>';
+}
+const setTab=t=>{const f=t==='films';$('tabFilms').setAttribute('aria-selected',f);$('tabAnime').setAttribute('aria-selected',!f);$('panelFilms').hidden=!f;$('panelAnime').hidden=f};
+$('tabFilms').addEventListener('click',()=>setTab('films'));$('tabAnime').addEventListener('click',()=>setTab('anime'));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const toAnime=$('tabAnime').getAttribute('aria-selected')!=='true';setTab(toAnime?'anime':'films');$(toAnime?'tabAnime':'tabFilms').focus()}});
+const loadStats=async()=>{
+  const getJ=async u=>{try{const r=await fetch(u,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
+  const [fd,ad]=await Promise.all([getJ('data/films.json'),getJ('data/anime.json')]);
+  $('panelFilms').innerHTML=filmPanel(fd);
+  if(fd&&fd.films&&fd.films.length){const go=()=>drawFilmList(fd.films);['fq','fs','fg'].forEach(id=>$(id)&&$(id).addEventListener('input',go));go()}
+  $('panelAnime').innerHTML=animePanel(ad);
+  if(ad&&ad.anime&&ad.anime.length){const go=()=>drawAnimeList(ad.anime);['aq','as','af'].forEach(id=>$(id).addEventListener('input',go));go()}
 };
 
 /* ---------- secret page: #secret, Konami code, or 5 quick monogram clicks ---------- */
