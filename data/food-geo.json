@@ -88,351 +88,627 @@
  },
  "places": {
   "Fuji Ramen|Tokyo": {
-   "lat": 35.71242,
-   "lon": 139.79239
+   "lat": 35.71441,
+   "lon": 139.79033,
+   "approx": true,
+   "v": 2
   },
   "Quattro Teste|Lisbon": {
-   "missing": true
+   "lat": 38.71224,
+   "lon": -9.13574,
+   "approx": true,
+   "v": 2
   },
   "Cafe Winkel 43|Amsterdam": {
    "lat": 52.37908,
-   "lon": 4.88623
+   "lon": 4.88623,
+   "v": 2
   },
   "Knoops|Oxford": {
    "lat": 51.75409,
-   "lon": -1.25648
+   "lon": -1.25648,
+   "v": 2
   },
   "Madaq Chocolatier|Haarlem": {
    "lat": 52.37859,
-   "lon": 4.63282
+   "lon": 4.63282,
+   "v": 2
   },
   "Day Dream Deli|The Hague": {
    "lat": 52.07946,
-   "lon": 4.305
+   "lon": 4.305,
+   "v": 2
   },
   "Mount Fuji|Birmingham": {
    "lat": 52.47727,
-   "lon": -1.89439
+   "lon": -1.89439,
+   "v": 2
   },
   "Saint Paul's Market|Birmingham": {
    "lat": 52.48581,
-   "lon": -1.90413
+   "lon": -1.90413,
+   "v": 2
   },
   "Lilla Kafferosteriet|Malmö": {
    "lat": 55.60456,
-   "lon": 13.00289
+   "lon": 13.00289,
+   "v": 2
   },
   "Fabel Friet Runstraat|Amsterdam": {
    "lat": 52.36881,
-   "lon": 4.88404
+   "lon": 4.88404,
+   "v": 2
   },
   "Pastéis de Belém|Lisbon": {
    "lat": 38.69748,
-   "lon": -9.20332
+   "lon": -9.20332,
+   "v": 2
   },
   "Ye Ye Noodle & Dumpling|London": {
-   "missing": true
+   "lat": 51.5182,
+   "lon": -0.07756,
+   "v": 2
   },
   "HANBAO|Birmingham": {
-   "missing": true
+   "lat": 52.47585,
+   "lon": -1.88546,
+   "approx": true,
+   "v": 2
   },
   "Cherry Red's Cafe Bar|Birmingham": {
-   "missing": true
+   "lat": 52.47694,
+   "lon": -1.89498,
+   "approx": true,
+   "v": 2
   },
   "St. Jakobs Stenugnsbageri|Malmö": {
-   "lat": 55.59943,
-   "lon": 13.00092
+   "lat": 55.60969,
+   "lon": 12.99997,
+   "v": 2
   },
   "Bonehead|Birmingham": {
    "lat": 52.47705,
-   "lon": -1.90107
+   "lon": -1.90107,
+   "v": 2
   },
   "Inji|Birmingham": {
    "lat": 52.53492,
-   "lon": -1.82819
+   "lon": -1.82819,
+   "v": 2
   },
   "Frens Haringhandel|Amsterdam": {
    "lat": 52.36729,
-   "lon": 4.88944
+   "lon": 4.88943,
+   "v": 2
   },
   "Bartine Bakery & Market|The Hague": {
    "lat": 52.08194,
-   "lon": 4.29897
+   "lon": 4.29897,
+   "v": 2
   },
   "Hagen Espresso Bar (Hagen Kleine Gartmanplantsoen)|Amsterdam": {
    "lat": 52.36256,
-   "lon": 4.88353
+   "lon": 4.88353,
+   "v": 2
   },
   "Amorino Gelato - Birmingham|Birmingham": {
-   "missing": true
+   "lat": 52.48569,
+   "lon": -1.8711,
+   "approx": true,
+   "v": 2
   },
   "Restaurang Niagara|Malmö": {
    "lat": 55.60883,
-   "lon": 12.99411
+   "lon": 12.99411,
+   "v": 2
   },
   "Lloyd Coffee Eatery - Luxembourg Royal Hamilius|Luxembourg": {
-   "missing": true
+   "lat": 49.61034,
+   "lon": 6.12699,
+   "approx": true,
+   "v": 2
   },
   "Vietnamese Street Kitchen|Birmingham": {
    "lat": 52.4773,
-   "lon": -1.89303
+   "lon": -1.89303,
+   "v": 2
   },
   "Las Muns|Lisbon": {
-   "lat": 38.76735,
-   "lon": -9.0963
+   "lat": 38.71339,
+   "lon": -9.14555,
+   "approx": true,
+   "v": 2
   },
   "P.O.P - wine tasting & gourmet store|Lisbon": {
-   "lat": 38.69615,
-   "lon": -9.17854
+   "lat": 38.71833,
+   "lon": -9.12508,
+   "approx": true,
+   "v": 2
   },
   "Hart Bakery Holmen|Copenhagen": {
    "lat": 55.67961,
-   "lon": 12.60108
+   "lon": 12.60108,
+   "v": 2
   },
   "Chai Peedika | South Indian Restaurant|Birmingham": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "Le Glacier|Knokke-Heist": {
    "lat": 51.34163,
-   "lon": 3.24497
+   "lon": 3.24497,
+   "v": 2
   },
   "Panko and Sushi Brindleyplace|Birmingham": {
-   "missing": true
+   "lat": 52.43987,
+   "lon": -1.99342,
+   "approx": true,
+   "v": 2
   },
   "Najar's Place|Oxford": {
    "lat": 51.75575,
-   "lon": -1.25907
+   "lon": -1.25907,
+   "v": 2
   },
   "S:t Jakobs Stenugnsbageri|Malmö": {
    "lat": 55.60796,
-   "lon": 12.99129
+   "lon": 12.99129,
+   "v": 2
   },
   "Doori Korean Fried Chicken|Helsingborg": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "Restaurant Samurai|Luxembourg": {
    "lat": 49.61073,
-   "lon": 6.12757
+   "lon": 6.12757,
+   "v": 2
   },
   "Brasserie \"Favorite\"|Luxembourg": {
    "lat": 49.6104,
-   "lon": 6.12973
+   "lon": 6.12973,
+   "v": 2
   },
   "Attic Brew Co.|Birmingham": {
    "lat": 52.42626,
-   "lon": -1.9254
+   "lon": -1.9254,
+   "v": 2
   },
   "Saints of Mokha Coffee Roasters|Leicester": {
-   "missing": true
+   "lat": 52.63492,
+   "lon": -1.12923,
+   "approx": true,
+   "v": 2
   },
   "Copenhagen Coffee Lab - Baixa|Lisbon": {
-   "lat": 38.71279,
-   "lon": -9.13709
+   "lat": 38.7108,
+   "lon": -9.13538,
+   "v": 2
   },
   "Halawaat|Birmingham": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "KEJSER SAUSAGE|Copenhagen": {
    "lat": 55.67781,
-   "lon": 12.59705
+   "lon": 12.59705,
+   "v": 2
   },
   "Taste of Asia|Bruges": {
    "lat": 51.21172,
-   "lon": 3.22042
+   "lon": 3.22042,
+   "v": 2
   },
   "Tofu Vegan Gloucester Road|London": {
    "lat": 51.49792,
-   "lon": -0.18361
+   "lon": -0.18361,
+   "v": 2
   },
   "Bagel Break|Leicester": {
-   "missing": true
+   "lat": 52.64031,
+   "lon": -1.13,
+   "v": 2
   },
   "Hickory's - Castle Bromwich|Birmingham": {
-   "lat": 52.47912,
-   "lon": -1.96475
+   "lat": 52.51453,
+   "lon": -1.80576,
+   "approx": true,
+   "v": 2
   },
   "WASBAR|Bruges": {
    "lat": 51.20853,
-   "lon": 3.22383
+   "lon": 3.22383,
+   "v": 2
   },
   "Manteigaria|Lisbon": {
-   "lat": 38.7353,
-   "lon": -9.14466
+   "lat": 38.71149,
+   "lon": -9.1381,
+   "v": 2
   },
   "Taikula Chicken|Birmingham": {
    "lat": 52.47424,
-   "lon": -1.89706
+   "lon": -1.89706,
+   "v": 2
   },
   "Olivia Lisboa|Lisbon": {
    "lat": 38.73783,
-   "lon": -9.14991
+   "lon": -9.14991,
+   "v": 2
   },
   "The Alchemist Brindleyplace|Birmingham": {
-   "missing": true
+   "lat": 52.43987,
+   "lon": -1.99342,
+   "approx": true,
+   "v": 2
   },
   "The Best Croissant of My Street|Lisbon": {
-   "missing": true
+   "lat": 38.73644,
+   "lon": -9.14982,
+   "approx": true,
+   "v": 2
   },
   "Ground Burger|Lisbon": {
    "lat": 38.73546,
-   "lon": -9.15434
+   "lon": -9.15434,
+   "v": 2
   },
   "Casa do Alentejo|Lisbon": {
    "lat": 38.71592,
-   "lon": -9.13985
+   "lon": -9.13985,
+   "v": 2
   },
   "The Royal Oak|Birmingham": {
    "lat": 52.5077,
-   "lon": -1.9532
+   "lon": -1.9532,
+   "v": 2
   },
   "Kagefryd|Helsingør": {
    "lat": 56.03468,
-   "lon": 12.61312
+   "lon": 12.61312,
+   "v": 2
   },
   "chaiiwala® Granby Street|Leicester": {
    "lat": 52.63301,
-   "lon": -1.12869
+   "lon": -1.12869,
+   "v": 2
   },
   "RUMA (formerly De beste Lekkernij)|Amsterdam": {
-   "missing": true
+   "lat": 52.37198,
+   "lon": 4.88473,
+   "approx": true,
+   "v": 2
   },
   "The Thai Classic|Birmingham": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "Gasoline Grill - Street food|Copenhagen": {
    "lat": 55.67775,
-   "lon": 12.59716
+   "lon": 12.59716,
+   "v": 2
   },
   "Bayt Al Yemeni|Birmingham": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "Malmö Brewing Co & Taproom|Malmö": {
-   "missing": true
+   "lat": 55.59341,
+   "lon": 13.00762,
+   "v": 2
   },
   "Gateau Södra Förstadsgatan|Malmö": {
-   "missing": true
+   "lat": 55.599,
+   "lon": 13.00108,
+   "v": 2
   },
   "The Selly Park Tavern|Birmingham": {
-   "missing": true
+   "lat": 52.44731,
+   "lon": -1.91244,
+   "v": 2
   },
   "The Bifanas of Afonso|Lisbon": {
    "lat": 38.71153,
-   "lon": -9.13564
+   "lon": -9.13564,
+   "v": 2
   },
   "Australian - Belgian Waffles and Ice Cream|Bruges": {
-   "lat": 51.34988,
-   "lon": 3.28902
+   "lat": 51.20914,
+   "lon": 3.22323,
+   "v": 2
   },
   "The Covered Wagon|Birmingham": {
-   "missing": true
+   "lat": 52.43862,
+   "lon": -1.87047,
+   "v": 2
   },
   "Kulturværftets Spisehus|Helsingør": {
    "lat": 56.03834,
-   "lon": 12.61538
+   "lon": 12.61538,
+   "v": 2
   },
   "Tonkotsu Birmingham Grand Central|Birmingham": {
-   "missing": true
+   "lat": 52.47785,
+   "lon": -1.8981,
+   "v": 2
   },
   "Satellite Sportscafé|Amsterdam": {
    "lat": 52.36405,
-   "lon": 4.88347
+   "lon": 4.88347,
+   "v": 2
   },
   "Popeyes Louisiana Chicken|Birmingham": {
-   "missing": true
+   "lat": 52.48569,
+   "lon": -1.8711,
+   "approx": true,
+   "v": 2
   },
   "Smørrebrod stand|Copenhagen": {
-   "missing": true
+   "lat": 55.67237,
+   "lon": 12.58858,
+   "approx": true,
+   "v": 2
   },
   "Medicine Bakery|Birmingham": {
-   "lat": 52.46692,
-   "lon": -1.92909
+   "lat": 52.4763,
+   "lon": -1.90452,
+   "v": 2
   },
   "Möllans Falafel Malmö|Malmö": {
    "lat": 55.59541,
-   "lon": 13.00909
+   "lon": 13.00909,
+   "v": 2
   },
   "Original Patty Men (Stirchley)|Birmingham": {
-   "lat": 52.47841,
-   "lon": -1.89034
+   "lat": 52.4294,
+   "lon": -1.92035,
+   "approx": true,
+   "v": 2
   },
   "Rudy's Pizza Napoletana - Birmingham|Birmingham": {
    "lat": 52.4799,
-   "lon": -1.9005
+   "lon": -1.9005,
+   "v": 2
   },
   "Pho Birmingham|Birmingham": {
    "lat": 52.47768,
-   "lon": -1.89862
+   "lon": -1.89862,
+   "v": 2
   },
   "The Soak Bar & Grill|Birmingham": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "Miguel Castro e Silva|Lisbon": {
-   "missing": true
+   "lat": 38.70735,
+   "lon": -9.14597,
+   "v": 2
   },
   "P&D GRAN CAFFE'|Liverpool": {
-   "missing": true
+   "lat": 53.4156,
+   "lon": -3.00168,
+   "v": 2
   },
   "Hawaiian Poké Bowl - Brugge Simon Stevinplein|Bruges": {
    "lat": 51.2068,
-   "lon": 3.22292
+   "lon": 3.22292,
+   "v": 2
   },
   "Ramen Chef Rossio|Lisbon": {
    "lat": 38.71501,
-   "lon": -9.14014
+   "lon": -9.14014,
+   "v": 2
   },
   "De Carré|Bruges": {
    "lat": 51.20917,
-   "lon": 3.22375
+   "lon": 3.22375,
+   "v": 2
   },
   "Bar Blu|Bruges": {
    "lat": 51.20579,
-   "lon": 3.21939
+   "lon": 3.21939,
+   "v": 2
   },
   "Kebab- & Falafeltime|Lund": {
-   "missing": true
+   "lat": 55.70641,
+   "lon": 13.19058,
+   "v": 2
   },
   "Birmingham Blue Nile Restaurant|Birmingham": {
-   "missing": true
+   "lat": 52.49027,
+   "lon": -1.90889,
+   "v": 2
   },
   "Boulangerie Riga|Arlon": {
    "lat": 49.68061,
-   "lon": 5.81083
+   "lon": 5.81083,
+   "v": 2
   },
   "Nando's Birmingham - New Street|Birmingham": {
-   "lat": 52.56089,
-   "lon": -1.82521
+   "lat": 52.47762,
+   "lon": -1.89774,
+   "v": 2
   },
   "Steff's Place|Kastrup": {
-   "lat": 55.62875,
-   "lon": 12.64371
+   "lat": 55.62936,
+   "lon": 12.64965,
+   "v": 2
   },
   "Beach Club Tien|Zandvoort": {
-   "missing": true
+   "lat": 52.37339,
+   "lon": 4.52476,
+   "v": 2
   },
   "Greg Monsieur|Amsterdam": {
-   "missing": true
+   "lat": 52.35335,
+   "lon": 4.89696,
+   "approx": true,
+   "v": 2
   },
   "Dave's Hot Chicken|Birmingham": {
    "lat": 52.47942,
-   "lon": -1.90042
+   "lon": -1.90042,
+   "v": 2
   },
   "Rosa's Thai Birmingham|Birmingham": {
    "lat": 52.47986,
-   "lon": -1.90512
+   "lon": -1.90512,
+   "v": 2
   },
   "Le Héros|Knokke-Heist": {
-   "missing": true
+   "missing": true,
+   "v": 2
   },
   "Espresso House|Helsingborg": {
-   "lat": 56.04413,
-   "lon": 12.69403
+   "lat": 56.04726,
+   "lon": 12.69442,
+   "v": 2
   },
   "Momos|Liverpool": {
-   "lat": 53.45326,
-   "lon": -2.74177
+   "missing": true,
+   "v": 2
   },
   "O'Tacos Luxembourg Place d'Armes|Luxembourg": {
-   "missing": true
+   "lat": 49.61124,
+   "lon": 6.12954,
+   "v": 2
   }
+ },
+ "areas": {
+  "Nishi-Asakusa, Tokyo, Japan": [
+   35.71441,
+   139.79033
+  ],
+  "Santa Maria Maior, Lisbon, Portugal": [
+   38.71224,
+   -9.13574
+  ],
+  "Jordaan, Amsterdam, Netherlands": [
+   52.37542,
+   4.8811
+  ],
+  "City Centre, Oxford, United Kingdom": [
+   51.752,
+   -1.25778
+  ],
+  "Bullring, Birmingham, United Kingdom": [
+   52.47694,
+   -1.89498
+  ],
+  "Jewellery Quarter, Birmingham, United Kingdom": [
+   52.48792,
+   -1.91161
+  ],
+  "Gamla staden, Malmö, Sweden": [
+   55.60448,
+   12.99987
+  ],
+  "Grachtengordel, Amsterdam, Netherlands": [
+   52.37198,
+   4.88473
+  ],
+  "Belém, Lisbon, Portugal": [
+   38.70554,
+   -9.21323
+  ],
+  "Spitalfields, London, United Kingdom": [
+   51.51953,
+   -0.07517
+  ],
+  "Digbeth, Birmingham, United Kingdom": [
+   52.47585,
+   -1.88546
+  ],
+  "Hagen Kleine Gartmanplantsoen, Amsterdam, Netherlands": [
+   52.36256,
+   4.88353
+  ],
+  "City Centre, Birmingham, United Kingdom": [
+   52.48569,
+   -1.8711
+  ],
+  "Royal Hamilius, Luxembourg, Luxembourg": [
+   49.61034,
+   6.12699
+  ],
+  "Bairro Alto, Lisbon, Portugal": [
+   38.71339,
+   -9.14555
+  ],
+  "São Vicente, Lisbon, Portugal": [
+   38.71833,
+   -9.12508
+  ],
+  "Holmen, Copenhagen, Denmark": [
+   55.68148,
+   12.60506
+  ],
+  "Westside, Birmingham, United Kingdom": [
+   52.43987,
+   -1.99342
+  ],
+  "Leicester City Centre, Leicester, United Kingdom": [
+   52.63492,
+   -1.12923
+  ],
+  "Baixa, Lisbon, Portugal": [
+   38.71012,
+   -9.13702
+  ],
+  "Christianshavn, Copenhagen, Denmark": [
+   55.67237,
+   12.58858
+  ],
+  "Ezelstraat Quarter, Bruges, Belgium": null,
+  "South Kensington, London, United Kingdom": [
+   51.49558,
+   -0.18314
+  ],
+  "Castle Bromwich, Birmingham, United Kingdom": [
+   52.51453,
+   -1.80576
+  ],
+  "Steenstraat Quarter, Bruges, Belgium": null,
+  "Alfama, Lisbon, Portugal": [
+   38.71177,
+   -9.12838
+  ],
+  "Chinese Quarter, Birmingham, United Kingdom": [
+   52.47485,
+   -1.89747
+  ],
+  "Avenidas Novas, Lisbon, Portugal": [
+   38.73644,
+   -9.14982
+  ],
+  "Södra Förstaden, Malmö, Sweden": null,
+  "Belgian Waffles and Ice Cream, Bruges, Belgium": null,
+  "Leidseplein, Amsterdam, Netherlands": [
+   52.36396,
+   4.88276
+  ],
+  "Möllevången, Malmö, Sweden": [
+   55.59345,
+   13.01287
+  ],
+  "Stirchley, Birmingham, United Kingdom": [
+   52.4294,
+   -1.92035
+  ],
+  "Cais do Sodre, Lisbon, Portugal": [
+   38.70615,
+   -9.14683
+  ],
+  "Brugge Simon Stevinplein, Bruges, Belgium": [
+   51.20658,
+   3.22314
+  ],
+  "New Street, Birmingham, United Kingdom": [
+   52.47935,
+   -1.90107
+  ],
+  "De Pijp, Amsterdam, Netherlands": [
+   52.35335,
+   4.89696
+  ]
  }
 }
