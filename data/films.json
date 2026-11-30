@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T01:17:38.821Z",
+ "updated": "2026-11-30T01:49:39.644Z",
  "source": "Letterboxd export 2026-11-30 + weekly RSS",
  "films": [
   {
@@ -29,7 +29,8 @@
     ],
     "language": "ko"
    },
-   "tmdbId": 496243
+   "tmdbId": 496243,
+   "hidden": false
   },
   {
    "name": "Jojo Rabbit",
@@ -59,7 +60,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 515001
+   "tmdbId": 515001,
+   "hidden": false
   },
   {
    "name": "Interstellar",
@@ -89,7 +91,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 157336
+   "tmdbId": 157336,
+   "hidden": false
   },
   {
    "name": "Inglourious Basterds",
@@ -119,7 +122,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 16869
+   "tmdbId": 16869,
+   "hidden": false
   },
   {
    "name": "The Batman",
@@ -148,7 +152,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 414906
+   "tmdbId": 414906,
+   "hidden": false
   },
   {
    "name": "The Shawshank Redemption",
@@ -176,7 +181,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 278
+   "tmdbId": 278,
+   "hidden": false
   },
   {
    "name": "The Godfather",
@@ -204,7 +210,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 238
+   "tmdbId": 238,
+   "hidden": false
   },
   {
    "name": "Civil War",
@@ -235,7 +242,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 929590
+   "tmdbId": 929590,
+   "hidden": false
   },
   {
    "name": "Django Unchained",
@@ -263,7 +271,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 68718
+   "tmdbId": 68718,
+   "hidden": false
   },
   {
    "name": "Whiplash",
@@ -292,7 +301,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 244786
+   "tmdbId": 244786,
+   "hidden": false
   },
   {
    "name": "Hacksaw Ridge",
@@ -323,7 +333,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 324786
+   "tmdbId": 324786,
+   "hidden": false
   },
   {
    "name": "Catch Me If You Can",
@@ -351,7 +362,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 640
+   "tmdbId": 640,
+   "hidden": false
   },
   {
    "name": "The Secret Life of Walter Mitty",
@@ -382,7 +394,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 116745
+   "tmdbId": 116745,
+   "hidden": false
   },
   {
    "name": "The Silence of the Lambs",
@@ -411,7 +424,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 274
+   "tmdbId": 274,
+   "hidden": false
   },
   {
    "name": "BlacKkKlansman",
@@ -440,7 +454,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 487558
+   "tmdbId": 487558,
+   "hidden": false
   },
   {
    "name": "Coco",
@@ -470,7 +485,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 354912
+   "tmdbId": 354912,
+   "hidden": false
   },
   {
    "name": "WALL·E",
@@ -499,7 +515,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 10681
+   "tmdbId": 10681,
+   "hidden": false
   },
   {
    "name": "Fight Club",
@@ -528,7 +545,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 550
+   "tmdbId": 550,
+   "hidden": false
   },
   {
    "name": "Aattam",
@@ -555,7 +573,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 957926
+   "tmdbId": 957926,
+   "hidden": false
   },
   {
    "name": "#Home",
@@ -584,7 +603,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 634649
+   "tmdbId": 634649,
+   "hidden": false
   },
   {
    "name": "La La Land",
@@ -613,7 +633,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 313369
+   "tmdbId": 313369,
+   "hidden": false
   },
   {
    "name": "Inception",
@@ -643,7 +664,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 27205
+   "tmdbId": 27205,
+   "hidden": false
   },
   {
    "name": "Scott Pilgrim vs. the World",
@@ -674,7 +696,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 22538
+   "tmdbId": 22538,
+   "hidden": false
   },
   {
    "name": "The Lord of the Rings: The Return of the King",
@@ -704,7 +727,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 122
+   "tmdbId": 122,
+   "hidden": false
   },
   {
    "name": "The Truman Show",
@@ -732,7 +756,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 37165
+   "tmdbId": 37165,
+   "hidden": false
   },
   {
    "name": "The Lord of the Rings: The Fellowship of the Ring",
@@ -762,7 +787,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 120
+   "tmdbId": 120,
+   "hidden": false
   },
   {
    "name": "Spider-Man: Across the Spider-Verse",
@@ -794,7 +820,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 569094
+   "tmdbId": 569094,
+   "hidden": false
   },
   {
    "name": "Blade Runner 2049",
@@ -824,7 +851,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 335984
+   "tmdbId": 335984,
+   "hidden": false
   },
   {
    "name": "Ratatouille",
@@ -854,7 +882,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 2062
+   "tmdbId": 2062,
+   "hidden": false
   },
   {
    "name": "Titanic",
@@ -882,7 +911,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 597
+   "tmdbId": 597,
+   "hidden": false
   },
   {
    "name": "Oppenheimer",
@@ -912,7 +942,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 872585
+   "tmdbId": 872585,
+   "hidden": false
   },
   {
    "name": "Mad Max: Fury Road",
@@ -942,7 +973,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 76341
+   "tmdbId": 76341,
+   "hidden": false
   },
   {
    "name": "The Lord of the Rings: The Two Towers",
@@ -972,7 +1004,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 121
+   "tmdbId": 121,
+   "hidden": false
   },
   {
    "name": "Aavesham",
@@ -1000,7 +1033,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 1084812
+   "tmdbId": 1084812,
+   "hidden": false
   },
   {
    "name": "American Gangster",
@@ -1028,7 +1062,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 4982
+   "tmdbId": 4982,
+   "hidden": false
   },
   {
    "name": "The Green Mile",
@@ -1057,7 +1092,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 497
+   "tmdbId": 497,
+   "hidden": false
   },
   {
    "name": "Jackpot!",
@@ -1085,7 +1121,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1094138
+   "tmdbId": 1094138,
+   "hidden": false
   },
   {
    "name": "Ricky Stanicky",
@@ -1114,7 +1151,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1022690
+   "tmdbId": 1022690,
+   "hidden": false
   },
   {
    "name": "Road House",
@@ -1143,7 +1181,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 359410
+   "tmdbId": 359410,
+   "hidden": false
   },
   {
    "name": "V for Vendetta",
@@ -1174,7 +1213,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 752
+   "tmdbId": 752,
+   "hidden": false
   },
   {
    "name": "Joji",
@@ -1202,7 +1242,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 791779
+   "tmdbId": 791779,
+   "hidden": false
   },
   {
    "name": "Elvis",
@@ -1232,7 +1273,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 614934
+   "tmdbId": 614934,
+   "hidden": false
   },
   {
    "name": "C U Soon",
@@ -1261,7 +1303,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 735120
+   "tmdbId": 735120,
+   "hidden": false
   },
   {
    "name": "Malik",
@@ -1292,7 +1335,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 665133
+   "tmdbId": 665133,
+   "hidden": false
   },
   {
    "name": "A Few Good Men",
@@ -1319,7 +1363,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 881
+   "tmdbId": 881,
+   "hidden": false
   },
   {
    "name": "Air",
@@ -1348,7 +1393,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 964980
+   "tmdbId": 964980,
+   "hidden": false
   },
   {
    "name": "Dungeons & Dragons: Honor Among Thieves",
@@ -1379,7 +1425,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 493529
+   "tmdbId": 493529,
+   "hidden": false
   },
   {
    "name": "Enthada Saji",
@@ -1408,7 +1455,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 893055
+   "tmdbId": 893055,
+   "hidden": false
   },
   {
    "name": "Babylon",
@@ -1436,7 +1484,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 615777
+   "tmdbId": 615777,
+   "hidden": false
   },
   {
    "name": "Edge of Tomorrow",
@@ -1464,7 +1513,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 137113
+   "tmdbId": 137113,
+   "hidden": false
   },
   {
    "name": "Once Upon a Time... in Hollywood",
@@ -1495,7 +1545,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 466272
+   "tmdbId": 466272,
+   "hidden": false
   },
   {
    "name": "Moneyball",
@@ -1522,7 +1573,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 60308
+   "tmdbId": 60308,
+   "hidden": false
   },
   {
    "name": "The Irishman",
@@ -1551,7 +1603,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 398978
+   "tmdbId": 398978,
+   "hidden": false
   },
   {
    "name": "Hamilton",
@@ -1578,7 +1631,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 723212
+   "tmdbId": 723212,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Prisoner of Azkaban",
@@ -1607,7 +1661,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 673
+   "tmdbId": 673,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Philosopher's Stone",
@@ -1636,7 +1691,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 671
+   "tmdbId": 671,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Goblet of Fire",
@@ -1665,7 +1721,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 674
+   "tmdbId": 674,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Chamber of Secrets",
@@ -1695,7 +1752,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 672
+   "tmdbId": 672,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Deathly Hallows: Part 2",
@@ -1724,7 +1782,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 12445
+   "tmdbId": 12445,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Order of the Phoenix",
@@ -1753,7 +1812,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 675
+   "tmdbId": 675,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Half-Blood Prince",
@@ -1782,7 +1842,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 767
+   "tmdbId": 767,
+   "hidden": false
   },
   {
    "name": "Harry Potter and the Deathly Hallows: Part 1",
@@ -1811,7 +1872,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 12444
+   "tmdbId": 12444,
+   "hidden": false
   },
   {
    "name": "tick, tick... BOOM!",
@@ -1839,7 +1901,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 537116
+   "tmdbId": 537116,
+   "hidden": false
   },
   {
    "name": "The Super Mario Bros. Movie",
@@ -1872,7 +1935,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 502356
+   "tmdbId": 502356,
+   "hidden": false
   },
   {
    "name": "Finding Nemo",
@@ -1901,7 +1965,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 12
+   "tmdbId": 12,
+   "hidden": false
   },
   {
    "name": "A Star Is Born",
@@ -1930,7 +1995,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 332562
+   "tmdbId": 332562,
+   "hidden": false
   },
   {
    "name": "The Queen's Gambit",
@@ -1955,7 +2021,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 784047
+   "tmdbId": 784047,
+   "hidden": false
   },
   {
    "name": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
@@ -1984,7 +2051,8 @@
     ],
     "language": "ja"
    },
-   "tmdbId": 635302
+   "tmdbId": 635302,
+   "hidden": false
   },
   {
    "name": "Demon Slayer: Kimetsu no Yaiba",
@@ -2014,7 +2082,8 @@
     ],
     "language": "ja"
    },
-   "tmdbId": 820232
+   "tmdbId": 820232,
+   "hidden": false
   },
   {
    "name": "Demon Slayer: Kimetsu no Yaiba -To the Hashira Training-",
@@ -2044,7 +2113,8 @@
     ],
     "language": "ja"
    },
-   "tmdbId": 1216221
+   "tmdbId": 1216221,
+   "hidden": false
   },
   {
    "name": "Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-",
@@ -2073,7 +2143,8 @@
     ],
     "language": "ja"
    },
-   "tmdbId": 1067282
+   "tmdbId": 1067282,
+   "hidden": false
   },
   {
    "name": "Demon Slayer: Kimetsu no Yaiba - Sibling's Bond",
@@ -2103,7 +2174,8 @@
     ],
     "language": "ja"
    },
-   "tmdbId": 820232
+   "tmdbId": 820232,
+   "hidden": false
   },
   {
    "name": "Challengers",
@@ -2132,7 +2204,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 937287
+   "tmdbId": 937287,
+   "hidden": false
   },
   {
    "name": "Moana 2",
@@ -2166,7 +2239,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1241982
+   "tmdbId": 1241982,
+   "hidden": false
   },
   {
    "name": "Moana",
@@ -2197,7 +2271,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 277834
+   "tmdbId": 277834,
+   "hidden": false
   },
   {
    "name": "Hunger",
@@ -2227,7 +2302,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 695721
+   "tmdbId": 695721,
+   "hidden": false
   },
   {
    "name": "Argo",
@@ -2255,7 +2331,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 68734
+   "tmdbId": 68734,
+   "hidden": false
   },
   {
    "name": "Puss in Boots: The Last Wish",
@@ -2286,7 +2363,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 315162
+   "tmdbId": 315162,
+   "hidden": false
   },
   {
    "name": "Draft Day",
@@ -2313,7 +2391,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 200505
+   "tmdbId": 200505,
+   "hidden": false
   },
   {
    "name": "Lucifer",
@@ -2342,7 +2421,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 564701
+   "tmdbId": 564701,
+   "hidden": false
   },
   {
    "name": "Kapoor & Sons",
@@ -2372,7 +2452,8 @@
     ],
     "language": "hi"
    },
-   "tmdbId": 374173
+   "tmdbId": 374173,
+   "hidden": false
   },
   {
    "name": "Glass Onion",
@@ -2401,7 +2482,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 661374
+   "tmdbId": 661374,
+   "hidden": false
   },
   {
    "name": "Knives Out",
@@ -2430,7 +2512,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 546554
+   "tmdbId": 546554,
+   "hidden": false
   },
   {
    "name": "Dune: Part Two",
@@ -2458,7 +2541,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 693134
+   "tmdbId": 693134,
+   "hidden": false
   },
   {
    "name": "Tangled",
@@ -2488,7 +2572,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 38757
+   "tmdbId": 38757,
+   "hidden": false
   },
   {
    "name": "Top Gun: Maverick",
@@ -2516,7 +2601,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 361743
+   "tmdbId": 361743,
+   "hidden": false
   },
   {
    "name": "Borderlands",
@@ -2546,7 +2632,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 365177
+   "tmdbId": 365177,
+   "hidden": false
   },
   {
    "name": "Master",
@@ -2574,7 +2661,8 @@
     ],
     "language": "ta"
    },
-   "tmdbId": 626392
+   "tmdbId": 626392,
+   "hidden": false
   },
   {
    "name": "How to Make Millions Before Grandma Dies",
@@ -2601,7 +2689,8 @@
     ],
     "language": "th"
    },
-   "tmdbId": 1103621
+   "tmdbId": 1103621,
+   "hidden": false
   },
   {
    "name": "The Intern",
@@ -2628,7 +2717,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 257211
+   "tmdbId": 257211,
+   "hidden": false
   },
   {
    "name": "Jailer",
@@ -2656,7 +2746,8 @@
     ],
     "language": "ta"
    },
-   "tmdbId": 937020
+   "tmdbId": 937020,
+   "hidden": false
   },
   {
    "name": "Conclave",
@@ -2685,7 +2776,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 974576
+   "tmdbId": 974576,
+   "hidden": false
   },
   {
    "name": "Tag",
@@ -2713,7 +2805,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 455980
+   "tmdbId": 455980,
+   "hidden": false
   },
   {
    "name": "Hustle",
@@ -2741,7 +2834,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 705861
+   "tmdbId": 705861,
+   "hidden": false
   },
   {
    "name": "Gran Turismo",
@@ -2768,7 +2862,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 980489
+   "tmdbId": 980489,
+   "hidden": false
   },
   {
    "name": "Superman",
@@ -2797,7 +2892,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1061474
+   "tmdbId": 1061474,
+   "hidden": false
   },
   {
    "name": "Pulp Fiction",
@@ -2826,7 +2922,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 680
+   "tmdbId": 680,
+   "hidden": false
   },
   {
    "name": "BlackBerry",
@@ -2857,7 +2954,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1016084
+   "tmdbId": 1016084,
+   "hidden": false
   },
   {
    "name": "Happy Gilmore",
@@ -2884,7 +2982,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 9614
+   "tmdbId": 9614,
+   "hidden": false
   },
   {
    "name": "KPop Demon Hunters",
@@ -2915,7 +3014,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 803796
+   "tmdbId": 803796,
+   "hidden": false
   },
   {
    "name": "The Terminal",
@@ -2943,7 +3043,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 594
+   "tmdbId": 594,
+   "hidden": false
   },
   {
    "name": "American Made",
@@ -2973,7 +3074,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 337170
+   "tmdbId": 337170,
+   "hidden": false
   },
   {
    "name": "The Internship",
@@ -3000,7 +3102,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 116741
+   "tmdbId": 116741,
+   "hidden": false
   },
   {
    "name": "Manichitrathazhu",
@@ -3029,7 +3132,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 84368
+   "tmdbId": 84368,
+   "hidden": false
   },
   {
    "name": "Chernobyl",
@@ -3041,22 +3145,26 @@
    "rewatch": false,
    "liked": false,
    "tmdb": {
-    "id": 608558,
-    "title": "Mother of Chernobyl",
-    "poster": "https://image.tmdb.org/t/p/w185/1lAxvdtv8lAlDgUnMikkh6bmZ8b.jpg",
+    "id": 87108,
+    "title": "Chernobyl",
+    "type": "tv",
+    "poster": "https://image.tmdb.org/t/p/w185/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
     "genres": [
      "Drama"
     ],
     "directors": [
-     "Alexander Shuryepov"
+     "Craig Mazin"
     ],
-    "runtime": 29,
+    "runtime": 365,
     "countries": [
+     "United Kingdom",
      "United States"
     ],
-    "language": "ru"
+    "language": "en"
    },
-   "tmdbId": 608558
+   "tmdbId": 87108,
+   "hidden": false,
+   "tmdbType": "tv"
   },
   {
    "name": "Barbie",
@@ -3086,7 +3194,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 346698
+   "tmdbId": 346698,
+   "hidden": false
   },
   {
    "name": "Vaazha",
@@ -3114,7 +3223,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 1189518
+   "tmdbId": 1189518,
+   "hidden": false
   },
   {
    "name": "Bad Boys: Ride or Die",
@@ -3144,7 +3254,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 573435
+   "tmdbId": 573435,
+   "hidden": false
   },
   {
    "name": "War Machine",
@@ -3174,7 +3285,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1265609
+   "tmdbId": 1265609,
+   "hidden": false
   },
   {
    "name": "The Greatest Showman",
@@ -3201,7 +3313,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 316029
+   "tmdbId": 316029,
+   "hidden": false
   },
   {
    "name": "Premam",
@@ -3229,7 +3342,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 341895
+   "tmdbId": 341895,
+   "hidden": false
   },
   {
    "name": "Coolie",
@@ -3258,7 +3372,8 @@
     ],
     "language": "ta"
    },
-   "tmdbId": 1153399
+   "tmdbId": 1153399,
+   "hidden": false
   },
   {
    "name": "Darbar",
@@ -3287,7 +3402,8 @@
     ],
     "language": "ta"
    },
-   "tmdbId": 594139
+   "tmdbId": 594139,
+   "hidden": false
   },
   {
    "name": "The Two Popes",
@@ -3315,7 +3431,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 551332
+   "tmdbId": 551332,
+   "hidden": false
   },
   {
    "name": "Happy Patel: Khatarnak Jasoos",
@@ -3345,7 +3462,8 @@
     ],
     "language": "hi"
    },
-   "tmdbId": 1282440
+   "tmdbId": 1282440,
+   "hidden": false
   },
   {
    "name": "The Grand Budapest Hotel",
@@ -3374,7 +3492,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 120467
+   "tmdbId": 120467,
+   "hidden": false
   },
   {
    "name": "Sinners",
@@ -3403,7 +3522,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1233413
+   "tmdbId": 1233413,
+   "hidden": false
   },
   {
    "name": "Frieren: Beyond Journey's End",
@@ -3415,7 +3535,8 @@
    "rewatch": false,
    "liked": false,
    "tmdb": null,
-   "tmdbMissing": true
+   "tmdbMissing": true,
+   "hidden": true
   },
   {
    "name": "Project Hail Mary",
@@ -3444,7 +3565,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 687163
+   "tmdbId": 687163,
+   "hidden": false
   },
   {
    "name": "Minnal Murali",
@@ -3473,7 +3595,8 @@
     ],
     "language": "ml"
    },
-   "tmdbId": 657644
+   "tmdbId": 657644,
+   "hidden": false
   },
   {
    "name": "The Odyssey",
@@ -3503,7 +3626,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1368337
+   "tmdbId": 1368337,
+   "hidden": false
   },
   {
    "name": "The End of Oak Street",
@@ -3532,7 +3656,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1101383
+   "tmdbId": 1101383,
+   "hidden": false
   },
   {
    "name": "Wildwood",
@@ -3561,7 +3686,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 791523
+   "tmdbId": 791523,
+   "hidden": false
   },
   {
    "name": "You Can See Everything",
@@ -3589,7 +3715,8 @@
     ],
     "language": "en"
    },
-   "tmdbId": 1765072
+   "tmdbId": 1765072,
+   "hidden": false
   }
  ]
 }
