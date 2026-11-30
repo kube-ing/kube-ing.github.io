@@ -62,6 +62,27 @@ export function parseMalUpdates(json, limit = 6) {
   })).filter(a => a.title);
 }
 
+// MAL's own public list JSON (used by the list page). Sorted here by last update.
+const MAL_STATUS = { 1: 'Watching', 2: 'Completed', 3: 'On-Hold', 4: 'Dropped', 6: 'Plan to Watch' };
+export function parseMalList(json, limit = 6) {
+  if (!Array.isArray(json)) return [];
+  return json
+    .filter(a => a.status !== 6)
+    .sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0))
+    .slice(0, limit)
+    .map(a => ({
+      title: String(a.anime_title ?? a.anime_title_eng ?? ''),
+      url: a.anime_url ? `https://myanimelist.net${a.anime_url}` : (a.anime_id ? `https://myanimelist.net/anime/${a.anime_id}` : null),
+      image: a.anime_image_path ? String(a.anime_image_path).replace(/\/r\/\d+x\d+\//, '/') .replace(/\?.*$/, '') : null,
+      status: MAL_STATUS[a.status] || null,
+      episodes_seen: a.num_watched_episodes ?? null,
+      episodes_total: a.anime_num_episodes || null,
+      score: a.score || null,
+      date: a.updated_at ? new Date(a.updated_at * 1000).toISOString() : null,
+    }))
+    .filter(a => a.title);
+}
+
 export function parseMalFavorites(json, limit = 6) {
   return (json?.data?.anime || []).slice(0, limit).map(a => ({
     title: a.title,
@@ -81,12 +102,32 @@ async function main() {
     out.letterboxd = { user: LETTERBOXD_USER, profile: `https://letterboxd.com/${LETTERBOXD_USER}/`, films: parseLetterboxd(xml) };
   } catch (e) { errors.push(`Letterboxd: ${e.message}`); }
 
+  // MyAnimeList: Jikan first, then MAL's own public list as a fallback.
+  const prevMal = prev.mal || {};
+  const mal = { user: MAL_USER, profile: `https://myanimelist.net/profile/${MAL_USER}`, recent: prevMal.recent || [], favorites: prevMal.favorites || [] };
+  let recentOk = false;
   try {
     const updates = await get(`https://api.jikan.moe/v4/users/${MAL_USER}/userupdates`);
-    await sleep(1200); // stay well inside Jikan's rate limit
-    const favs = await get(`https://api.jikan.moe/v4/users/${MAL_USER}/favorites`);
-    out.mal = { user: MAL_USER, profile: `https://myanimelist.net/profile/${MAL_USER}`, recent: parseMalUpdates(updates), favorites: parseMalFavorites(favs) };
-  } catch (e) { errors.push(`MyAnimeList: ${e.message}`); }
+    const recent = parseMalUpdates(updates);
+    console.log(`Jikan userupdates: ${recent.length} entries`);
+    if (recent.length) { mal.recent = recent; recentOk = true; }
+  } catch (e) { console.warn(`Jikan userupdates failed: ${e.message}`); }
+  if (!recentOk) {
+    try {
+      const list = await get(`https://myanimelist.net/animelist/${MAL_USER}/load.json?status=7&offset=0`);
+      const recent = parseMalList(list);
+      console.log(`MAL list fallback: ${recent.length} entries`);
+      if (recent.length) { mal.recent = recent; recentOk = true; }
+    } catch (e) { console.warn(`MAL list fallback failed: ${e.message}`); }
+  }
+  if (!recentOk) errors.push('MyAnimeList recent: no data from Jikan or MAL (is the anime list public?)');
+  await sleep(1500); // stay well inside Jikan's rate limit
+  try {
+    const favs = parseMalFavorites(await get(`https://api.jikan.moe/v4/users/${MAL_USER}/favorites`));
+    console.log(`Jikan favorites: ${favs.length} entries`);
+    if (favs.length) mal.favorites = favs;
+  } catch (e) { console.warn(`Jikan favorites failed: ${e.message}`); }
+  out.mal = mal;
 
   await mkdir('data', { recursive: true });
   await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
