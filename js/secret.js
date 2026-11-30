@@ -4,6 +4,8 @@
 //   #secret  welcome page with the hobby cards
 //   #films   film stats and every film as a tile (data/films.json, posters from TMDB)
 //   #anime   anime stats and every anime as a tile (data/anime.json)
+//   #food    restaurant stats, maps and every place ranked on Beli (data/food.json, edited by hand;
+//            maps and doodles in js/food-map.js)
 (()=>{
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +19,6 @@ const nf=n=>Number(n).toLocaleString('en-GB');
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const starTxt=r=>r==null?'':'★'.repeat(Math.floor(r))+(r%1?'½':'');
 const stars=r=>r==null?'':`<span class="stars" aria-label="${esc(r)} out of 5 stars">${starTxt(r)}</span>`;
-const fmtDate=d=>{const t=Date.parse(d);return isNaN(t)?'':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const count=(arr,fn)=>{const m=new Map();for(const x of arr)for(const k of [].concat(fn(x)||[]))if(k!=null&&k!=='')m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])))};
 const getJson=async u=>{try{const r=await fetch(u,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
 
@@ -29,28 +30,30 @@ const top=rows=>(l,v)=>rows.length&&v===Math.max(...rows.map(r=>r[1]));
 const more=body=>`<details class="more"><summary>More stats</summary><div class="charts">${body}</div></details>`;
 
 // A grid of poster tiles with a search box and "Show more".
-function tileGrid(root,{items,noun,search,render}){
+function tileGrid(root,{items,noun,search,render,listClass='posters big',filter=null}){
   let shown=PAGE;
-  root.innerHTML=`<div class="gridbar"><input type="search" placeholder="Search ${noun}…" aria-label="Search ${noun}"><span class="count"></span></div><ul class="posters big"></ul><button type="button" class="moreBtn">Show more</button>`;
-  const [input,countEl,list,btn]=[root.querySelector('input'),root.querySelector('.count'),root.querySelector('ul'),root.querySelector('.moreBtn')];
+  root.innerHTML=`<div class="gridbar"><input type="search" placeholder="Search ${noun}…" aria-label="Search ${noun}">${filter?`<select aria-label="${esc(filter.label)}"><option value="">${esc(filter.all)}</option>${filter.values.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:''}<span class="count"></span></div><ul class="${listClass}"></ul><button type="button" class="moreBtn">Show more</button>`;
+  const [input,sel,countEl,list,btn]=[root.querySelector('input'),root.querySelector('select'),root.querySelector('.count'),root.querySelector('ul'),root.querySelector('.moreBtn')];
   const draw=()=>{
-    const q=input.value.toLowerCase().trim();
-    const rows=q?items.filter(x=>search(x).toLowerCase().includes(q)):items;
+    const q=input.value.toLowerCase().trim(),f=sel?sel.value:'';
+    const rows=items.filter(x=>(!f||filter.get(x)===f)&&(!q||search(x).toLowerCase().includes(q)));
     list.innerHTML=rows.slice(0,shown).map(render).join('')||`<li class="none">No ${noun} match.</li>`;
-    countEl.textContent=q?`${nf(rows.length)} of ${nf(items.length)}`:`${nf(items.length)} ${noun}`;
+    countEl.textContent=(q||f)?`${nf(rows.length)} of ${nf(items.length)}`:`${nf(items.length)} ${noun}`;
     btn.hidden=rows.length<=shown;
     btn.textContent=`Show more (${nf(rows.length-shown)} left)`;
   };
   input.addEventListener('input',()=>{shown=PAGE;draw()});
+  if(sel)sel.addEventListener('input',()=>{shown=PAGE;draw()});
   btn.addEventListener('click',()=>{shown+=PAGE;draw()});
   draw();
 }
 const poster=(src,alt)=>`<div class="pimg">${safeUrl(src)?`<img src="${safeUrl(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('?')">`:`<span aria-hidden="true">?</span>`}</div>`;
 
 /* ---------- films ---------- */
-function renderFilms(doc,feeds){
+function renderFilms(doc,feeds,overrides){
   const root=$('filmsView');
-  const films=((doc&&doc.films)||[]).map((f,i)=>({...f,i}));
+  const ov=(overrides&&overrides.films)||{};
+  const films=((doc&&doc.films)||[]).map((f,i)=>({...f,i})).filter(f=>!f.hidden&&!(ov[`${f.name}|${f.year??''}`]||{}).hide); // hidden via data/film-overrides.json
   if(!films.length){root.innerHTML='<p class="empty">No films yet. This fills in after the weekly update.</p>';return}
   // Letterboxd posters for recent films that TMDB hasn't covered yet
   const lbPosters=new Map(((feeds&&feeds.letterboxd&&feeds.letterboxd.films)||[]).map(f=>[`${String(f.title).toLowerCase()}|${f.year}`,f.poster]));
@@ -81,7 +84,7 @@ function renderFilms(doc,feeds){
   const sorted=[...films].sort((a,b)=>when(b).localeCompare(when(a))||b.i-a.i);
   tileGrid($('filmTiles'),{items:sorted,noun:'films',
     search:f=>[f.name,f.year,...(f.tmdb?[...f.tmdb.directors,...f.tmdb.genres]:[])].join(' '),
-    render:f=>`<li>${poster((f.tmdb&&f.tmdb.poster)||lbPosters.get(`${f.name.toLowerCase()}|${f.year}`),f.name)}<div class="cap">${esc(f.name)}<small>${[f.year?esc(f.year):'',stars(f.rating),f.rewatch?'↻':''].filter(Boolean).join(' · ')}</small>${f.watched?`<small>${esc(fmtDate(f.watched))}</small>`:''}</div></li>`});
+    render:f=>`<li>${poster((f.tmdb&&f.tmdb.poster)||lbPosters.get(`${f.name.toLowerCase()}|${f.year}`),f.name)}<div class="cap">${esc(f.name)}<small>${[f.year?esc(f.year):'',stars(f.rating),f.rewatch?'↻':''].filter(Boolean).join(' · ')}</small></div></li>`});
 }
 
 /* ---------- anime ---------- */
@@ -93,7 +96,7 @@ function renderAnime(doc){
   const seen=all.filter(a=>a.status!=='Plan to Watch'),scored=seen.filter(a=>a.score),ptw=all.length-seen.length;
   const eps=seen.reduce((n,a)=>n+(a.episodes_seen||0),0);
   const st=count(all,a=>a.status);
-  let html=`<div class="tiles">${tile(nf(seen.length),'anime started')}${tile(nf(all.filter(a=>a.status==='Completed').length),'completed')}${tile(nf(eps),'episodes watched')}${tile(nf(Math.round(eps*24/60/24)),'days of anime (at ~24 min an episode)')}${scored.length?tile(avg(scored.map(a=>a.score)).toFixed(2),'mean score, out of 10'):''}</div><div class="charts">`;
+  let html=`<div class="tiles">${tile(nf(seen.length),'anime logged')}${tile(nf(eps),'episodes watched')}${tile(nf(Math.round(eps*24/60/24)),'days of anime (at ~24 min an episode)')}${scored.length?tile(avg(scored.map(a=>a.score)).toFixed(2),'mean score, out of 10'):''}</div><div class="charts">`;
   html+=chart('My list',`<div class="stack" aria-hidden="true">${st.map(([s,n])=>`<i style="width:${n/all.length*100}%;background:${ST_COL[s]||'#666'}"></i>`).join('')}</div><div class="legend">${st.map(([s,n])=>`<span><i style="background:${ST_COL[s]||'#666'}"></i>${esc(s)} ${nf(n)}</span>`).join('')}</div>`,'by status');
   if(scored.length){const sc=[10,9,8,7,6,5,4,3,2,1].map(n=>[String(n),scored.filter(a=>a.score===n).length]).filter((r,i,arr)=>r[1]||arr.slice(i).some(x=>x[1]));html+=chart('How I score',bars(sc,{hot:top(sc)}),'out of 10')}
   const g=count(seen,a=>a.genres).slice(0,8);
@@ -112,16 +115,50 @@ function renderAnime(doc){
     render:a=>`<li>${poster(a.image,a.title)}<div class="cap">${esc(a.title)}<small>${[a.score?`<span class="stars">${esc(a.score)}</span>/10`:'',esc(a.status||'')].filter(Boolean).join(' · ')}</small>${a.episodes_seen?`<small>${esc(a.episodes_seen)}${a.episodes_total?' of '+esc(a.episodes_total):''} episodes</small>`:''}</div></li>`});
 }
 
+/* ---------- food (Beli) ---------- */
+// Beli ranks each category separately, so restaurants and bakeries get their own rankings.
+// Places without a score (Beli's padlock: fewer than 10 ratings in that category) are left out for now.
+const scoreClass=s=>s>=6.8?'hi':s>=3.5?'mid':'lo';
+const FOOD_CATS=[['Restaurant','Restaurants'],['Bakery','Bakeries']];
+function renderFood(doc,geo){
+  const root=$('foodView');
+  const places=((doc&&doc.places)||[]).filter(p=>p.score!=null).sort((a,b)=>a.rank-b.rank);
+  if(!places.length){root.innerHTML='<p class="empty">No places yet.</p>';return}
+  const byCat=Object.fromEntries(FOOD_CATS.map(([c])=>[c,places.filter(p=>(p.category||'Restaurant')===c).map((p,i)=>({...p,pos:i+1}))]));
+  const rest=byCat.Restaurant,bak=byCat.Bakery;
+  const cities=count(places,p=>p.city),countries=count(places,p=>p.country);
+  const cuis=count(rest,p=>p.cuisines).slice(0,8);
+  let html=`<div class="tiles">${tile(nf(places.length),`places ranked (${nf(rest.length)} restaurants, ${nf(bak.length)} bakeries)`)}${tile(nf(cities.length),'cities')}${tile(nf(countries.length),'countries')}${rest.length?tile(esc(rest[0].name),`favourite restaurant (${esc(rest[0].city)})`):''}${bak.length?tile(esc(bak[0].name),`favourite bakery (${esc(bak[0].city)})`):''}</div><div id="foodMap" class="foodmap"></div><div class="charts">`;
+  if(cuis.length)html+=chart('What I eat',bars(cuis,{hot:top(cuis)}),'restaurant cuisines, a place can have several');
+  const best=count(rest,p=>p.city).filter(([,n])=>n>=3).map(([c])=>[c,avg(rest.filter(p=>p.city===c).map(p=>p.score))]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  if(best.length)html+=chart('Best food cities',bars(best.map(([c,v])=>[c,v,v.toFixed(1)]),{max:10,hot:top(best)}),'average restaurant score, cities with 3+ restaurants');
+  html+='</div>';
+  html+=more(chart('Places per city',bars(cities.slice(0,10),{hot:top(cities.slice(0,10))}))+chart('Countries',bars(countries,{hot:top(countries)})));
+  html+=`<h3 class="gh">Ranked, best first</h3><div class="cats" role="group" aria-label="Category">${FOOD_CATS.filter(([c])=>byCat[c].length).map(([c,label],i)=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${i===0}">${esc(label)} <span>${nf(byCat[c].length)}</span></button>`).join('')}</div><div id="foodTiles"></div>`;
+  root.innerHTML=html;
+  if(window.foodMap)window.foodMap.render($('foodMap'),places,geo);else $('foodMap').hidden=true;
+  const show=cat=>{
+    const items=byCat[cat];
+    root.querySelectorAll('.cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+    tileGrid($('foodTiles'),{items,noun:cat==='Bakery'?'bakeries':'restaurants',listClass:'plates',
+      filter:{label:'Filter by city',all:'All cities',values:count(items,p=>p.city).map(c=>c[0]).sort(),get:p=>p.city},
+      search:p=>[p.name,p.city,p.country,p.area,...(p.cuisines||[])].join(' '),
+      render:p=>`<li><span class="rk">${window.foodMap?window.foodMap.doodle(p):''}<b>${esc(p.pos)}</b></span><span class="sc ${scoreClass(p.score)}">${esc(p.score.toFixed(1))}</span><div class="pn">${esc(p.name)}</div><small>${[esc(p.city),esc(p.country)].join(', ')}</small>${(p.cuisines&&p.cuisines.length)||p.price?`<small>${[p.price?esc(p.price):'',esc((p.cuisines||[]).join(', '))].filter(Boolean).join(' · ')}</small>`:''}</li>`});
+  };
+  root.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
+  show(rest.length?'Restaurant':'Bakery');
+}
+
 let loaded=false;
 const loadData=async()=>{
   if(loaded)return;loaded=true;
-  const [films,anime,feeds]=await Promise.all([getJson('data/films.json'),getJson('data/anime.json'),getJson('data/feeds.json')]);
-  renderFilms(films,feeds);renderAnime(anime);
+  const [films,anime,feeds,food,foodGeo,filmOv]=await Promise.all([getJson('data/films.json'),getJson('data/anime.json'),getJson('data/feeds.json'),getJson('data/food.json'),getJson('data/food-geo.json'),getJson('data/film-overrides.json')]);
+  renderFilms(films,feeds,filmOv);renderAnime(anime);renderFood(food,foodGeo);
 };
 
 /* ---------- opening, closing and switching pages ---------- */
 const secret=$('secret');let lastFocus=null;
-const VIEWS=['secret','films','anime'];
+const VIEWS=['secret','films','anime','food'];
 const route=()=>{
   const view=location.hash.slice(1);
   const open=VIEWS.includes(view);

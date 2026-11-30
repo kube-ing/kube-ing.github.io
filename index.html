@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=4">
 <script>try{const t=localStorage.getItem('kka-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -188,6 +188,7 @@
         <a href="#secret" data-view="secret">Welcome</a>
         <a href="#films" data-view="films">Films</a>
         <a href="#anime" data-view="anime">Anime</a>
+        <a href="#food" data-view="food">Food</a>
       </nav>
       <button class="close" id="closeSecret" type="button">Back to the serious stuff</button>
     </div>
@@ -214,6 +215,7 @@
           <h3>Food</h3>
           <p>The best way to get to know a new city is to eat your way through it. Every conference trip doubles as a food tour.</p>
           <p>Know a place I should try? Tell me.</p>
+          <p class="go"><a href="#food">My food →</a></p>
         </article>
       </div>
     </section>
@@ -230,12 +232,19 @@
       <div id="animeView"><p class="empty">Counting…</p></div>
     </section>
 
+    <section class="view" data-view="food" hidden>
+      <h2>My food.</h2>
+      <p class="src">The places I've ranked on Beli. Beli ranks restaurants and bakeries separately, and its scores are relative: they come from comparing each place with the others in its category, so a 7 here is still a place I liked.</p>
+      <div id="foodView"><p class="empty">Counting…</p></div>
+    </section>
+
     <div class="foot"><span>Recommendations welcome: <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a></span><span>Shh. Don't tell the reviewers.</span></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/site.js"></script>
-<script src="js/secret.js"></script>
+<script src="js/site.js?v=4"></script>
+<script src="js/food-map.js?v=4"></script>
+<script src="js/secret.js?v=4"></script>
 </body>
 </html>

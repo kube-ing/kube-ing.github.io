@@ -9,10 +9,14 @@ Personal academic website of Kevin Kurien Alex, PhD researcher in Computer Scien
 | `index.html` | All the page content: header, puzzle, research, publications, talks, teaching, education, contact, and the secret page |
 | `css/site.css` | All styles: the red and black theme, light/dark mode, the puzzle, and the chalkboard secret page |
 | `js/site.js` | Main page behaviour: light/dark toggle, monogram fun facts, the gerrymandering puzzle |
-| `js/secret.js` | The secret page: how it opens and closes, the "Lately on my screen" posters, and the "By the numbers" stats |
+| `js/secret.js` | The secret blackboard: its tabs, stats and tiles for films, anime and food |
+| `js/food-map.js` | The Food tab's chalk map, street map and cuisine doodles |
 | `data/feeds.json` | Most recent films and anime, shown as posters (updated automatically) |
 | `data/films.json` | Every film logged on Letterboxd, with TMDB details (updated automatically) |
 | `data/anime.json` | The full MyAnimeList anime list (updated automatically) |
+| `data/food.json` | Restaurants ranked on Beli (edited by hand, see below) |
+| `data/food-geo.json` | Map positions for the Food tab (cities by hand, restaurants looked up automatically) |
+| `data/film-overrides.json` | Film corrections: TV series, hidden films (edited by hand, see below) |
 | `scripts/update-data.mjs` | The script that refreshes the three data files |
 | `.github/workflows/update-data.yml` | Runs that script every Monday and commits the results |
 | `CNAME` | Tells GitHub Pages to serve the site at kevinkurienalex.com |
@@ -24,9 +28,47 @@ Personal academic website of Kevin Kurien Alex, PhD researcher in Computer Scien
 - **Change a fun fact:** edit the `facts` list near the top of `js/site.js`.
 - **Change colours:** edit the variables at the top of `css/site.css`. `--blue` is the red accent and `--orange` is the black "party" in the puzzle (the names are left over from the original colours).
 
+**After changing a CSS or JS file:** bump the `?v=` number on its `<link>` or `<script>` tag at the top or bottom of `index.html` (for example `?v=2` to `?v=3`). Browsers keep old copies for a while, and a mismatched old script can stop the page from working.
+
 ## The secret page
 
-Opens with the Konami code (↑ ↑ ↓ ↓ ← → ← → B A), five quick clicks on the KKA monogram, or **kevinkurienalex.com/#secret**. It shows hobbies, recent films and anime, and full stats.
+Opens with the Konami code (↑ ↑ ↓ ↓ ← → ← → B A), five quick clicks on the KKA monogram, or a direct link. It has four tabs, each with its own address:
+
+- **kevinkurienalex.com/#secret**: welcome page with the hobby cards
+- **#films**: film stats and every film as a poster tile, most recently watched first
+- **#anime**: anime stats and every anime as a tile, most recently updated first
+- **#food**: restaurant stats and every place ranked on Beli
+
+## Updating the Food tab
+
+Beli has no public API, so `data/food.json` is edited by hand. To add a place, open the file on GitHub, click the pencil icon, and copy an entry:
+
+```json
+{"rank": 12, "name": "New Place", "score": 9.3, "cuisines": ["Thai"], "price": "££", "area": "City Centre", "city": "Birmingham", "country": "United Kingdom"}
+```
+
+- `rank` is its position on your Beli list (1 = favourite). Add 1 to the rank of every place below it.
+- `score` is Beli's 0–10 score. Use `null` while Beli shows a padlock (fewer than 10 ratings in that category); those places are kept in the file but not shown on the site.
+- `area`, `price` and `cuisines` can be `null` or `[]` if Beli doesn't show them.
+
+Commas matter in JSON: every entry except the last needs a comma after its closing `}`.
+
+**Maps:** the weekly update looks up each new place on OpenStreetMap and saves its position in `data/food-geo.json`. If a pin lands in the wrong spot, edit its `lat`/`lon` there. A place in a new city also needs that city found; the update handles that too.
+
+## Fixing a film
+
+Edit `data/film-overrides.json`. The key is the film's name and year exactly as on Letterboxd:
+
+```json
+"Chernobyl|2019": { "tmdbType": "tv" },
+"Frieren: Beyond Journey's End|2023": { "hide": true }
+```
+
+- `"tmdbType": "tv"` looks it up as a TV series on TMDB (right poster, creators, total runtime).
+- `"tmdbId": 12345` forces a specific TMDB entry if the wrong one was picked.
+- `"hide": true` leaves it off the site.
+
+Hidden films disappear straight away; poster fixes apply at the next weekly update.
 
 ## Weekly data update
 
@@ -35,7 +77,8 @@ Every Monday at 05:17 UTC, the **Update films and anime data** workflow:
 1. reads the Letterboxd RSS feed (user `zhekev`) and adds any new films to `data/films.json`
 2. looks up film details (genres, directors, runtime, posters) on TMDB for films that don't have them yet
 3. downloads the full MyAnimeList list (user `koolkube`) and fills in genres and studios via Jikan
-4. commits the updated files in `data/`
+4. looks up map positions for any new places in `data/food.json`
+5. commits the updated files in `data/`
 
 **Run it now:** Actions → Update films and anime data → Run workflow.
 
@@ -47,4 +90,4 @@ Every Monday at 05:17 UTC, the **Update films and anime data** workflow:
 
 ## Credits
 
-Film data from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB. Anime data from [MyAnimeList](https://myanimelist.net/) via [Jikan](https://jikan.moe/). Film diary from [Letterboxd](https://letterboxd.com/).
+Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors © [CARTO](https://carto.com/attributions); coastlines from [Natural Earth](https://www.naturalearthdata.com/) via world-atlas. Film data from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB. Anime data from [MyAnimeList](https://myanimelist.net/) via [Jikan](https://jikan.moe/). Film diary from [Letterboxd](https://letterboxd.com/).

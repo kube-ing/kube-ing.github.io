@@ -1,0 +1,1272 @@
+{
+ "updated": "2026-11-30",
+ "source": "Beli 'Been' list, typed up from screenshots",
+ "how_to_edit": "Add a place by copying an entry. 'rank' is its position on your Beli list (1 = favourite); add 1 to the rank of every place below it. 'category' is Beli's list: Restaurant, Bakery, Bar, Coffee & Tea or Ice Cream & Dessert. 'score' is Beli's 0-10 score, or null while Beli shows a padlock (fewer than 10 ratings in that category); those places are kept here but not shown on the site.",
+ "places": [
+  {
+   "rank": 1,
+   "name": "Fuji Ramen",
+   "category": "Restaurant",
+   "score": 10.0,
+   "cuisines": [
+    "Ramen"
+   ],
+   "price": "¥¥",
+   "area": "Nishi-Asakusa",
+   "city": "Tokyo",
+   "country": "Japan"
+  },
+  {
+   "rank": 2,
+   "name": "Quattro Teste",
+   "category": "Bar",
+   "score": null,
+   "cuisines": [
+    "Cocktail Bar"
+   ],
+   "price": "€€",
+   "area": "Santa Maria Maior",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 3,
+   "name": "Cafe Winkel 43",
+   "category": "Bakery",
+   "score": 10.0,
+   "cuisines": [
+    "Dessert",
+    "Cake"
+   ],
+   "price": "€",
+   "area": "Jordaan",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 4,
+   "name": "Knoops",
+   "category": "Coffee & Tea",
+   "score": null,
+   "cuisines": [
+    "Café",
+    "Coffee"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Oxford",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 5,
+   "name": "Madaq Chocolatier",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Chocolate"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Haarlem",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 6,
+   "name": "Day Dream Deli",
+   "category": "Restaurant",
+   "score": 9.9,
+   "cuisines": [
+    "Delicatessen"
+   ],
+   "price": "€",
+   "area": null,
+   "city": "The Hague",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 7,
+   "name": "Mount Fuji",
+   "category": "Restaurant",
+   "score": 9.8,
+   "cuisines": [
+    "Japanese"
+   ],
+   "price": "££",
+   "area": "Bullring",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 8,
+   "name": "Saint Paul's Market",
+   "category": "Restaurant",
+   "score": 9.7,
+   "cuisines": [
+    "Street Food",
+    "Food Court"
+   ],
+   "price": "££",
+   "area": "Jewellery Quarter",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 9,
+   "name": "Lilla Kafferosteriet",
+   "category": "Bakery",
+   "score": 9.7,
+   "cuisines": [
+    "Café",
+    "Bakery"
+   ],
+   "price": "$$",
+   "area": "Gamla staden",
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 10,
+   "name": "Fabel Friet Runstraat",
+   "category": "Restaurant",
+   "score": 9.7,
+   "cuisines": [
+    "Dutch"
+   ],
+   "price": "€",
+   "area": "Grachtengordel",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 11,
+   "name": "Pastéis de Belém",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Bakery",
+    "Portuguese"
+   ],
+   "price": "€",
+   "area": "Belém",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 12,
+   "name": "Ye Ye Noodle & Dumpling",
+   "category": "Restaurant",
+   "score": 9.6,
+   "cuisines": [
+    "Noodles",
+    "Dumplings"
+   ],
+   "price": "££",
+   "area": "Spitalfields",
+   "city": "London",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 13,
+   "name": "HANBAO",
+   "category": "Restaurant",
+   "score": 9.5,
+   "cuisines": [
+    "Asian Fusion",
+    "American"
+   ],
+   "price": "££",
+   "area": "Digbeth",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 14,
+   "name": "Cherry Red's Cafe Bar",
+   "category": "Bar",
+   "score": null,
+   "cuisines": [
+    "Breakfast"
+   ],
+   "price": "££",
+   "area": "Bullring",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 15,
+   "name": "St. Jakobs Stenugnsbageri",
+   "category": "Bakery",
+   "score": 9.4,
+   "cuisines": [
+    "Bakery",
+    "Coffee"
+   ],
+   "price": "$$",
+   "area": null,
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 16,
+   "name": "Bonehead",
+   "category": "Restaurant",
+   "score": 9.4,
+   "cuisines": [
+    "Fried Chicken",
+    "Burgers"
+   ],
+   "price": "££",
+   "area": "Bullring",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 17,
+   "name": "Inji",
+   "category": "Restaurant",
+   "score": 9.3,
+   "cuisines": [
+    "South Indian"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 18,
+   "name": "Frens Haringhandel",
+   "category": "Restaurant",
+   "score": 9.2,
+   "cuisines": [
+    "Seafood",
+    "Dutch"
+   ],
+   "price": "€",
+   "area": "Grachtengordel",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 19,
+   "name": "Bartine Bakery & Market",
+   "category": "Bakery",
+   "score": 9.2,
+   "cuisines": [
+    "Bakery"
+   ],
+   "price": "€",
+   "area": null,
+   "city": "The Hague",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 20,
+   "name": "Hagen Espresso Bar (Hagen Kleine Gartmanplantsoen)",
+   "category": "Coffee & Tea",
+   "score": null,
+   "cuisines": [
+    "Coffee"
+   ],
+   "price": "€€",
+   "area": "Leidseplein",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 21,
+   "name": "Amorino Gelato - Birmingham",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Italian",
+    "Gelato"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 22,
+   "name": "Restaurang Niagara",
+   "category": "Restaurant",
+   "score": 9.2,
+   "cuisines": [],
+   "price": null,
+   "area": null,
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 23,
+   "name": "Lloyd Coffee Eatery - Luxembourg Royal Hamilius",
+   "category": "Restaurant",
+   "score": 9.1,
+   "cuisines": [
+    "Breakfast"
+   ],
+   "price": "€€€",
+   "area": null,
+   "city": "Luxembourg",
+   "country": "Luxembourg"
+  },
+  {
+   "rank": 24,
+   "name": "Vietnamese Street Kitchen",
+   "category": "Restaurant",
+   "score": 9.0,
+   "cuisines": [
+    "Vietnamese"
+   ],
+   "price": "££",
+   "area": "Bullring",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 25,
+   "name": "Las Muns",
+   "category": "Restaurant",
+   "score": 8.9,
+   "cuisines": [
+    "Empanadas"
+   ],
+   "price": null,
+   "area": "Bairro Alto",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 26,
+   "name": "P.O.P - wine tasting & gourmet store",
+   "category": "Bar",
+   "score": null,
+   "cuisines": [
+    "Portuguese",
+    "Wine Bar"
+   ],
+   "price": null,
+   "area": "São Vicente",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 27,
+   "name": "Hart Bakery Holmen",
+   "category": "Bakery",
+   "score": 8.9,
+   "cuisines": [
+    "Bakery"
+   ],
+   "price": "$$",
+   "area": "Holmen",
+   "city": "Copenhagen",
+   "country": "Denmark"
+  },
+  {
+   "rank": 28,
+   "name": "Chai Peedika | South Indian Restaurant",
+   "category": "Restaurant",
+   "score": 8.8,
+   "cuisines": [
+    "Keralan",
+    "South Indian"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 29,
+   "name": "Le Glacier",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Ice Cream"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Knokke-Heist",
+   "country": "Belgium"
+  },
+  {
+   "rank": 30,
+   "name": "Panko and Sushi Brindleyplace",
+   "category": "Restaurant",
+   "score": 8.7,
+   "cuisines": [
+    "Japanese",
+    "Sushi"
+   ],
+   "price": "££",
+   "area": "Westside",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 31,
+   "name": "Najar's Place",
+   "category": "Restaurant",
+   "score": 8.6,
+   "cuisines": [
+    "Lebanese"
+   ],
+   "price": "£",
+   "area": "City Centre",
+   "city": "Oxford",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 32,
+   "name": "S:t Jakobs Stenugnsbageri",
+   "category": "Bakery",
+   "score": 8.6,
+   "cuisines": [
+    "Bakery",
+    "Coffee"
+   ],
+   "price": "$",
+   "area": "Gamla staden",
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 33,
+   "name": "Doori Korean Fried Chicken",
+   "category": "Restaurant",
+   "score": 8.6,
+   "cuisines": [
+    "Korean"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Helsingborg",
+   "country": "Sweden"
+  },
+  {
+   "rank": 34,
+   "name": "Restaurant Samurai",
+   "category": "Restaurant",
+   "score": 8.5,
+   "cuisines": [
+    "Ramen",
+    "Japanese"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Luxembourg",
+   "country": "Luxembourg"
+  },
+  {
+   "rank": 35,
+   "name": "Brasserie \"Favorite\"",
+   "category": "Restaurant",
+   "score": 8.4,
+   "cuisines": [
+    "Georgian"
+   ],
+   "price": "€€",
+   "area": null,
+   "city": "Luxembourg",
+   "country": "Luxembourg"
+  },
+  {
+   "rank": 36,
+   "name": "Attic Brew Co.",
+   "category": "Bar",
+   "score": null,
+   "cuisines": [
+    "Bar"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 37,
+   "name": "Saints of Mokha Coffee Roasters",
+   "category": "Bakery",
+   "score": 8.3,
+   "cuisines": [
+    "Brunch",
+    "Coffee"
+   ],
+   "price": "£",
+   "area": "Leicester City Centre",
+   "city": "Leicester",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 38,
+   "name": "Copenhagen Coffee Lab - Baixa",
+   "category": "Coffee & Tea",
+   "score": null,
+   "cuisines": [
+    "Coffee"
+   ],
+   "price": "€€",
+   "area": "Santa Maria Maior",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 39,
+   "name": "Halawaat",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Dessert",
+    "Middle Eastern"
+   ],
+   "price": "£",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 40,
+   "name": "KEJSER SAUSAGE",
+   "category": "Restaurant",
+   "score": 8.3,
+   "cuisines": [
+    "Danish"
+   ],
+   "price": "$",
+   "area": "Christianshavn",
+   "city": "Copenhagen",
+   "country": "Denmark"
+  },
+  {
+   "rank": 41,
+   "name": "Taste of Asia",
+   "category": "Restaurant",
+   "score": 8.2,
+   "cuisines": [
+    "Asian"
+   ],
+   "price": null,
+   "area": "Ezelstraat Quarter",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "rank": 42,
+   "name": "Tofu Vegan Gloucester Road",
+   "category": "Restaurant",
+   "score": 8.1,
+   "cuisines": [
+    "Chinese"
+   ],
+   "price": "££",
+   "area": "South Kensington",
+   "city": "London",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 43,
+   "name": "Bagel Break",
+   "category": "Bakery",
+   "score": 8.1,
+   "cuisines": [
+    "Bagels"
+   ],
+   "price": "£",
+   "area": "Leicester City Centre",
+   "city": "Leicester",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 44,
+   "name": "Hickory's - Castle Bromwich",
+   "category": "Restaurant",
+   "score": 8.1,
+   "cuisines": [
+    "American"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 45,
+   "name": "WASBAR",
+   "category": "Restaurant",
+   "score": 8.0,
+   "cuisines": [
+    "Sandwiches",
+    "Bagels",
+    "Burgers"
+   ],
+   "price": "€€",
+   "area": "Steenstraat Quarter",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "rank": 46,
+   "name": "Manteigaria",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Portuguese",
+    "Bakery"
+   ],
+   "price": "€",
+   "area": "Alfama",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 47,
+   "name": "Taikula Chicken",
+   "category": "Restaurant",
+   "score": 7.9,
+   "cuisines": [
+    "Fried Chicken"
+   ],
+   "price": null,
+   "area": "Chinese Quarter",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 48,
+   "name": "Olivia Lisboa",
+   "category": "Restaurant",
+   "score": 7.8,
+   "cuisines": [
+    "Mediterranean",
+    "Middle Eastern",
+    "Asian"
+   ],
+   "price": "€€",
+   "area": "Avenidas Novas",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 49,
+   "name": "The Alchemist Brindleyplace",
+   "category": "Bar",
+   "score": null,
+   "cuisines": [
+    "Bar"
+   ],
+   "price": "£££",
+   "area": "Westside",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 50,
+   "name": "The Best Croissant of My Street",
+   "category": "Bakery",
+   "score": 7.8,
+   "cuisines": [
+    "Bakery"
+   ],
+   "price": "€",
+   "area": "Avenidas Novas",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 51,
+   "name": "Ground Burger",
+   "category": "Restaurant",
+   "score": 7.7,
+   "cuisines": [
+    "Burgers"
+   ],
+   "price": "€€",
+   "area": "Avenidas Novas",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 52,
+   "name": "Casa do Alentejo",
+   "category": "Restaurant",
+   "score": 7.6,
+   "cuisines": [
+    "Portuguese"
+   ],
+   "price": "€€€",
+   "area": "Santa Maria Maior",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 53,
+   "name": "The Royal Oak",
+   "category": "Restaurant",
+   "score": 7.5,
+   "cuisines": [
+    "Indian"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 54,
+   "name": "Kagefryd",
+   "category": "Bakery",
+   "score": 7.5,
+   "cuisines": [
+    "Café",
+    "Coffee"
+   ],
+   "price": "$$",
+   "area": null,
+   "city": "Helsingør",
+   "country": "Denmark"
+  },
+  {
+   "rank": 55,
+   "name": "chaiiwala® Granby Street",
+   "category": "Coffee & Tea",
+   "score": null,
+   "cuisines": [
+    "Indian",
+    "Pakistani"
+   ],
+   "price": "£",
+   "area": "Leicester City Centre",
+   "city": "Leicester",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 56,
+   "name": "RUMA (formerly De beste Lekkernij)",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Bakery",
+    "Sandwiches"
+   ],
+   "price": "€€",
+   "area": "Grachtengordel",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 57,
+   "name": "The Thai Classic",
+   "category": "Restaurant",
+   "score": 7.5,
+   "cuisines": [
+    "Thai"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 58,
+   "name": "Gasoline Grill - Street food",
+   "category": "Restaurant",
+   "score": 7.4,
+   "cuisines": [
+    "Burgers",
+    "Fast Food"
+   ],
+   "price": "$$",
+   "area": "Christianshavn",
+   "city": "Copenhagen",
+   "country": "Denmark"
+  },
+  {
+   "rank": 59,
+   "name": "Bayt Al Yemeni",
+   "category": "Restaurant",
+   "score": 7.3,
+   "cuisines": [
+    "Yemeni"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 60,
+   "name": "Malmö Brewing Co & Taproom",
+   "category": "Bar",
+   "score": null,
+   "cuisines": [
+    "Brewery"
+   ],
+   "price": "$$",
+   "area": "Södra Förstaden",
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 61,
+   "name": "Gateau Södra Förstadsgatan",
+   "category": "Bakery",
+   "score": 7.3,
+   "cuisines": [
+    "Coffee",
+    "Café",
+    "Dessert"
+   ],
+   "price": "$$",
+   "area": "Södra Förstaden",
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 62,
+   "name": "The Selly Park Tavern",
+   "category": "Restaurant",
+   "score": 7.2,
+   "cuisines": [
+    "Pub",
+    "British"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 63,
+   "name": "The Bifanas of Afonso",
+   "category": "Restaurant",
+   "score": 7.1,
+   "cuisines": [
+    "Portuguese",
+    "Sandwiches"
+   ],
+   "price": "€",
+   "area": "Alfama",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 64,
+   "name": "Australian - Belgian Waffles and Ice Cream",
+   "category": "Ice Cream & Dessert",
+   "score": null,
+   "cuisines": [
+    "Dessert",
+    "Ice Cream",
+    "Belgian"
+   ],
+   "price": "€",
+   "area": "Steenstraat Quarter",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "rank": 65,
+   "name": "The Covered Wagon",
+   "category": "Restaurant",
+   "score": 7.0,
+   "cuisines": [
+    "Indian"
+   ],
+   "price": "£",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 66,
+   "name": "Kulturværftets Spisehus",
+   "category": "Bakery",
+   "score": 7.0,
+   "cuisines": [],
+   "price": "$$",
+   "area": null,
+   "city": "Helsingør",
+   "country": "Denmark"
+  },
+  {
+   "rank": 67,
+   "name": "Tonkotsu Birmingham Grand Central",
+   "category": "Restaurant",
+   "score": 7.0,
+   "cuisines": [
+    "Japanese"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 68,
+   "name": "Satellite Sportscafé",
+   "category": "Restaurant",
+   "score": 6.9,
+   "cuisines": [
+    "Barbecue",
+    "Sports Bar"
+   ],
+   "price": "€€",
+   "area": "Leidseplein",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 69,
+   "name": "Popeyes Louisiana Chicken",
+   "category": "Restaurant",
+   "score": 6.8,
+   "cuisines": [
+    "American"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 70,
+   "name": "Smørrebrod stand",
+   "category": "Restaurant",
+   "score": 6.7,
+   "cuisines": [
+    "Danish"
+   ],
+   "price": "$$",
+   "area": "Christianshavn",
+   "city": "Copenhagen",
+   "country": "Denmark"
+  },
+  {
+   "rank": 71,
+   "name": "Medicine Bakery",
+   "category": "Bakery",
+   "score": 6.7,
+   "cuisines": [
+    "Bakery",
+    "Breakfast",
+    "Brunch"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 72,
+   "name": "Möllans Falafel Malmö",
+   "category": "Restaurant",
+   "score": 6.5,
+   "cuisines": [
+    "Falafel"
+   ],
+   "price": "$",
+   "area": "Möllevången",
+   "city": "Malmö",
+   "country": "Sweden"
+  },
+  {
+   "rank": 73,
+   "name": "Original Patty Men (Stirchley)",
+   "category": "Restaurant",
+   "score": 6.4,
+   "cuisines": [
+    "Burgers"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 74,
+   "name": "Rudy's Pizza Napoletana - Birmingham",
+   "category": "Restaurant",
+   "score": 6.2,
+   "cuisines": [
+    "Pizza"
+   ],
+   "price": "£",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 75,
+   "name": "Pho Birmingham",
+   "category": "Restaurant",
+   "score": 6.0,
+   "cuisines": [
+    "Vietnamese"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 76,
+   "name": "The Soak Bar & Grill",
+   "category": "Restaurant",
+   "score": 5.8,
+   "cuisines": [
+    "Indian"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 77,
+   "name": "Miguel Castro e Silva",
+   "category": "Restaurant",
+   "score": 5.7,
+   "cuisines": [
+    "Portuguese"
+   ],
+   "price": "€€",
+   "area": "Cais do Sodre",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 78,
+   "name": "P&D GRAN CAFFE'",
+   "category": "Bakery",
+   "score": 5.6,
+   "cuisines": [
+    "Café"
+   ],
+   "price": "££",
+   "area": null,
+   "city": "Liverpool",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 79,
+   "name": "Hawaiian Poké Bowl - Brugge Simon Stevinplein",
+   "category": "Restaurant",
+   "score": 5.5,
+   "cuisines": [
+    "Poke"
+   ],
+   "price": "€€",
+   "area": "Steenstraat Quarter",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "rank": 80,
+   "name": "Ramen Chef Rossio",
+   "category": "Restaurant",
+   "score": 5.3,
+   "cuisines": [
+    "Japanese"
+   ],
+   "price": null,
+   "area": "Santa Maria Maior",
+   "city": "Lisbon",
+   "country": "Portugal"
+  },
+  {
+   "rank": 81,
+   "name": "De Carré",
+   "category": "Restaurant",
+   "score": 5.1,
+   "cuisines": [
+    "Belgian",
+    "European"
+   ],
+   "price": "€€€",
+   "area": "Steenstraat Quarter",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "rank": 82,
+   "name": "Bar Blu",
+   "category": "Restaurant",
+   "score": 5.0,
+   "cuisines": [],
+   "price": null,
+   "area": "Steenstraat Quarter",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "rank": 83,
+   "name": "Kebab- & Falafeltime",
+   "category": "Restaurant",
+   "score": 4.8,
+   "cuisines": [
+    "Kebab"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Lund",
+   "country": "Sweden"
+  },
+  {
+   "rank": 84,
+   "name": "Birmingham Blue Nile Restaurant",
+   "category": "Restaurant",
+   "score": 4.6,
+   "cuisines": [
+    "Ethiopian"
+   ],
+   "price": "£",
+   "area": null,
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 85,
+   "name": "Boulangerie Riga",
+   "category": "Bakery",
+   "score": 4.5,
+   "cuisines": [
+    "Bakery"
+   ],
+   "price": null,
+   "area": null,
+   "city": "Arlon",
+   "country": "Belgium"
+  },
+  {
+   "rank": 86,
+   "name": "Nando's Birmingham - New Street",
+   "category": "Restaurant",
+   "score": 4.4,
+   "cuisines": [
+    "Chicken",
+    "Portuguese"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 87,
+   "name": "Steff's Place",
+   "category": "Restaurant",
+   "score": 4.3,
+   "cuisines": [
+    "Hot Dogs"
+   ],
+   "price": "$$",
+   "area": null,
+   "city": "Kastrup",
+   "country": "Denmark"
+  },
+  {
+   "rank": 88,
+   "name": "Beach Club Tien",
+   "category": "Restaurant",
+   "score": 4.1,
+   "cuisines": [
+    "Seafood"
+   ],
+   "price": "€€",
+   "area": null,
+   "city": "Zandvoort",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 89,
+   "name": "Greg Monsieur",
+   "category": "Restaurant",
+   "score": 3.9,
+   "cuisines": [
+    "French",
+    "Sandwiches",
+    "Street Food"
+   ],
+   "price": "€",
+   "area": "De Pijp",
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "rank": 90,
+   "name": "Dave's Hot Chicken",
+   "category": "Restaurant",
+   "score": 3.7,
+   "cuisines": [
+    "Fried Chicken"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 91,
+   "name": "Rosa's Thai Birmingham",
+   "category": "Restaurant",
+   "score": 3.6,
+   "cuisines": [
+    "Thai"
+   ],
+   "price": "££",
+   "area": "City Centre",
+   "city": "Birmingham",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 92,
+   "name": "Le Héros",
+   "category": "Restaurant",
+   "score": 3.4,
+   "cuisines": [],
+   "price": "€€",
+   "area": null,
+   "city": "Knokke-Heist",
+   "country": "Belgium"
+  },
+  {
+   "rank": 93,
+   "name": "Espresso House",
+   "category": "Coffee & Tea",
+   "score": null,
+   "cuisines": [
+    "Coffee"
+   ],
+   "price": "$$",
+   "area": null,
+   "city": "Helsingborg",
+   "country": "Sweden"
+  },
+  {
+   "rank": 94,
+   "name": "Momos",
+   "category": "Restaurant",
+   "score": 2.3,
+   "cuisines": [
+    "Nepalese"
+   ],
+   "price": "£",
+   "area": null,
+   "city": "Liverpool",
+   "country": "United Kingdom"
+  },
+  {
+   "rank": 95,
+   "name": "O'Tacos Luxembourg Place d'Armes",
+   "category": "Restaurant",
+   "score": 1.2,
+   "cuisines": [],
+   "price": null,
+   "area": null,
+   "city": "Luxembourg",
+   "country": "Luxembourg"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "about": "Corrections applied by the weekly update. Key is \"Film name|year\" exactly as on Letterboxd. Use \"tmdbType\": \"tv\" for TV series, \"tmdbId\" to force a specific TMDB entry, and \"hide\": true to leave a film off the site.",
+ "films": {
+  "Chernobyl|2019": { "tmdbType": "tv" },
+  "Frieren: Beyond Journey's End|2023": { "hide": true }
+ }
+}

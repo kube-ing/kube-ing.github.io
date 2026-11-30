@@ -1,0 +1,90 @@
+{
+ "about": "Map positions for data/food.json. City positions were added by hand; place positions are looked up once by the weekly update (OpenStreetMap Nominatim) and kept here. You can fix a wrong pin by editing its lat/lon.",
+ "cities": {
+  "Amsterdam, Netherlands": [
+   52.3676,
+   4.9041
+  ],
+  "Arlon, Belgium": [
+   49.6833,
+   5.8167
+  ],
+  "Birmingham, United Kingdom": [
+   52.4862,
+   -1.8904
+  ],
+  "Bruges, Belgium": [
+   51.2093,
+   3.2247
+  ],
+  "Copenhagen, Denmark": [
+   55.6761,
+   12.5683
+  ],
+  "Haarlem, Netherlands": [
+   52.3874,
+   4.6462
+  ],
+  "Helsingborg, Sweden": [
+   56.0465,
+   12.6945
+  ],
+  "Helsingør, Denmark": [
+   56.0361,
+   12.6136
+  ],
+  "Kastrup, Denmark": [
+   55.63,
+   12.65
+  ],
+  "Knokke-Heist, Belgium": [
+   51.35,
+   3.2667
+  ],
+  "Leicester, United Kingdom": [
+   52.6369,
+   -1.1398
+  ],
+  "Lisbon, Portugal": [
+   38.7223,
+   -9.1393
+  ],
+  "Liverpool, United Kingdom": [
+   53.4084,
+   -2.9916
+  ],
+  "London, United Kingdom": [
+   51.5072,
+   -0.1276
+  ],
+  "Lund, Sweden": [
+   55.7047,
+   13.191
+  ],
+  "Luxembourg, Luxembourg": [
+   49.6116,
+   6.1319
+  ],
+  "Malmö, Sweden": [
+   55.605,
+   13.0038
+  ],
+  "Oxford, United Kingdom": [
+   51.752,
+   -1.2577
+  ],
+  "The Hague, Netherlands": [
+   52.0705,
+   4.3007
+  ],
+  "Tokyo, Japan": [
+   35.6762,
+   139.6503
+  ],
+  "Zandvoort, Netherlands": [
+   52.3713,
+   4.5333
+  ]
+ },
+ "places": {}
+}
