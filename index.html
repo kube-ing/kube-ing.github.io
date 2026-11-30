@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Kurien Alex</title>
+<meta name="description" content="Kevin Kurien Alex — PhD researcher in Computer Science at the University of Birmingham, working on fine-grained algorithms for computational social choice.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, precise, academic — a researcher's calling card, not a sales page.
+IDEA: the title page of a journal article — name as the title, affiliation beneath, links as the citation line.
+PICTURE: a fine-line monogram plate (KKA) drawn in SVG, like an ex-libris stamp.
+COLOUR and TYPE: white / near-black ink, one ultramarine accent; Spectral for names and headings, Inter for text.
+LAYOUT: one reading column, generous air, sections separated by hairline rules.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e10);
+  --ink:light-dark(#14110f,#ecebe8);
+  --muted:light-dark(#5d5a57,#a19f9b);
+  --rule:light-dark(#e4e2df,#26262a);
+  --accent:light-dark(#1d2bd8,#8f98ff);
+  --todo-bg:light-dark(#fff4c2,#3a3313);
+  --todo-ink:light-dark(#6b5600,#f3dc7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(40px,8vw,96px) max(6vw,20px) 48px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+a:hover{border-color:currentColor}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--rule)}
+h1{font:500 clamp(36px,6vw,52px)/1.05 Spectral,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.role{font-size:17px;color:var(--muted);margin:0}
+.bio{margin:18px 0 0;max-width:58ch}
+.mark{width:132px;height:132px;color:var(--ink)}
+.mark .ring{stroke:var(--rule)}
+.mark text{font:500 30px Spectral,Georgia,serif;fill:currentColor;letter-spacing:.02em}
+
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;font-weight:500}
+.links a,.links span{display:inline-flex;align-items:center;min-height:32px}
+
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding:16px 0 0;font-size:14.5px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--accent)}
+
+section{padding:40px 0 8px}
+h2{font:500 26px/1.2 Spectral,Georgia,serif;margin:0 0 16px}
+p{margin:0 0 14px}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.interests li{border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:14.5px}
+
+.items{list-style:none;margin:0;padding:0}
+.items li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}
+.items li:first-child{border-top:0;padding-top:4px}
+.items .t{font:500 18px/1.35 Spectral,Georgia,serif;display:block}
+.items .m{color:var(--muted);font-size:14.5px;display:block}
+.items .m b{color:var(--ink);font-weight:600}
+.items .v{font-style:italic}
+.items .d{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.items .x{font-size:14.5px;display:inline-block;margin-top:4px}
+
+.plain{margin:0;padding:0 0 0 1.1em}
+.plain li{padding:3px 0}
+
+.todo{background:var(--todo-bg);color:var(--todo-ink);border-radius:4px;padding:1px 6px;font-size:.92em}
+.draftnote{font-size:13.5px;color:var(--todo-ink);background:var(--todo-bg);border-radius:8px;padding:10px 14px;margin:0 0 36px}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+.mark{animation:fade 1.2s ease both}
+@keyframes fade{from{opacity:0;transform:rotate(-8deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mark{animation:none}}
+
+@media (max-width:600px){
+  header{grid-template-columns:minmax(0,1fr)}
+  .mark{order:-1;width:84px;height:84px}
+  .items li{grid-template-columns:minmax(0,1fr)}
+  .items .d{text-align:left;order:-1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Kevin Kurien Alex</h1>
+      <p class="role">PhD researcher, School of Computer Science, University of Birmingham</p>
+      <p class="bio">I design and analyse algorithms for problems in computational social choice, such as fair gerrymandering, with a focus on fine-grained and parameterized complexity. I also work on the complexity of connectivity problems in directed graphs. My PhD is supervised by Rajesh Chitnis.</p>
+      <ul class="links">
+        <li><a href="https://github.com/kube-ing">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=EPyfO5EAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0009-0003-2179-9974">ORCID</a></li>
+      </ul>
+    </div>
+    <svg class="mark" viewBox="0 0 132 132" role="img" aria-label="KKA monogram">
+      <circle class="ring" cx="66" cy="66" r="64" fill="none" stroke-width="1"/>
+      <circle cx="66" cy="66" r="54" fill="none" stroke="currentColor" stroke-width="1.25"/>
+      <text x="66" y="77" text-anchor="middle">KKA</text>
+      <circle cx="66" cy="12" r="2.2" fill="var(--accent)"/>
+    </svg>
+  </header>
+
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#talks">Talks</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="research">
+    <h2>Research</h2>
+    <p>My doctoral work is on fine-grained algorithms for computational social choice: understanding exactly how hard problems such as districting and fair gerrymandering are, and finding the fastest possible algorithms for them. Before my PhD I studied mathematics, writing my master's dissertation on the Erdős–Szekeres convex polygon problem.</p>
+    <ul class="interests">
+      <li>Computational social choice</li>
+      <li>Parameterized complexity</li>
+      <li>Fine-grained complexity</li>
+      <li>Approximation algorithms</li>
+      <li>Graph algorithms</li>
+      <li>Combinatorics</li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <ul class="items">
+      <li>
+        <div>
+          <span class="t">On the Exact &amp; Approximate Complexity of the Strongly Connected Steiner Subgraph Problem on Two Terminals with Demands</span>
+          <span class="m"><b>Kevin Kurien Alex</b>, Rajesh Chitnis, Alex Tempest</span>
+          <span class="m"><span class="v">Proceedings of the 25th International Symposium on Fundamentals of Computation Theory</span> (FCT 2025)</span>
+          <a class="x" href="https://doi.org/10.1007/978-3-032-04700-7_3">doi:10.1007/978-3-032-04700-7_3</a>
+        </div>
+        <span class="d">2025</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <h2>Talks</h2>
+    <ul class="items">
+      <li>
+        <div>
+          <span class="t">An Optimal Algorithm for Fair Gerrymandering</span>
+          <span class="m"><span class="v">Workshop on the Parameterized Complexity of Computational Reasoning</span> (PCCR 2026), FLoC 2026, Lisbon</span>
+        </div>
+        <span class="d">Jul 2026</span>
+      </li>
+      <li>
+        <div>
+          <span class="t">On the Complexity of the Gerrymandering Problem with Fairness Constraints</span>
+          <span class="m"><span class="v">UK Workshop for Junior Researchers in Economics and Computation</span> (JECCO UK 2026), University of Oxford</span>
+        </div>
+        <span class="d">Jul 2026</span>
+      </li>
+      <li>
+        <div>
+          <span class="t">On the Exact &amp; Approximate Complexity of the Strongly Connected Steiner Subgraph Problem on Two Terminals with Demands</span>
+          <span class="m"><span class="v">Postgraduate Combinatorial Conference</span> (PCC 2025), University of Glasgow</span>
+        </div>
+        <span class="d">May 2025</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>Teaching assistant at the University of Birmingham for:</p>
+    <ul class="plain">
+      <li>Algorithms and Complexity</li>
+      <li>Data Structures and Algorithms</li>
+      <li>Mathematical and Logical Foundations of Computer Science</li>
+      <li>Algorithms and Programming Club</li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="items">
+      <li>
+        <div>
+          <span class="t">PhD in Computer Science</span>
+          <span class="m">University of Birmingham · Thesis topic: Fine-Grained Algorithms on Computational Social Choice · Supervisor: Rajesh Chitnis</span>
+        </div>
+        <span class="d">2023 – present</span>
+      </li>
+      <li>
+        <div>
+          <span class="t">Integrated BSc + MSc, Mathematics</span>
+          <span class="m">UM-DAE Centre for Excellence in Basic Sciences, Mumbai · Dissertation: On the Erdős–Szekeres Convex Polygon Problem</span>
+        </div>
+        <span class="d">2017 – 2022</span>
+      </li>
+      <li>
+        <div>
+          <span class="t">Czech Summer School on Discrete Mathematics</span>
+          <span class="m">Charles University, Prague</span>
+        </div>
+        <span class="d">Jul 2024</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:kka362@student.bham.ac.uk">kka362@student.bham.ac.uk</a>.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 Kevin Kurien Alex</span>
+    <span>kevinkurienalex.com</span>
+  </footer>
+</div>
+</body>
+</html>
