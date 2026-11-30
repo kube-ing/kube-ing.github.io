@@ -11,7 +11,8 @@ const LIB={
   land:'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json',
   leafletJs:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js',
   leafletCss:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css',
-  tiles:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  // OpenStreetMap's own tiles (no key needed); css/site.css darkens them to match the blackboard.
+  tiles:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const loaded={};
@@ -97,7 +98,7 @@ async function openStreet(panel,places,geo,cityKey){
   const pinned=places.map(p=>({p,g:geo.places&&geo.places[`${p.name}|${p.city}`]})).filter(x=>x.g&&x.g.lat!=null);
   if(!street){
     street=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
-    L.tileLayer(LIB.tiles,{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(street);
+    L.tileLayer(LIB.tiles,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(street);
     for(const {p,g} of pinned){
       L.circleMarker([g.lat,g.lon],{radius:7,weight:2,color:'#f4f2ee',fillColor:p.category==='Bakery'?'#f4f2ee':'#e3241b',fillOpacity:.95})
         .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.score.toFixed(1))} · ${esc(p.category==='Bakery'?'Bakery':'Restaurant')}${p.cuisines&&p.cuisines.length?' · '+esc(p.cuisines.join(', ')):''}`)

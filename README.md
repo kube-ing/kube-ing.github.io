@@ -90,4 +90,4 @@ Every Monday at 05:17 UTC, the **Update films and anime data** workflow:
 
 ## Credits
 
-Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors © [CARTO](https://carto.com/attributions); coastlines from [Natural Earth](https://www.naturalearthdata.com/) via world-atlas. Film data from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB. Anime data from [MyAnimeList](https://myanimelist.net/) via [Jikan](https://jikan.moe/). Film diary from [Letterboxd](https://letterboxd.com/).
+Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (darkened with CSS); coastlines from [Natural Earth](https://www.naturalearthdata.com/) via world-atlas. Film data from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB. Anime data from [MyAnimeList](https://myanimelist.net/) via [Jikan](https://jikan.moe/). Film diary from [Letterboxd](https://letterboxd.com/).
