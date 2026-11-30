@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T00:39:27.809Z",
+  "updated": "2026-11-30T00:43:07.070Z",
   "letterboxd": {
     "user": "zhekev",
     "profile": "https://letterboxd.com/zhekev/",
@@ -66,5 +66,71 @@
       }
     ]
   },
-  "mal": null
+  "mal": {
+    "user": "koolkube",
+    "profile": "https://myanimelist.net/profile/koolkube",
+    "recent": [
+      {
+        "title": "Re:Zero kara Hajimeru Isekai Seikatsu",
+        "url": "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
+        "image": "https://cdn.myanimelist.net/images/anime/1522/128039.jpg",
+        "status": "Completed",
+        "episodes_seen": 25,
+        "episodes_total": 25,
+        "score": 8,
+        "date": "2026-11-13T21:33:08.000Z"
+      },
+      {
+        "title": "Sousou no Frieren 2nd Season",
+        "url": "https://myanimelist.net/anime/59978/Sousou_no_Frieren_2nd_Season",
+        "image": "https://cdn.myanimelist.net/images/anime/1921/154528.jpg",
+        "status": "Completed",
+        "episodes_seen": 10,
+        "episodes_total": 10,
+        "score": 9,
+        "date": "2026-11-13T21:32:25.000Z"
+      },
+      {
+        "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+        "url": "https://myanimelist.net/anime/55888/Mushoku_Tensei_II__Isekai_Ittara_Honki_Dasu_Part_2",
+        "image": "https://cdn.myanimelist.net/images/anime/1876/141251.jpg",
+        "status": "Completed",
+        "episodes_seen": 12,
+        "episodes_total": 12,
+        "score": 7,
+        "date": "2026-11-13T21:30:34.000Z"
+      },
+      {
+        "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+        "url": "https://myanimelist.net/anime/59193/Mushoku_Tensei_III__Isekai_Ittara_Honki_Dasu",
+        "image": "https://cdn.myanimelist.net/images/anime/1527/158340.jpg",
+        "status": "Completed",
+        "episodes_seen": 14,
+        "episodes_total": 14,
+        "score": 9,
+        "date": "2026-11-13T21:29:38.000Z"
+      },
+      {
+        "title": "Tensei shitara Slime Datta Ken 4th Season",
+        "url": "https://myanimelist.net/anime/59970/Tensei_shitara_Slime_Datta_Ken_4th_Season",
+        "image": "https://cdn.myanimelist.net/images/anime/1695/156389.jpg",
+        "status": "Completed",
+        "episodes_seen": 24,
+        "episodes_total": 24,
+        "score": 9,
+        "date": "2026-11-07T18:33:05.000Z"
+      },
+      {
+        "title": "Tsue to Tsurugi no Wistoria Season 2",
+        "url": "https://myanimelist.net/anime/59983/Tsue_to_Tsurugi_no_Wistoria_Season_2",
+        "image": "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
+        "status": "Completed",
+        "episodes_seen": 12,
+        "episodes_total": 12,
+        "score": 8,
+        "date": "2026-11-07T18:29:49.000Z"
+      }
+    ],
+    "favorites": []
+  }
 }
