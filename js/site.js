@@ -23,7 +23,7 @@ const facts=[
   'Any 5 points in the plane, no three on a line, contain 4 that form a convex quadrilateral. It is called the Happy Ending problem because it led to George Szekeres marrying Esther Klein.',
   'Erdős and Szekeres conjectured that 2^(n−2) + 1 points always contain a convex n-gon. It is still open in general.',
   'Parameterized complexity asks: is this problem only hard because some small number in it is large? If so, we can often solve it fast anyway.',
-  'Some say there is a secret blackboard on this site. Keep clicking me…',
+  'Some say this site has a secret page. Keep clicking me…',
   'With 40% of the votes, Red can win 60% of the seats in the puzzle below. Real maps are much bigger, and finding the worst map can be computationally hard.'
 ];
 let fi=0,turns=0;const mark=$('mark'),bubble=$('bubble');let bT;

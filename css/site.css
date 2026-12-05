@@ -277,3 +277,95 @@ details.more .charts{margin:12px 0 0}
   .items li{grid-template-columns:minmax(0,1fr)}
   .items .d{text-align:left;order:-1}
 }
+
+/* ===== Secret page design (Dec 2026): dark editorial + chalk + handwriting =====
+   Instrument Serif / Inter for structure, "Nothing You Could Do" handwriting for headings,
+   numbers and asides, chalk texture on the board. Later rules override earlier ones. */
+.secret{font:16px/1.55 Inter,system-ui,sans-serif!important}
+.boards article,.posters li,.plates li,.boards article:nth-child(n),.posters li:nth-child(n),.plates li:nth-child(n){transform:none!important}
+.cap{font:600 14px/1.3 Inter,system-ui,sans-serif!important}
+.cap small{font-weight:400}
+.plates .pn{font:600 17px/1.25 Inter,system-ui,sans-serif!important}
+.plates .rk{font:600 13px Inter,system-ui,sans-serif!important}
+.tile b{font-variant-numeric:tabular-nums}
+.boards p,.boards li{font-size:15.5px}
+.cm-lbl{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important}
+
+.secret{background:#0b0b0b!important;border-top:4px solid #e3241b}
+.secret h2,.boards h3,.gh,.chart h4,.tm-lists h4,.cm-title,.tile b,.sm-title{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;transform:none!important}
+.secret h2{font-size:clamp(48px,7vw,80px)!important;letter-spacing:-.01em}
+.boards h3{font-size:30px!important;color:#f4f2ee!important}
+.boards svg{stroke:#ff4a3d!important;stroke-width:2!important}
+.stabs a,.go a,.moreBtn,.cats button,details.more summary{font:600 14px Inter,system-ui,sans-serif!important}
+.go a,details.more summary{color:#ff4a3d!important}
+.stabs a{border-width:1px!important}
+.boards article{border:0!important;border-top:1px solid rgba(244,242,238,.25)!important;border-radius:0!important;padding:22px 0 0!important}
+.tile{border:0!important;border-top:2px solid #e3241b!important;border-radius:0!important;padding:12px 0!important}
+.tile b{font-size:52px!important;color:#f4f2ee!important}
+.plates li{border:1px solid rgba(244,242,238,.2)!important;border-radius:6px}
+.moreBtn{border-style:solid!important;border-width:1px!important}
+.gh{border-top:1px solid rgba(244,242,238,.2)!important;font-size:40px!important}
+.chart h4{font-size:26px!important}
+
+/* B + chalk accents */
+.secret{background:#0d0d0d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")!important;border-top:4px solid #e3241b}
+.view>h2{position:relative;display:inline-block;padding-bottom:14px}
+.view>h2::after{content:"";position:absolute;left:-4px;right:-10px;bottom:0;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M4 10 C 60 3, 140 13, 210 6 S 290 8, 296 5' fill='none' stroke='%23e3241b' stroke-width='5' stroke-linecap='round' filter='url(%23c)' opacity='.9'/></svg>") no-repeat center/100% 100%}
+.aside{font:400 26px/1.1 "Nothing You Could Do",cursive;color:#ff4a3d;transform:rotate(-4deg);display:inline-block;margin:0 0 0 18px;vertical-align:top;opacity:.95}
+.aside::before{content:"← ";}
+.boards svg{filter:url(#chalkF)}
+
+/* B + chalk accents */
+.secret{background:#0d0d0d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")!important;border-top:4px solid #e3241b}
+.view>h2{position:relative;display:inline-block;padding-bottom:14px}
+.view>h2::after{content:"";position:absolute;left:-4px;right:-10px;bottom:0;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M4 10 C 60 3, 140 13, 210 6 S 290 8, 296 5' fill='none' stroke='%23e3241b' stroke-width='5' stroke-linecap='round' filter='url(%23c)' opacity='.9'/></svg>") no-repeat center/100% 100%}
+.aside{font:400 26px/1.1 "Nothing You Could Do",cursive;color:#ff4a3d;transform:rotate(-4deg);display:inline-block;margin:0 0 0 18px;vertical-align:top;opacity:.95}
+.aside::before{content:"← ";}
+.boards svg{filter:url(#chalkF)}
+/* dialled up */
+.secret{background:
+  radial-gradient(ellipse 40% 25% at 18% 22%,rgba(255,255,255,.035),transparent 70%),
+  radial-gradient(ellipse 35% 30% at 78% 65%,rgba(255,255,255,.03),transparent 70%),
+  radial-gradient(ellipse 50% 20% at 50% 95%,rgba(255,255,255,.025),transparent 70%),
+  #0f0f0f url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")!important}
+.view>h2::after{height:20px;bottom:-2px}
+.aside{font-size:30px}
+.secret .sub{font:400 26px/1.25 "Nothing You Could Do",cursive!important;color:#d8d5cf!important;margin-top:6px}
+.boards article{border-top:0!important;padding-top:26px!important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M2 4 C 80 2, 160 6, 298 3' fill='none' stroke='%23f4f2ee' stroke-width='2' stroke-linecap='round' filter='url(%23c)' opacity='.55'/></svg>") no-repeat top/100% 8px!important}
+.tile{border-top:0!important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M2 4 C 80 2, 160 6, 298 3' fill='none' stroke='%23e3241b' stroke-width='3.5' stroke-linecap='round' filter='url(%23c)'/></svg>") no-repeat top/100% 8px!important;padding-top:16px!important}
+.stabs a{border-style:dashed!important;border-width:1.5px!important}
+.stabs a[aria-current]{border-style:solid!important}
+.boards svg{stroke-width:2.6!important}
+.cm-box,.tm-box{border-width:2px!important}
+
+/* B + chalk accents */
+.secret{background:#0d0d0d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")!important;border-top:4px solid #e3241b}
+.view>h2{position:relative;display:inline-block;padding-bottom:14px}
+.view>h2::after{content:"";position:absolute;left:-4px;right:-10px;bottom:0;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M4 10 C 60 3, 140 13, 210 6 S 290 8, 296 5' fill='none' stroke='%23e3241b' stroke-width='5' stroke-linecap='round' filter='url(%23c)' opacity='.9'/></svg>") no-repeat center/100% 100%}
+.aside{font:400 26px/1.1 "Nothing You Could Do",cursive;color:#ff4a3d;transform:rotate(-4deg);display:inline-block;margin:0 0 0 18px;vertical-align:top;opacity:.95}
+.aside::before{content:"← ";}
+.boards svg{filter:url(#chalkF)}
+/* dialled up */
+.secret{background:
+  radial-gradient(ellipse 40% 25% at 18% 22%,rgba(255,255,255,.035),transparent 70%),
+  radial-gradient(ellipse 35% 30% at 78% 65%,rgba(255,255,255,.03),transparent 70%),
+  radial-gradient(ellipse 50% 20% at 50% 95%,rgba(255,255,255,.025),transparent 70%),
+  #0f0f0f url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")!important}
+.view>h2::after{height:20px;bottom:-2px}
+.aside{font-size:30px}
+.secret .sub{font:400 26px/1.25 "Nothing You Could Do",cursive!important;color:#d8d5cf!important;margin-top:6px}
+.boards article{border-top:0!important;padding-top:26px!important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M2 4 C 80 2, 160 6, 298 3' fill='none' stroke='%23f4f2ee' stroke-width='2' stroke-linecap='round' filter='url(%23c)' opacity='.55'/></svg>") no-repeat top/100% 8px!important}
+.tile{border-top:0!important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter><path d='M2 4 C 80 2, 160 6, 298 3' fill='none' stroke='%23e3241b' stroke-width='3.5' stroke-linecap='round' filter='url(%23c)'/></svg>") no-repeat top/100% 8px!important;padding-top:16px!important}
+.stabs a{border-style:dashed!important;border-width:1.5px!important}
+.stabs a[aria-current]{border-style:solid!important}
+.boards svg{stroke-width:2.6!important}
+.cm-box,.tm-box{border-width:2px!important}
+/* handwriting instead of chalky serif */
+.view>h2,.boards h3,.gh,.chart h4,.tile b,.cm-title,.tm-lists h4,.sm-title{filter:none!important;font-family:"Nothing You Could Do",cursive!important;font-weight:400!important;letter-spacing:.01em!important}
+.view>h2{font-size:clamp(44px,6vw,70px)!important;line-height:1.15!important}
+.boards h3{font-size:30px!important;color:#f4f2ee!important;margin:4px 0 6px!important}
+.gh{font-size:36px!important}
+.chart h4{font-size:24px!important}
+.tile b{font-size:38px!important;line-height:1.15!important}
+.cm-title{font-size:26px!important}
+

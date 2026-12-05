@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=16">
 <script>try{const t=localStorage.getItem('kka-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -181,6 +181,7 @@
 </main>
 
 <footer><div class="in"><span>© 2026 Kevin Kurien Alex</span><span>Psst: ↑ ↑ ↓ ↓ ← → ← → B A</span></div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalkF" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
 <div class="secret" id="secret" hidden role="dialog" aria-modal="true" aria-labelledby="secret-title">
   <div class="in">
     <div class="bar">
@@ -195,8 +196,8 @@
     </div>
 
     <section class="view" data-view="secret">
-      <h2 id="secret-title">You found my blackboard.</h2>
-      <p class="sub">No theorems here. Just the things I love when I'm not drawing districts.</p>
+      <h2 id="secret-title">Not on the CV.</h2><span class="aside">shh, it's a secret</span>
+      <p class="sub">The things I love when I'm not drawing districts.</p>
       <div class="boards">
         <article>
           <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="30" width="64" height="42" rx="4"/><path d="M10 30 L70 14 L74 26"/><path d="M24 26 L30 18 M40 22 L46 14 M56 18 L62 11"/><path d="M36 42 L52 51 L36 60 Z"/></svg>
@@ -223,26 +224,26 @@
     </section>
 
     <section class="view" data-view="films" hidden>
-      <h2>My films.</h2>
+      <h2>My films.</h2><span class="aside">popcorn required</span>
       <p class="src">Everything I've logged on <a href="https://letterboxd.com/zhekev/">Letterboxd</a>, updated weekly.</p>
       <div id="filmsView"><p class="empty">Counting…</p></div>
       <p class="credit">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </section>
 
     <section class="view" data-view="anime" hidden>
-      <h2>My anime.</h2>
+      <h2>My anime.</h2><span class="aside">one more episode…</span>
       <p class="src">Everything on my <a href="https://myanimelist.net/animelist/koolkube">MyAnimeList</a>, updated weekly.</p>
       <div id="animeView"><p class="empty">Counting…</p></div>
     </section>
 
     <section class="view" data-view="food" hidden>
-      <h2>My food.</h2>
+      <h2>My food.</h2><span class="aside">hungry yet?</span>
       <p class="src">The places I've ranked on Beli. Beli ranks restaurants and bakeries separately, and its scores are relative: they come from comparing each place with the others in its category, so a 7 here is still a place I liked.</p>
       <div id="foodView"><p class="empty">Counting…</p></div>
     </section>
 
     <section class="view" data-view="travel" hidden>
-      <h2>My travels.</h2>
+      <h2>My travels.</h2><span class="aside">where next?</span>
       <p class="src">The countries I've been to so far.</p>
       <div id="travelView"><p class="empty">Counting…</p></div>
     </section>
@@ -252,8 +253,8 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/site.js?v=15"></script>
-<script src="js/food-map.js?v=15"></script>
-<script src="js/secret.js?v=15"></script>
+<script src="js/site.js?v=16"></script>
+<script src="js/food-map.js?v=16"></script>
+<script src="js/secret.js?v=16"></script>
 </body>
 </html>

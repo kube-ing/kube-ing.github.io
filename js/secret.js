@@ -1,4 +1,4 @@
-// kevinkurienalex.com: the secret blackboard.
+// kevinkurienalex.com: the secret page.
 // Opens with the Konami code, five quick clicks on the monogram (handled in js/site.js), or a link.
 // Three pages, each with its own address:
 //   #secret  welcome page with the hobby cards
@@ -182,7 +182,7 @@ const route=()=>{
     if(secret.hidden){
       loadData();lastFocus=document.activeElement;secret.hidden=false;
       requestAnimationFrame(()=>secret.classList.add('on'));document.body.style.overflow='hidden';
-      if(view==='secret')toast('You found my blackboard.');
+      if(view==='secret')toast('You found the secret page.');
     }
     secret.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.view!==view);
     secret.querySelectorAll('.stabs a').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -207,5 +207,5 @@ document.addEventListener('keydown',e=>{
 });
 route();
 
-console.log('%cHello, curious person!','font:bold 16px sans-serif','\nYou found the console. There is a secret blackboard on this site: try ↑ ↑ ↓ ↓ ← → ← → B A, or click the monogram five times fast.');
+console.log('%cHello, curious person!','font:bold 16px sans-serif','\nYou found the console. There is a secret page on this site: try ↑ ↑ ↓ ↓ ← → ← → B A, or click the monogram five times fast.');
 })();
