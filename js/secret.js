@@ -117,17 +117,17 @@ function renderAnime(doc){
 // Beli ranks each category separately, so restaurants and bakeries get their own rankings.
 // Places without a score (Beli's padlock: fewer than 10 ratings in that category) are left out for now.
 const scoreClass=s=>s>=6.8?'hi':s>=3.5?'mid':'lo';
-const FOOD_CATS=[['Restaurant','Restaurants'],['Bakery','Bakeries']];
+const FOOD_CATS=[['Restaurant','Restaurants','restaurants'],['Bakery','Bakeries','bakeries'],['Ice Cream & Dessert','Dessert','desserts']];
 const TOP_FOOD=20; // tiles shown at first; "Show more" adds 20 at a time
 function renderFood(doc,geo){
   const root=$('foodView');
   const places=((doc&&doc.places)||[]).filter(p=>p.score!=null).sort((a,b)=>a.rank-b.rank);
   if(!places.length){root.innerHTML='<p class="empty">No places yet.</p>';return}
-  const byCat=Object.fromEntries(FOOD_CATS.map(([c])=>[c,places.filter(p=>(p.category||'Restaurant')===c).map((p,i)=>({...p,pos:i+1}))]));
-  const rest=byCat.Restaurant,bak=byCat.Bakery;
+  const byCat=Object.fromEntries(FOOD_CATS.map(([c])=>[c,places.filter(p=>(p.category||'Restaurant')===c).sort((a,b)=>b.score-a.score||a.rank-b.rank).map((p,i)=>({...p,pos:i+1}))]));
+  const rest=byCat.Restaurant,bak=byCat.Bakery,des=byCat['Ice Cream & Dessert'];
   const cities=count(places,p=>p.city),countries=count(places,p=>p.country);
   const cuis=count(rest,p=>p.cuisines).slice(0,8);
-  let html=`<div class="tiles">${tile(nf(places.length),`places ranked (${nf(rest.length)} restaurants, ${nf(bak.length)} bakeries)`)}${tile(nf(cities.length),'cities')}${tile(nf(countries.length),'countries')}${rest.length?tile(esc(rest[0].name),`favourite restaurant (${esc(rest[0].city)})`):''}${bak.length?tile(esc(bak[0].name),`favourite bakery (${esc(bak[0].city)})`):''}</div><div id="foodMap" class="foodmap"></div><div class="charts">`;
+  let html=`<div class="tiles">${tile(nf(places.length),`places ranked (${FOOD_CATS.filter(([c])=>byCat[c].length).map(([c,,n])=>`${nf(byCat[c].length)} ${n}`).join(', ')})`)}${tile(nf(cities.length),'cities')}${tile(nf(countries.length),'countries')}${rest.length?tile(esc(rest[0].name),`favourite restaurant (${esc(rest[0].city)})`):''}${bak.length?tile(esc(bak[0].name),`favourite bakery (${esc(bak[0].city)})`):''}${des.length?tile(esc(des[0].name),`favourite dessert (${esc(des[0].city)})`):''}</div><div id="foodMap" class="foodmap"></div><div class="charts">`;
   if(cuis.length)html+=chart('What I eat',bars(cuis,{hot:top(cuis)}),'restaurant cuisines, a place can have several');
   const cityAvg=count(rest,p=>p.city).map(([c,n])=>[c,avg(rest.filter(p=>p.city===c).map(p=>p.score)),n]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
   const best=cityAvg.filter(([,,n])=>n>=3).slice(0,6),everyCity=cityAvg.slice(0,8);
@@ -141,7 +141,7 @@ function renderFood(doc,geo){
   const show=cat=>{
     const items=byCat[cat];
     root.querySelectorAll('.cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
-    tileGrid($('foodTiles'),{items,noun:cat==='Bakery'?'bakeries':'restaurants',listClass:'plates',page:TOP_FOOD,bare:true,search:()=>'',
+    tileGrid($('foodTiles'),{items,noun:FOOD_CATS.find(([c])=>c===cat)[2],listClass:'plates',page:TOP_FOOD,bare:true,search:()=>'',
       render:p=>`<li><span class="rk">${window.foodMap?window.foodMap.doodle(p):''}<b>${esc(p.pos)}</b></span><span class="sc ${scoreClass(p.score)}">${esc(p.score.toFixed(1))}</span><div class="pn">${esc(p.name)}</div><small>${[esc(p.city),esc(p.country)].join(', ')}</small>${(p.cuisines&&p.cuisines.length)||p.price?`<small>${[p.price?esc(p.price):'',esc((p.cuisines||[]).join(', '))].filter(Boolean).join(' · ')}</small>`:''}</li>`});
   };
   root.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));

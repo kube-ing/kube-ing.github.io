@@ -120,6 +120,7 @@ function makeGlobe(box,features,opts){
 const byScore=(a,b)=>b.score-a.score||a.rank-b.rank;
 const scoreCls=s=>s>=9?'hi':s>=7.5?'mid':'lo';
 let street=null,pins=new Map();
+const PIN={'Bakery':'#f4f2ee','Ice Cream & Dessert':'#f5c542'},KIND={'Bakery':'Bakery','Ice Cream & Dessert':'Dessert'};
 // One Leaflet map, made the first time a guide opens. Every place gets a pin once; opening a
 // country or city just moves the view.
 async function streetMap(el,places,geo){
@@ -131,8 +132,8 @@ async function streetMap(el,places,geo){
     for(const p of places){
       const g=geo.places&&geo.places[`${p.name}|${p.city}`];if(!g||g.lat==null)continue;
       // approximate pins (only the neighbourhood is known) are hollow and dashed
-      const m=L.circleMarker([g.lat,g.lon],{radius:7,weight:2,color:'#f4f2ee',dashArray:g.approx?'3 3':null,fillColor:p.category==='Bakery'?'#f4f2ee':'#e3241b',fillOpacity:g.approx?.15:.95})
-        .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.score.toFixed(1))} · ${esc(p.category==='Bakery'?'Bakery':'Restaurant')}${p.cuisines&&p.cuisines.length?' · '+esc(p.cuisines.join(', ')):''}${g.approx?'<br><i>Rough location: somewhere in this area</i>':''}`)
+      const m=L.circleMarker([g.lat,g.lon],{radius:7,weight:2,color:'#f4f2ee',dashArray:g.approx?'3 3':null,fillColor:PIN[p.category]||'#e3241b',fillOpacity:g.approx?.15:.95})
+        .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.score.toFixed(1))} · ${esc(KIND[p.category]||'Restaurant')}${p.cuisines&&p.cuisines.length?' · '+esc(p.cuisines.join(', ')):''}${g.approx?'<br><i>Rough location: somewhere in this area</i>':''}`)
         .addTo(street);
       pins.set(`${p.name}|${p.city}`,{m,g});
     }
@@ -167,8 +168,8 @@ function render(root,places,geo){
     guide.querySelectorAll('.fg-cities button').forEach(b=>b.addEventListener('click',()=>open(c.name,b.dataset.city||null)));
     const item=p=>{const g=geo.places&&geo.places[`${p.name}|${p.city}`];
       return `<li><button type="button" data-key="${esc(`${p.name}|${p.city}`)}"><span class="fg-sc ${scoreCls(p.score)}">${esc(p.score.toFixed(1))}</span><span class="fg-pn">${esc(p.name)}</span><small>${[!city&&cities.length>1?esc(p.city):'',p.area?esc(p.area):'',esc((p.cuisines||[]).join(', ')),p.price?esc(p.price):''].filter(Boolean).join(' · ')}${g&&g.approx?' · <i>rough pin</i>':''}</small></button></li>`};
-    const rest=list.filter(p=>p.category!=='Bakery').sort(byScore),bak=list.filter(p=>p.category==='Bakery').sort(byScore);
-    guide.querySelector('.fg-list').innerHTML=(rest.length?`<h4>Where to eat</h4><ol>${rest.map(item).join('')}</ol>`:'')+(bak.length?`<h4>Bakeries</h4><ol>${bak.map(item).join('')}</ol>`:'');
+    const of=c=>list.filter(p=>(p.category||'Restaurant')===c).sort(byScore);
+    guide.querySelector('.fg-list').innerHTML=[['Restaurant','Where to eat'],['Bakery','Bakeries'],['Ice Cream & Dessert','Something sweet']].map(([c,h])=>{const l=of(c);return l.length?`<h4>${h}</h4><ol>${l.map(item).join('')}</ol>`:''}).join('');
     if(globe)globe.choose(c.name);
     const el=guide.querySelector('.sm-map'),note=guide.querySelector('.sm-note');
     streetMap(el,places,geo).then(map=>{
@@ -177,7 +178,7 @@ function render(root,places,geo){
       else if(here.length===1)map.setView([here[0].g.lat,here[0].g.lon],14);
       else{const ll=geo.cities&&geo.cities[`${city||cities[0].n}, ${c.name}`];if(ll)map.setView(ll,12)}
       const missing=list.length-here.length,rough=here.filter(x=>x.g.approx).length;
-      note.textContent=!pins.size?'Pins appear after the next weekly update.':['Red: restaurants. White: bakeries.',rough?'Hollow pins are rough locations.':'',missing>0?`${missing} not on the map.`:''].filter(Boolean).join(' ');
+      note.textContent=!pins.size?'Pins appear after the next weekly update.':['Red: restaurants. White: bakeries. Yellow: dessert.',rough?'Hollow pins are rough locations.':'',missing>0?`${missing} not on the map.`:''].filter(Boolean).join(' ');
       guide.querySelectorAll('.fg-list button').forEach(b=>b.addEventListener('click',()=>{const x=pins.get(b.dataset.key);if(x){map.setView([x.g.lat,x.g.lon],Math.max(map.getZoom(),15));x.m.openPopup()}}));
     }).catch(()=>{el.innerHTML='<p class="empty">The street map couldn\'t load. Try again later.</p>'});
   };
@@ -206,6 +207,7 @@ async function travelMap(box,names){
 const D={
   bowl:'<path d="M5 19h30c0 9-7 15-15 15S5 28 5 19z"/><path d="M14 34h12"/><path d="M22 18 35 5M26 18 38 8"/><path d="M12 15q3-4 0-8M18 15q3-4 0-8"/>',
   croissant:'<path d="M4 26q4-14 16-15 12 1 16 15-6-3-9-2-3-8-7-8-4 0-7 8-3-1-9 2z"/><path d="M13 16l3 9M20 13v12M27 16l-3 9"/>',
+  cone:'<path d="M12 17l8 20 8-20"/><path d="M14 22l10 6M16 28l7-4"/><path d="M10 17q0-11 10-11t10 11z"/><path d="M17 9q2-2 4 0"/>',
   cake:'<path d="M9 21h22l-3 14H12z"/><path d="M8 21q0-9 12-9t12 9"/><path d="M20 12V7"/><circle cx="20" cy="5" r="2"/>',
   burger:'<path d="M6 17q0-10 14-10t14 10z"/><path d="M5 21h30"/><path d="M6 25q3 2 6 0t6 0 6 0 6 0 5 0"/><path d="M7 29h26q0 5-5 5H12q-5 0-5-5z"/>',
   chicken:'<path d="M22 6c8 0 12 7 9 13s-9 7-13 6l-6 6"/><path d="M22 6c-7 1-10 8-6 14"/><path d="M12 31l-4 1 1 3 3-1M12 31l-1 4 3 1 1-3"/>',
@@ -232,7 +234,8 @@ const RULES=[
   [/japanese/,'bowl'],
 ];
 function doodle(p){
-  const text=[...(p.cuisines||[]),p.category==='Bakery'?'bakery':''].join(' ').toLowerCase();
+  const text=(p.category==='Ice Cream & Dessert'?'dessert ':'')+[...(p.cuisines||[]),p.category==='Bakery'?'bakery':''].join(' ').toLowerCase();
+  if(p.category==='Ice Cream & Dessert')return `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true">${D[/ice cream|gelato|waffle/.test(text)?'cone':/bakery|pastry/.test(text)?'croissant':'cake']}</svg>`;
   const key=(RULES.find(([re])=>re.test(text))||[0,'cutlery'])[1];
   return `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true">${D[key]}</svg>`;
 }

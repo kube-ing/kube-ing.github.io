@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-10",
  "source": "Beli 'Been' list, typed up from screenshots",
  "how_to_edit": "Add a place by copying an entry. 'rank' is its position on your Beli list (1 = favourite); add 1 to the rank of every place below it. 'category' is Beli's list: Restaurant, Bakery, Bar, Coffee & Tea or Ice Cream & Dessert. 'score' is Beli's 0-10 score, or null while Beli shows a padlock (fewer than 10 ratings in that category); those places are kept here but not shown on the site.",
  "places": [
@@ -61,10 +61,8 @@
    "rank": 5,
    "name": "Madaq Chocolatier",
    "category": "Ice Cream & Dessert",
-   "score": null,
-   "cuisines": [
-    "Chocolate"
-   ],
+   "score": 10.0,
+   "cuisines": [],
    "price": null,
    "area": null,
    "city": "Haarlem",
@@ -141,7 +139,7 @@
    "rank": 11,
    "name": "Pastéis de Belém",
    "category": "Ice Cream & Dessert",
-   "score": null,
+   "score": 9.7,
    "cuisines": [
     "Bakery",
     "Portuguese"
@@ -277,7 +275,7 @@
    "rank": 21,
    "name": "Amorino Gelato - Birmingham",
    "category": "Ice Cream & Dessert",
-   "score": null,
+   "score": 9.3,
    "cuisines": [
     "Italian",
     "Gelato"
@@ -382,10 +380,8 @@
    "rank": 29,
    "name": "Le Glacier",
    "category": "Ice Cream & Dessert",
-   "score": null,
-   "cuisines": [
-    "Ice Cream"
-   ],
+   "score": 9.0,
+   "cuisines": [],
    "price": null,
    "area": null,
    "city": "Knokke-Heist",
@@ -516,7 +512,7 @@
    "rank": 39,
    "name": "Halawaat",
    "category": "Ice Cream & Dessert",
-   "score": null,
+   "score": 8.7,
    "cuisines": [
     "Dessert",
     "Middle Eastern"
@@ -610,7 +606,7 @@
    "rank": 46,
    "name": "Manteigaria",
    "category": "Ice Cream & Dessert",
-   "score": null,
+   "score": 8.3,
    "cuisines": [
     "Portuguese",
     "Bakery"
@@ -745,7 +741,7 @@
    "rank": 56,
    "name": "RUMA (formerly De beste Lekkernij)",
    "category": "Ice Cream & Dessert",
-   "score": null,
+   "score": 8.0,
    "cuisines": [
     "Bakery",
     "Sandwiches"
@@ -855,7 +851,7 @@
    "rank": 64,
    "name": "Australian - Belgian Waffles and Ice Cream",
    "category": "Ice Cream & Dessert",
-   "score": null,
+   "score": 7.4,
    "cuisines": [
     "Dessert",
     "Ice Cream",
@@ -1267,6 +1263,35 @@
    "area": null,
    "city": "Luxembourg",
    "country": "Luxembourg"
+  },
+  {
+   "rank": 96,
+   "name": "Shake Shack",
+   "category": "Ice Cream & Dessert",
+   "score": 7.7,
+   "cuisines": [
+    "American",
+    "Burgers",
+    "National Chain",
+    "Fast Food"
+   ],
+   "price": "$$",
+   "area": null,
+   "city": "Dubai",
+   "country": "United Arab Emirates"
+  },
+  {
+   "rank": 97,
+   "name": "Bikanervala - Karama",
+   "category": "Ice Cream & Dessert",
+   "score": 7.0,
+   "cuisines": [
+    "Indian"
+   ],
+   "price": "$$",
+   "area": null,
+   "city": "Dubai",
+   "country": "United Arab Emirates"
   }
  ]
 }
