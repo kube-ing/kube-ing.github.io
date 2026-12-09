@@ -92,9 +92,9 @@
  },
  "places": {
   "Fuji Ramen|Tokyo": {
-   "lat": 35.71441,
-   "lon": 139.79033,
-   "approx": true,
+   "lat": 35.7176,
+   "lon": 139.79756,
+   "addr": "1-24-5 Asakusa, Taito, Tokyo",
    "v": 2
   },
   "Quattro Teste|Lisbon": {
@@ -154,9 +154,9 @@
    "v": 2
   },
   "HANBAO|Birmingham": {
-   "lat": 52.47585,
-   "lon": -1.88546,
-   "approx": true,
+   "lat": 52.47662,
+   "lon": -1.88332,
+   "addr": "46 Floodgate Street, Birmingham",
    "v": 2
   },
   "Cherry Red's Cafe Bar|Birmingham": {
@@ -196,9 +196,9 @@
    "v": 2
   },
   "Amorino Gelato - Birmingham|Birmingham": {
-   "lat": 52.48569,
-   "lon": -1.8711,
-   "approx": true,
+   "lat": 52.47913,
+   "lon": -1.89984,
+   "addr": "109 New Street, Birmingham",
    "v": 2
   },
   "Restaurang Niagara|Malmö": {
@@ -207,9 +207,9 @@
    "v": 2
   },
   "Lloyd Coffee Eatery - Luxembourg Royal Hamilius|Luxembourg": {
-   "lat": 49.61034,
-   "lon": 6.12699,
-   "approx": true,
+   "lat": 49.61112,
+   "lon": 6.12636,
+   "addr": "Place Hamilius, Luxembourg",
    "v": 2
   },
   "Vietnamese Street Kitchen|Birmingham": {
@@ -235,7 +235,9 @@
    "v": 2
   },
   "Chai Peedika | South Indian Restaurant|Birmingham": {
-   "missing": true,
+   "lat": 52.47208,
+   "lon": -1.93085,
+   "addr": "169 Hagley Road, Birmingham",
    "v": 2
   },
   "Le Glacier|Knokke-Heist": {
@@ -244,9 +246,9 @@
    "v": 2
   },
   "Panko and Sushi Brindleyplace|Birmingham": {
-   "lat": 52.43987,
-   "lon": -1.99342,
-   "approx": true,
+   "lat": 52.4784,
+   "lon": -1.91188,
+   "addr": "6 Brindleyplace, Birmingham",
    "v": 2
   },
   "Najar's Place|Oxford": {
@@ -260,7 +262,9 @@
    "v": 2
   },
   "Doori Korean Fried Chicken|Helsingborg": {
-   "missing": true,
+   "lat": 56.04909,
+   "lon": 12.68898,
+   "addr": "Roskildegatan 2, 252 21 Helsingborg",
    "v": 2
   },
   "Restaurant Samurai|Luxembourg": {
@@ -279,9 +283,9 @@
    "v": 2
   },
   "Saints of Mokha Coffee Roasters|Leicester": {
-   "lat": 52.63492,
-   "lon": -1.12923,
-   "approx": true,
+   "lat": 52.63259,
+   "lon": -1.13214,
+   "addr": "51 Belvoir Street, Leicester",
    "v": 2
   },
   "Copenhagen Coffee Lab - Baixa|Lisbon": {
@@ -290,7 +294,9 @@
    "v": 2
   },
   "Halawaat|Birmingham": {
-   "missing": true,
+   "lat": 52.44904,
+   "lon": -1.88779,
+   "addr": "116 Alcester Road, Moseley, Birmingham",
    "v": 2
   },
   "KEJSER SAUSAGE|Copenhagen": {
@@ -346,9 +352,9 @@
    "v": 2
   },
   "The Best Croissant of My Street|Lisbon": {
-   "lat": 38.73644,
-   "lon": -9.14982,
-   "approx": true,
+   "lat": 38.73817,
+   "lon": -9.14956,
+   "addr": "Avenida Marquês de Tomar 76, 1050-154 Lisboa",
    "v": 2
   },
   "Ground Burger|Lisbon": {
@@ -377,13 +383,15 @@
    "v": 2
   },
   "RUMA (formerly De beste Lekkernij)|Amsterdam": {
-   "lat": 52.37198,
-   "lon": 4.88473,
-   "approx": true,
+   "lat": 52.37729,
+   "lon": 4.88878,
+   "addr": "Herenstraat 24, Amsterdam",
    "v": 2
   },
   "The Thai Classic|Birmingham": {
-   "missing": true,
+   "lat": 52.47284,
+   "lon": -1.89753,
+   "addr": "Bromsgrove Street, Birmingham",
    "v": 2
   },
   "Gasoline Grill - Street food|Copenhagen": {
@@ -392,7 +400,9 @@
    "v": 2
   },
   "Bayt Al Yemeni|Birmingham": {
-   "missing": true,
+   "lat": 52.46008,
+   "lon": -1.88464,
+   "addr": "508 Moseley Road, Birmingham",
    "v": 2
   },
   "Malmö Brewing Co & Taproom|Malmö": {
@@ -441,15 +451,15 @@
    "v": 2
   },
   "Popeyes Louisiana Chicken|Birmingham": {
-   "lat": 52.48569,
-   "lon": -1.8711,
-   "approx": true,
+   "lat": 52.47947,
+   "lon": -1.9013,
+   "addr": "66 New Street, Birmingham",
    "v": 2
   },
   "Smørrebrod stand|Copenhagen": {
-   "lat": 55.67237,
-   "lon": 12.58858,
-   "approx": true,
+   "lat": 55.67786,
+   "lon": 12.59682,
+   "addr": "Strandgade 95, 1401 København",
    "v": 2
   },
   "Medicine Bakery|Birmingham": {
@@ -463,9 +473,9 @@
    "v": 2
   },
   "Original Patty Men (Stirchley)|Birmingham": {
-   "lat": 52.4294,
-   "lon": -1.92035,
-   "approx": true,
+   "lat": 52.4191,
+   "lon": -1.92308,
+   "addr": "1364 Pershore Road, Birmingham",
    "v": 2
   },
   "Rudy's Pizza Napoletana - Birmingham|Birmingham": {
@@ -479,7 +489,9 @@
    "v": 2
   },
   "The Soak Bar & Grill|Birmingham": {
-   "missing": true,
+   "lat": 52.44572,
+   "lon": -1.93373,
+   "addr": "563 Bristol Road, Birmingham",
    "v": 2
   },
   "Miguel Castro e Silva|Lisbon": {
@@ -543,9 +555,9 @@
    "v": 2
   },
   "Greg Monsieur|Amsterdam": {
-   "lat": 52.35335,
-   "lon": 4.89696,
-   "approx": true,
+   "lat": 52.35523,
+   "lon": 4.89178,
+   "addr": "Albert Cuypmarkt, Amsterdam",
    "v": 2
   },
   "Dave's Hot Chicken|Birmingham": {
@@ -559,7 +571,9 @@
    "v": 2
   },
   "Le Héros|Knokke-Heist": {
-   "missing": true,
+   "lat": 51.34112,
+   "lon": 3.24086,
+   "addr": "Heldenplein 19, Knokke-Heist",
    "v": 2
   },
   "Espresso House|Helsingborg": {
@@ -568,7 +582,9 @@
    "v": 2
   },
   "Momos|Liverpool": {
-   "missing": true,
+   "lat": 53.40565,
+   "lon": -2.97869,
+   "addr": "72 Lime Street, Liverpool",
    "v": 2
   },
   "O'Tacos Luxembourg Place d'Armes|Luxembourg": {
