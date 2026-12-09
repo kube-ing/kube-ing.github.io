@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-10",
  "source": "Beli 'Been' list, typed up from screenshots",
- "how_to_edit": "Add a place by copying an entry. 'rank' is its position on your Beli list (1 = favourite); add 1 to the rank of every place below it. 'category' is Beli's list: Restaurant, Bakery, Bar, Coffee & Tea or Ice Cream & Dessert. 'score' is Beli's 0-10 score, or null while Beli shows a padlock (fewer than 10 ratings in that category); those places are kept here but not shown on the site.",
+ "how_to_edit": "Add a place by copying an entry. 'rank' is its position on your Beli list (1 = favourite); add 1 to the rank of every place below it. 'category' is Beli's list: Restaurant, Bakery, Bar, Coffee & Tea or Ice Cream & Dessert. 'score' is Beli's 0-10 score, or null while Beli shows a padlock (fewer than 10 ratings in that category); those places are kept here but not shown on the site. Optional 'address': a street address, used for the map pin instead of searching by name (handy for chains).",
  "places": [
   {
    "rank": 1,
@@ -14,7 +14,8 @@
    "price": "¥¥",
    "area": "Nishi-Asakusa",
    "city": "Tokyo",
-   "country": "Japan"
+   "country": "Japan",
+   "address": "1-24-5 Asakusa, Taito, Tokyo"
   },
   {
    "rank": 2,
@@ -175,7 +176,8 @@
    "price": "££",
    "area": "Digbeth",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "46 Floodgate Street, Birmingham"
   },
   {
    "rank": 14,
@@ -283,7 +285,8 @@
    "price": "££",
    "area": "City Centre",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "109 New Street, Birmingham"
   },
   {
    "rank": 22,
@@ -305,9 +308,10 @@
     "Breakfast"
    ],
    "price": "€€€",
-   "area": null,
+   "area": "Ville Haute",
    "city": "Luxembourg",
-   "country": "Luxembourg"
+   "country": "Luxembourg",
+   "address": "Place Hamilius, Luxembourg"
   },
   {
    "rank": 24,
@@ -372,9 +376,10 @@
     "South Indian"
    ],
    "price": null,
-   "area": null,
+   "area": "Edgbaston",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "169 Hagley Road, Birmingham"
   },
   {
    "rank": 29,
@@ -399,7 +404,8 @@
    "price": "££",
    "area": "Westside",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "6 Brindleyplace, Birmingham"
   },
   {
    "rank": 31,
@@ -439,7 +445,8 @@
    "price": null,
    "area": null,
    "city": "Helsingborg",
-   "country": "Sweden"
+   "country": "Sweden",
+   "address": "Roskildegatan 2, 252 21 Helsingborg"
   },
   {
    "rank": 34,
@@ -493,7 +500,8 @@
    "price": "£",
    "area": "Leicester City Centre",
    "city": "Leicester",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "51 Belvoir Street, Leicester"
   },
   {
    "rank": 38,
@@ -518,9 +526,10 @@
     "Middle Eastern"
    ],
    "price": "£",
-   "area": null,
+   "area": "Moseley",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "116 Alcester Road, Moseley, Birmingham"
   },
   {
    "rank": 40,
@@ -583,9 +592,10 @@
     "American"
    ],
    "price": "££",
-   "area": null,
+   "area": "Castle Bromwich",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "The Green, Castle Bromwich, Birmingham"
   },
   {
    "rank": 45,
@@ -668,7 +678,8 @@
    "price": "€",
    "area": "Avenidas Novas",
    "city": "Lisbon",
-   "country": "Portugal"
+   "country": "Portugal",
+   "address": "Avenida Marquês de Tomar 76, 1050-154 Lisboa"
   },
   {
    "rank": 51,
@@ -749,7 +760,8 @@
    "price": "€€",
    "area": "Grachtengordel",
    "city": "Amsterdam",
-   "country": "Netherlands"
+   "country": "Netherlands",
+   "address": "Herenstraat 24, Amsterdam"
   },
   {
    "rank": 57,
@@ -760,9 +772,10 @@
     "Thai"
    ],
    "price": "££",
-   "area": null,
+   "area": "Chinese Quarter",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "Bromsgrove Street, Birmingham"
   },
   {
    "rank": 58,
@@ -787,9 +800,10 @@
     "Yemeni"
    ],
    "price": null,
-   "area": null,
+   "area": "Sparkbrook",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "508 Moseley Road, Birmingham"
   },
   {
    "rank": 60,
@@ -924,7 +938,8 @@
    "price": "££",
    "area": "City Centre",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "66 New Street, Birmingham"
   },
   {
    "rank": 70,
@@ -937,7 +952,8 @@
    "price": "$$",
    "area": "Christianshavn",
    "city": "Copenhagen",
-   "country": "Denmark"
+   "country": "Denmark",
+   "address": "Strandgade 95, 1401 København"
   },
   {
    "rank": 71,
@@ -976,9 +992,10 @@
     "Burgers"
    ],
    "price": null,
-   "area": null,
+   "area": "Stirchley",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "1364 Pershore Road, Birmingham"
   },
   {
    "rank": 74,
@@ -1015,9 +1032,10 @@
     "Indian"
    ],
    "price": "££",
-   "area": null,
+   "area": "Selly Oak",
    "city": "Birmingham",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "563 Bristol Road, Birmingham"
   },
   {
    "rank": 77,
@@ -1188,7 +1206,8 @@
    "price": "€",
    "area": "De Pijp",
    "city": "Amsterdam",
-   "country": "Netherlands"
+   "country": "Netherlands",
+   "address": "Albert Cuypmarkt, Amsterdam"
   },
   {
    "rank": 90,
@@ -1223,9 +1242,10 @@
    "score": 3.4,
    "cuisines": [],
    "price": "€€",
-   "area": null,
+   "area": "Heist",
    "city": "Knokke-Heist",
-   "country": "Belgium"
+   "country": "Belgium",
+   "address": "Heldenplein 19, Knokke-Heist"
   },
   {
    "rank": 93,
@@ -1249,9 +1269,10 @@
     "Nepalese"
    ],
    "price": "£",
-   "area": null,
+   "area": "City Centre",
    "city": "Liverpool",
-   "country": "United Kingdom"
+   "country": "United Kingdom",
+   "address": "72 Lime Street, Liverpool"
   },
   {
    "rank": 95,
@@ -1276,7 +1297,7 @@
     "Fast Food"
    ],
    "price": "$$",
-   "area": null,
+   "area": "Dubai Mall",
    "city": "Dubai",
    "country": "United Arab Emirates"
   },
@@ -1289,7 +1310,7 @@
     "Indian"
    ],
    "price": "$$",
-   "area": null,
+   "area": "Al Karama",
    "city": "Dubai",
    "country": "United Arab Emirates"
   }

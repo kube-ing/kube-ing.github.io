@@ -57,7 +57,7 @@ Commas matter in JSON: every entry except the last needs a comma after its closi
 
 **Maps:** the weekly update looks up each new place on OpenStreetMap (Photon, then Nominatim) and saves its position in `data/food-geo.json`. A branch in the name, like "(Stirchley)" or "- Castle Bromwich", is used to pick the right branch. If a place can't be found, it is pinned at its neighbourhood as a hollow "rough location" pin, or left off the map.
 
-To fix a pin by hand, find the place in Google Maps or OpenStreetMap, copy its coordinates, and set them in `data/food-geo.json` with `"manual": true` so the update never changes it:
+To pin a place to an exact address (handy for chains with several branches), add `"address": "66 New Street, Birmingham"` to its entry in `data/food.json`; the next update looks it up. To fix a pin by hand, find the place in Google Maps or OpenStreetMap, copy its coordinates, and set them in `data/food-geo.json` with `"manual": true` so the update never changes it:
 
 ```json
 "Inji|Birmingham": { "lat": 52.4791, "lon": -1.9021, "manual": true }

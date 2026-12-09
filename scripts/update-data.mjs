@@ -295,13 +295,19 @@ export async function geocodeFood() {
   let done = 0, exact = 0, approx = 0;
   for (const p of food.places) {
     const key = `${p.name}|${p.city}`, old = geo.places[key];
-    if (old && (old.manual || old.v === GEO_VERSION)) continue;
+    // A street address in food.json wins: it's looked up once, and again only if the address changes.
+    if (old && (old.manual || (old.v === GEO_VERSION && (old.addr || null) === (p.address || null)))) continue;
     if (done >= MAX_GEOCODE_PER_RUN) break;
     done++;
     try {
       const cityKey = `${p.city}, ${p.country}`;
       if (!geo.cities[cityKey]) { const c = await point(cityKey); if (c) geo.cities[cityKey] = c; }
       const city = geo.cities[cityKey];
+      if (p.address) {
+        const ll = await point(`${p.address}${p.address.toLowerCase().includes(String(p.city).toLowerCase()) ? '' : ', ' + p.city}, ${p.country}`);
+        if (ll && (!city || km(ll, city) < 40)) { geo.places[key] = { lat: ll[0], lon: ll[1], addr: p.address, v: GEO_VERSION }; exact++; continue; }
+        console.warn(`Map: ${p.name}: couldn't find the address "${p.address}", trying the name instead`);
+      }
       const hint = branchHint(p.name, p.city);
       const where = hint || p.area;
       let anchor = city, reach = 15;

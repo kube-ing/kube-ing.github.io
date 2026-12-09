@@ -577,15 +577,14 @@
    "v": 2
   },
   "Shake Shack|Dubai": {
-   "lat": 25.21633,
-   "lon": 55.25225,
-   "v": 2
+   "lat": 25.195586,
+   "lon": 55.27919,
+   "manual": true
   },
   "Bikanervala - Karama|Dubai": {
-   "lat": 25.24821,
-   "lon": 55.30506,
-   "approx": true,
-   "v": 2
+   "lat": 25.2487,
+   "lon": 55.3017,
+   "manual": true
   }
  },
  "areas": {
