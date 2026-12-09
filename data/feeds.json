@@ -1,9 +1,21 @@
 {
- "updated": "2026-12-07T17:11:54.252Z",
+ "updated": "2026-12-09T22:10:47.097Z",
  "letterboxd": {
   "user": "zhekev",
   "profile": "https://letterboxd.com/zhekev/",
   "films": [
+   {
+    "title": "Zootopia 2",
+    "year": 2025,
+    "rating": 3.5,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-12-09",
+    "logged": "2026-12-09",
+    "url": "https://letterboxd.com/zhekev/film/zootopia-2/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/7/3/4/2/977342-zootopia-2-0-600-0-900-crop.jpg?v=00a15a97bc",
+    "tmdbId": 1084242
+   },
    {
     "title": "You Can See Everything",
     "year": 2026,
@@ -63,18 +75,6 @@
     "url": "https://letterboxd.com/zhekev/film/project-hail-mary/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=ac31b6ec03",
     "tmdbId": 687163
-   },
-   {
-    "title": "Minnal Murali",
-    "year": 2021,
-    "rating": 3.5,
-    "rewatch": false,
-    "liked": false,
-    "watched": "2026-08-03",
-    "logged": "2026-08-04",
-    "url": "https://letterboxd.com/zhekev/film/minnal-murali/1/",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/5/8/3/0/4/5/583045-minnal-murali-0-600-0-900-crop.jpg?v=9af1da705d",
-    "tmdbId": 657644
    }
   ]
  },
@@ -82,6 +82,16 @@
   "user": "koolkube",
   "profile": "https://myanimelist.net/profile/koolkube",
   "recent": [
+   {
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
+    "url": "https://myanimelist.net/anime/42203/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_2nd_Season_Part_2",
+    "image": "https://cdn.myanimelist.net/images/anime/1724/117421.jpg",
+    "status": "Completed",
+    "episodes_seen": 12,
+    "episodes_total": 12,
+    "score": 8,
+    "date": "2026-12-09T21:49:14.000Z"
+   },
    {
     "title": "Re:Zero kara Hajimeru Isekai Seikatsu",
     "url": "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
@@ -131,16 +141,6 @@
     "episodes_total": 24,
     "score": 9,
     "date": "2026-11-07T18:33:05.000Z"
-   },
-   {
-    "title": "Tsue to Tsurugi no Wistoria Season 2",
-    "url": "https://myanimelist.net/anime/59983/Tsue_to_Tsurugi_no_Wistoria_Season_2",
-    "image": "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
-    "status": "Completed",
-    "episodes_seen": 12,
-    "episodes_total": 12,
-    "score": 8,
-    "date": "2026-11-07T18:29:49.000Z"
    }
   ],
   "favorites": []

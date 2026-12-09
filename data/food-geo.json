@@ -575,6 +575,17 @@
    "lat": 49.61124,
    "lon": 6.12954,
    "v": 2
+  },
+  "Shake Shack|Dubai": {
+   "lat": 25.21633,
+   "lon": 55.25225,
+   "v": 2
+  },
+  "Bikanervala - Karama|Dubai": {
+   "lat": 25.24821,
+   "lon": 55.30506,
+   "approx": true,
+   "v": 2
   }
  },
  "areas": {
@@ -713,6 +724,10 @@
   "De Pijp, Amsterdam, Netherlands": [
    52.35335,
    4.89696
+  ],
+  "Karama, Dubai, United Arab Emirates": [
+   25.24821,
+   55.30506
   ]
  }
 }

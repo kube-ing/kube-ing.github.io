@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:11:54.252Z",
+ "updated": "2026-12-09T22:10:47.097Z",
  "source": "Letterboxd export 2026-11-30 + weekly RSS",
  "films": [
   {
@@ -3716,6 +3716,40 @@
     "language": "en"
    },
    "tmdbId": 1765072,
+   "hidden": false
+  },
+  {
+   "name": "Zootopia 2",
+   "year": 2025,
+   "uri": "https://letterboxd.com/zhekev/film/zootopia-2/",
+   "rating": 3.5,
+   "logged": "2026-12-09",
+   "watched": "2026-12-09",
+   "rewatch": false,
+   "liked": false,
+   "tmdb": {
+    "id": 1084242,
+    "title": "Zootopia 2",
+    "poster": "https://image.tmdb.org/t/p/w185/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+    "genres": [
+     "Adventure",
+     "Animation",
+     "Comedy",
+     "Mystery",
+     "Family"
+    ],
+    "directors": [
+     "Jared Bush",
+     "Byron Howard"
+    ],
+    "runtime": 108,
+    "countries": [
+     "United States",
+     "Canada"
+    ],
+    "language": "en"
+   },
+   "tmdbId": 1084242,
    "hidden": false
   }
  ]

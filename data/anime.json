@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:11:54.252Z",
+ "updated": "2026-12-09T22:10:47.097Z",
  "anime": [
   {
    "id": 34572,
@@ -566,6 +566,25 @@
    ],
    "studios": null,
    "updated": "2026-11-13T21:33:08.000Z"
+  },
+  {
+   "id": 42203,
+   "title": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
+   "url": "https://myanimelist.net/anime/42203/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_2nd_Season_Part_2",
+   "image": "https://cdn.myanimelist.net/images/anime/1724/117421.jpg",
+   "status": "Completed",
+   "score": 8,
+   "episodes_seen": 12,
+   "episodes_total": 12,
+   "type": "TV",
+   "year": 2021,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Suspense"
+   ],
+   "studios": null,
+   "updated": "2026-12-09T21:49:14.000Z"
   },
   {
    "id": 52991,
