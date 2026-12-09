@@ -89,16 +89,13 @@ function renderFilms(doc,feeds,overrides){
 }
 
 /* ---------- anime ---------- */
-const ST_COL={'Watching':'#e3241b','Completed':'#f4f2ee','On-Hold':'#8d8a85','Dropped':'#4a4744','Plan to Watch':'#2c2c2c'};
 function renderAnime(doc){
   const root=$('animeView');
   const all=(doc&&doc.anime)||[];
   if(!all.length){root.innerHTML='<p class="empty">No anime yet. This fills in after the weekly update.</p>';return}
   const seen=all.filter(a=>a.status!=='Plan to Watch'),scored=seen.filter(a=>a.score),ptw=all.length-seen.length;
   const eps=seen.reduce((n,a)=>n+(a.episodes_seen||0),0);
-  const st=count(all,a=>a.status);
   let html=`<div class="tiles">${tile(nf(seen.length),'anime logged')}${tile(nf(eps),'episodes watched')}${tile(nf(Math.round(eps*24/60/24)),'days of anime (at ~24 min an episode)')}${scored.length?tile(avg(scored.map(a=>a.score)).toFixed(2),'mean score, out of 10'):''}</div><div class="charts">`;
-  html+=chart('My list',`<div class="stack" aria-hidden="true">${st.map(([s,n])=>`<i style="width:${n/all.length*100}%;background:${ST_COL[s]||'#666'}"></i>`).join('')}</div><div class="legend">${st.map(([s,n])=>`<span><i style="background:${ST_COL[s]||'#666'}"></i>${esc(s)} ${nf(n)}</span>`).join('')}</div>`,'by status');
   if(scored.length){const sc=[10,9,8,7,6,5,4,3,2,1].map(n=>[String(n),scored.filter(a=>a.score===n).length]).filter((r,i,arr)=>r[1]||arr.slice(i).some(x=>x[1]));html+=chart('How I score',bars(sc,{hot:top(sc)}),'out of 10')}
   const g=count(seen,a=>a.genres).slice(0,8);
   html+=g.length?chart('Top genres',bars(g,{hot:top(g)})):chart('Genres','<p class="empty">These appear after the next weekly update.</p>');
@@ -158,7 +155,7 @@ function renderTravel(doc){
   if(!list.length){root.innerHTML='<p class="empty">No countries yet.</p>';return}
   const regions=count(list,c=>c.region||'Elsewhere');
   root.innerHTML=`<div class="tiles">${tile(nf(list.length),'countries visited')}${tile(nf(regions.length),regions.length===1?'continent':'continents')}</div>
-    <div class="tm-box cm-box"><svg class="cm" role="img" aria-label="Chalk map of the ${nf(list.length)} countries I've been to"></svg></div>
+    <div class="tm-box"></div>
     <div class="tm-lists">${regions.map(([r])=>`<div><h4>${esc(r)}</h4><ul class="stops">${list.filter(c=>(c.region||'Elsewhere')===r).map(c=>c.name).sort().map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   const box=root.querySelector('.tm-box');
   if(!window.foodMap){box.hidden=true;return}

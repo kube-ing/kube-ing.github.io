@@ -1,9 +1,8 @@
 // kevinkurienalex.com: maps and doodles for the Food tab on the secret blackboard.
-//   window.foodMap.render(root, places, geo): a chalk map of countries (click one to zoom in to its
-//     cities), plus a dark street map with a pin per place for any city you click.
+//   window.foodMap.render(root, places, geo): the Food tab's globe. Countries where I've eaten are red;
+//     clicking one opens a little guide to it: my places there, best first, and a street map of them.
 //   window.foodMap.doodle(place): a small chalk drawing for a tile, picked from the cuisine.
-//   window.foodMap.travelMap(box, countryNames): chalk world map for the Travel tab.
-// Libraries and map data load from CDNs only when the Food tab is opened. If they fail,
+//   window.foodMap.travelMap(box, countryNames): the same globe for the Travel tab, with flight lines from home.
 // the map quietly says so and the rest of the tab still works.
 (()=>{
 const LIB={
@@ -31,174 +30,175 @@ function topoToGeo(topo,obj){
   return {type:'FeatureCollection',features:geom(obj).map(({properties,...g})=>({type:'Feature',properties:properties||{},geometry:g}))};
 }
 
-/* ---------------- chalk maps ---------------- */
-// Two chalk maps side by side:
-//   UK: every city as its own dot.
-//   Everywhere else: one dot per country. Hovering a country lights it up; clicking zooms
-//   into it and shows its cities. Clicking a city (on either map) opens the street map.
-function cityStats(places,geo){
-  const m=new Map();
-  for(const p of places){
-    const k=`${p.city}, ${p.country}`,c=geo.cities&&geo.cities[k];
-    if(!c)continue;
-    if(!m.has(k))m.set(k,{key:k,city:p.city,country:p.country,ll:c,n:0});
-    m.get(k).n++;
-  }
-  return [...m.values()].sort((a,b)=>b.n-a.n);
-}
-const sameName=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
-const CHALK_FILTER='<defs><filter id="chalkF" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>';
-// Fit a projection to some points, but never closer in than minKm across.
-function fitTo(d3,W,H,pts,pad,minKm){
-  const lon=pts.map(p=>p[0]),lat=pts.map(p=>p[1]);
-  const cx=(Math.min(...lon)+Math.max(...lon))/2,cy=(Math.min(...lat)+Math.max(...lat))/2;
-  const dLat=minKm/111/2,dLon=minKm/(111*Math.cos(cy*Math.PI/180))/2;
-  const box=[...pts,[cx-dLon,cy-dLat],[cx+dLon,cy+dLat]];
-  return d3.geoMercator().fitExtent([[pad[0],pad[1]],[W-pad[0],H-pad[1]]],{type:'MultiPoint',coordinates:box}).clipExtent([[0,0],[W,H]]);
-}
-// Dots for cities, grouped if they'd touch, with labels placed so they don't collide.
-function sizeSvg(box,svg,ratio,maxH){
-  const W=box.clientWidth,H=Math.round(Math.max(260,Math.min(maxH,W*ratio)));
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
-  return [W,H];
-}
-// Text labels ("Birmingham 26") placed so they don't collide; ones with no room are left out.
-function labelsSvg(items,W,H,fs,attrs){
-  const boxes=[],out=[];
-  const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
-  for(const it of items){
-    const text=`${it.name} ${it.n}`,w=text.length*fs*.46,h=fs;
-    for(const [dx,dy] of [[0,0],[0,h],[0,-h],[w*.55,0],[-w*.55,0]]){
-      const x=it.x+dx,y=it.y+dy+h*.33,b=[x-w/2,y-h,x+w/2,y+3];
-      if(!hit(b)){boxes.push(b);out.push(`<g class="cm-pick" tabindex="0" role="button" ${attrs(it)}><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="cm-lbl" style="font-size:${fs}px">${esc(it.name)} <tspan>${it.n}</tspan></text><title>${esc(it.title||text)}</title></g>`);break}
-    }
-  }
-  return out.join('');
-}
-// One chalk map. Countries where I've eaten are filled in (deeper red = more places); hovering lights
-// a country up and clicking zooms into it, where its cities appear as labels. Clicking a city label
-// opens the street map.
-async function drawChalk(box,cities,onPick){
-  await loadScript(LIB.d3array);await loadScript(LIB.d3geo);
-  const features=await loadCountries();
-  const d3=window.d3,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-  const feat=name=>features.find(f=>sameName(f.properties.name,name));
-  const countries=[...new Set(cities.map(c=>c.country))].map(name=>{const cs=cities.filter(c=>c.country===name);return {name,cities:cs,n:cs.reduce((t,c)=>t+c.n,0),f:feat(name)}}).sort((a,b)=>b.n-a.n);
-  const panel=box.closest('.cm-panel'),svg=box.querySelector('svg'),back=panel.querySelector('.cm-back'),title=panel.querySelector('.cm-title');
-  const max=countries.length?countries[0].n:1;
-  // far-away countries (Japan) are left out of the overview framing so Europe stays readable
-  const near=countries.filter(c=>c.cities.some(x=>x.ll[1]>-30&&x.ll[1]<45&&x.ll[0]>30)),far=countries.filter(c=>!near.includes(c));
-  let zoomed=null;
+/* ---------------- the globe (Food and Travel) ---------------- */
+// A chalk globe drawn on a canvas so spinning stays smooth. It turns slowly on its own; drag to
+// spin it; hover or tap a country for its name. Arrow keys spin it too.
+const ALIASES={'czech republic':'czechia','uae':'united arab emirates','uk':'united kingdom','great britain':'united kingdom','england':'united kingdom','scotland':'united kingdom','wales':'united kingdom','usa':'united states of america','united states':'united states of america','us':'united states of america'};
+const norm=n=>{const k=String(n||'').toLowerCase().trim();return ALIASES[k]||k};
+const HOME=[-1.8904,52.4862];   // Birmingham
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function loadGlobe(){await loadScript(LIB.d3array);await loadScript(LIB.d3geo);return loadCountries()}
+
+// opts: names (countries to colour red), weight (name -> number, deeper red = more),
+// lines (draw flight lines from home), label(feature, isHit) for the hover text,
+// onPick(name) when a red country is clicked, hint, aria.
+function makeGlobe(box,features,opts){
+  const d3=window.d3,hits=new Set(opts.names.map(norm)),isHit=f=>hits.has(norm(f.properties.name));
+  const red=features.filter(isHit);
+  const maxW=Math.max(1,...Object.values(opts.weight||{}));
+  const wt=f=>{const w=opts.weight&&opts.weight[norm(f.properties.name)];return w?.5+.42*Math.sqrt(w/maxW):.88};
+  const targets=opts.lines?red.filter(f=>norm(f.properties.name)!=='united kingdom').map(f=>d3.geoCentroid(f)):[];
+  box.innerHTML=`<canvas class="tg" role="img"></canvas><p class="tg-name" aria-live="polite"></p><p class="tg-hint">${esc(opts.hint||'drag to spin')}</p>`;
+  const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),label=box.querySelector('.tg-name');
+  cv.setAttribute('aria-label',opts.aria||'Globe');
+  const sphere={type:'Sphere'},grat=d3.geoGraticule10();
+  let rot=(opts.start||[-30,-28]).concat(0),W=0,R=0,dpr=1,hover=null,chosen=null,dragging=null,auto=!reduceMotion(),idleAt=0,anim=null;
+  const proj=d3.geoOrthographic().clipAngle(90).precision(.4);
+  const size=()=>{W=Math.min(box.clientWidth||560,560);dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=W*dpr;cv.style.width=cv.style.height=W+'px';R=W/2-6;proj.translate([W/2,W/2]).scale(R)};
   const draw=()=>{
-    const [W,H]=sizeSvg(box,svg,.62,540),fs=W<500?15:19;
-    back.hidden=!zoomed;title.textContent=zoomed?zoomed.name:'Where I\'ve eaten';
-    if(zoomed){
-      const proj=fitTo(d3,W,H,zoomed.cities.map(c=>[c.ll[1],c.ll[0]]),[W*.14,H*.16],zoomed.cities.length>1?160:120),path=d3.geoPath(proj);
-      const items=zoomed.cities.map(c=>{const [x,y]=proj([c.ll[1],c.ll[0]]);return {x,y,n:c.n,name:c.city,key:c.key}});
-      svg.innerHTML=CHALK_FILTER+features.map(f=>`<path d="${path(f)||''}" class="cm-land${f===zoomed.f?' on':''}" filter="url(#chalkF)"/>`).join('')
-        +items.map(it=>`<path d="M${(it.x-5).toFixed(1)},${(it.y-5).toFixed(1)}l10,10m0,-10l-10,10" class="cm-x"/>`).join('')
-        +labelsSvg(items.map(it=>({...it,y:it.y-16})),W,H,fs,it=>`data-key="${esc(it.key)}" data-label="${esc(it.name)}" aria-label="${esc(it.name)}: ${it.n} places. Show on the street map"`);
-      return;
+    proj.rotate(rot);const path=d3.geoPath(proj,ctx);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+    const g=ctx.createRadialGradient(W*.4,W*.35,R*.1,W/2,W/2,R);g.addColorStop(0,'#262626');g.addColorStop(1,'#111');
+    ctx.beginPath();path(sphere);ctx.fillStyle=g;ctx.fill();
+    ctx.beginPath();path(grat);ctx.strokeStyle='rgba(244,242,238,.07)';ctx.lineWidth=.8;ctx.stroke();
+    ctx.beginPath();for(const f of features)if(!isHit(f))path(f);
+    ctx.fillStyle='rgba(244,242,238,.05)';ctx.fill();ctx.strokeStyle='rgba(244,242,238,.42)';ctx.lineWidth=.6;ctx.stroke();
+    for(const f of red){ctx.beginPath();path(f);ctx.fillStyle=f===hover||f===chosen?'#ff4a3d':`rgba(227,36,27,${wt(f).toFixed(2)})`;ctx.fill();ctx.strokeStyle=f===chosen?'#f4f2ee':'#ff8a80';ctx.lineWidth=f===chosen?1.6:.9;ctx.stroke()}
+    if(hover&&!isHit(hover)){ctx.beginPath();path(hover);ctx.fillStyle='rgba(244,242,238,.16)';ctx.fill()}
+    if(targets.length){
+      ctx.setLineDash([2,6]);ctx.lineCap='round';ctx.strokeStyle='rgba(244,242,238,.8)';ctx.lineWidth=1.5;
+      for(const t of targets){ctx.beginPath();path({type:'LineString',coordinates:[HOME,t]});ctx.stroke()}
+      ctx.setLineDash([]);
+      if(d3.geoDistance(HOME,[-rot[0],-rot[1]])<Math.PI/2){const [x,y]=proj(HOME);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle='#f4f2ee';ctx.fill();
+        ctx.font='22px "Nothing You Could Do",cursive';ctx.textAlign='right';ctx.fillText('home',x-8,y-8)}
     }
-    const proj=fitTo(d3,W,H,near.flatMap(c=>c.cities.map(x=>[x.ll[1],x.ll[0]])),[W*.08,H*.1],700),path=d3.geoPath(proj);
-    const items=near.map(c=>{let [x,y]=c.f?path.centroid(c.f):[NaN,NaN];
-      const [cx,cy]=proj([avg(c.cities.map(k=>k.ll[1])),avg(c.cities.map(k=>k.ll[0]))]);
-      if(!(x>0&&x<W&&y>0&&y<H)||Math.hypot(x-cx,y-cy)>Math.min(W,H)*.22){x=cx;y=cy}
-      return {x,y,n:c.n,name:c.name}});
-    svg.innerHTML=CHALK_FILTER+features.map(f=>{const c=near.find(k=>k.f===f);
-      return `<path d="${path(f)||''}" class="cm-land${c?' has':''}" ${c?`data-country="${esc(c.name)}" style="--heat:${(.18+.5*c.n/max).toFixed(2)}"`:''} filter="url(#chalkF)"><title>${c?`${esc(c.name)}: ${c.n}`:''}</title></path>`}).join('')
-      +labelsSvg(items,W,H,fs,it=>`data-country="${esc(it.name)}" aria-label="${esc(it.name)}: ${it.n} places. Zoom in"`)
-      +far.map((c,i)=>`<g class="cm-far" tabindex="0" role="button" data-country="${esc(c.name)}" aria-label="${esc(c.name)}: ${c.n} places, far away. Zoom in" transform="translate(${W-150},${H-24-i*44})"><text x="0" y="-8" class="cm-lbl" style="font-size:${fs}px">${esc(c.name)} <tspan>${c.n}</tspan></text><path d="M0,0 H110 M103,-6 L111,0 L103,6" class="cm-arrow"/></g>`).join('');
+    ctx.beginPath();path(sphere);ctx.strokeStyle='#f4f2ee';ctx.lineWidth=2;ctx.stroke();
   };
-  const light=(name,on)=>svg.querySelectorAll(`path[data-country="${CSS.escape(name)}"]`).forEach(p=>p.classList.toggle('lit',on));
-  draw();
-  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,150)}).observe(box);
-  const act=e=>{
-    const g=e.target.closest('[data-key],[data-country]');if(!g)return;
-    if(g.dataset.key)return onPick(g.dataset.key,g.dataset.label);
-    zoomed=countries.find(c=>c.name===g.dataset.country)||null;draw();
-    if(e.type==='keydown'){const first=svg.querySelector('.cm-pick');if(first)first.focus()}
+  const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const pick=xy=>{const ll=proj.invert(xy);if(!ll||d3.geoDistance(ll,[-rot[0],-rot[1]])>Math.PI/2)return null;return features.find(f=>d3.geoContains(f,ll))||null};
+  const show=f=>{hover=f;label.textContent=f?opts.label(f,isHit(f)):(chosen?opts.label(chosen,true):'')};
+  cv.addEventListener('pointerdown',e=>{dragging={xy:at(e),rot:rot.slice(),t:performance.now(),moved:false};anim=null;auto=false;cv.setPointerCapture(e.pointerId);show(pick(at(e)));draw()});
+  cv.addEventListener('pointermove',e=>{
+    if(dragging){const [x,y]=at(e),k=90/R;if(Math.hypot(x-dragging.xy[0],y-dragging.xy[1])>5)dragging.moved=true;
+      rot=[dragging.rot[0]+(x-dragging.xy[0])*k,Math.max(-80,Math.min(80,dragging.rot[1]-(y-dragging.xy[1])*k)),0];draw();return}
+    const f=pick(at(e));if(f!==hover){show(f);draw();cv.style.cursor=f&&isHit(f)&&opts.onPick?'pointer':''}
+  });
+  const end=e=>{
+    const d=dragging;dragging=null;idleAt=performance.now();auto=!reduceMotion()&&!chosen;
+    if(d&&!d.moved&&e.type==='pointerup'&&opts.onPick){const f=pick(at(e));if(f&&isHit(f))opts.onPick(f.properties.name)}
   };
-  svg.addEventListener('click',act);
-  svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
-  const hover=on=>e=>{if(zoomed)return;const g=e.target.closest('[data-country]');if(g)light(g.dataset.country,on)};
-  svg.addEventListener('mouseover',hover(true));svg.addEventListener('mouseout',hover(false));
-  svg.addEventListener('focusin',hover(true));svg.addEventListener('focusout',hover(false));
-  back.addEventListener('click',()=>{zoomed=null;draw()});
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',()=>{if(!dragging){show(null);draw()}});
+  cv.tabIndex=0;cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(!d)return;e.preventDefault();auto=false;anim=null;rot=[rot[0]+d[0],Math.max(-80,Math.min(80,rot[1]+d[1])),0];draw()});
+  let last=performance.now();
+  const tick=t=>{
+    const dt=Math.min(64,t-last);last=t;
+    const visible=box.isConnected&&!box.closest('[hidden]');
+    if(anim&&visible){const k=Math.min(1,(t-anim.t0)/anim.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      rot=[anim.from[0]+(anim.to[0]-anim.from[0])*e,anim.from[1]+(anim.to[1]-anim.from[1])*e,0];draw();if(k>=1)anim=null}
+    else if(auto&&!dragging&&!hover&&t-idleAt>1500&&visible){rot[0]+=dt*.006;draw()}
+    requestAnimationFrame(tick);
+  };
+  size();draw();requestAnimationFrame(tick);
+  let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{size();draw()},120)}).observe(box);
+  if(document.fonts)document.fonts.ready.then(draw);
+  return {
+    // turn the globe to face a country and outline it (null to let go and resume spinning)
+    choose(name){
+      chosen=name?features.find(f=>norm(f.properties.name)===norm(name))||null:null;
+      auto=!reduceMotion()&&!chosen;idleAt=performance.now();
+      if(chosen){const c=d3.geoCentroid(chosen);let to=[-c[0],Math.max(-60,Math.min(60,-c[1]))];
+        while(to[0]-rot[0]>180)to[0]-=360;while(rot[0]-to[0]>180)to[0]+=360;
+        if(reduceMotion()){rot=[...to,0];draw()}else anim={from:rot.slice(),to,t0:performance.now(),ms:800}}
+      show(null);draw();
+    },
+    missing:()=>opts.names.filter(n=>!features.some(f=>norm(f.properties.name)===norm(n))),
+  };
 }
 
-/* ---------------- street map ---------------- */
-let street=null;
-async function openStreet(panel,places,geo,cityKey,label){
-  // cityKey: one or more "City, Country" keys joined with |, or null for everything
-  const keys=cityKey?new Set(cityKey.split('|')):null,inKeys=p=>!keys||keys.has(`${p.city}, ${p.country}`);
-  panel.hidden=false;
-  const title=panel.querySelector('.sm-title'),note=panel.querySelector('.sm-note'),el=panel.querySelector('.sm-map');
-  const city=keys&&geo.cities[[...keys][0]];
-  title.textContent=label||(cityKey?cityKey.split('|')[0].split(',')[0]:'All my places');
-  try{await loadCss(LIB.leafletCss);await loadScript(LIB.leafletJs)}
-  catch(e){el.innerHTML='<p class="empty">The street map couldn\'t load. Try again later.</p>';return}
+/* ---------------- Food: globe + country guide ---------------- */
+const byScore=(a,b)=>b.score-a.score||a.rank-b.rank;
+const scoreCls=s=>s>=9?'hi':s>=7.5?'mid':'lo';
+let street=null,pins=new Map();
+// One Leaflet map, made the first time a guide opens. Every place gets a pin once; opening a
+// country or city just moves the view.
+async function streetMap(el,places,geo){
+  await loadCss(LIB.leafletCss);await loadScript(LIB.leafletJs);
   const L=window.L;
-  const pinned=places.map(p=>({p,g:geo.places&&geo.places[`${p.name}|${p.city}`]})).filter(x=>x.g&&x.g.lat!=null);
   if(!street){
     street=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
     L.tileLayer(LIB.tiles,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(street);
-    for(const {p,g} of pinned){
+    for(const p of places){
+      const g=geo.places&&geo.places[`${p.name}|${p.city}`];if(!g||g.lat==null)continue;
       // approximate pins (only the neighbourhood is known) are hollow and dashed
-      L.circleMarker([g.lat,g.lon],{radius:7,weight:2,color:'#f4f2ee',dashArray:g.approx?'3 3':null,fillColor:p.category==='Bakery'?'#f4f2ee':'#e3241b',fillOpacity:g.approx?.15:.95})
+      const m=L.circleMarker([g.lat,g.lon],{radius:7,weight:2,color:'#f4f2ee',dashArray:g.approx?'3 3':null,fillColor:p.category==='Bakery'?'#f4f2ee':'#e3241b',fillOpacity:g.approx?.15:.95})
         .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.score.toFixed(1))} · ${esc(p.category==='Bakery'?'Bakery':'Restaurant')}${p.cuisines&&p.cuisines.length?' · '+esc(p.cuisines.join(', ')):''}${g.approx?'<br><i>Rough location: somewhere in this area</i>':''}`)
         .addTo(street);
+      pins.set(`${p.name}|${p.city}`,{m,g});
     }
   }
   street.invalidateSize();
-  const inCity=pinned.filter(x=>inKeys(x.p));
-  const missing=places.filter(inKeys).length-inCity.length;
-  if(inCity.length>1)street.fitBounds(inCity.map(x=>[x.g.lat,x.g.lon]),{padding:[30,30],maxZoom:15});
-  else if(inCity.length===1)street.setView([inCity[0].g.lat,inCity[0].g.lon],14);
-  else if(city)street.setView(city,12);
-  else{const all=pinned.filter(x=>inEurope([x.g.lat,x.g.lon]));if(all.length)street.fitBounds(all.map(x=>[x.g.lat,x.g.lon]),{padding:[30,30]});else street.setView([52,5],4)}
-  const rough=inCity.filter(x=>x.g.approx).length;
-  note.textContent=!pinned.length?'Pins appear after the next weekly update.':['Red: restaurants. White: bakeries.',rough?'Hollow pins are rough locations.':'',missing>0?`${missing} not on the map.`:''].filter(Boolean).join(' ');
+  return street;
 }
 
 function render(root,places,geo){
   geo=geo||{cities:{},places:{}};
-  const cities=cityStats(places,geo);
-  if(!cities.length){root.hidden=true;return}
-  root.innerHTML=`<div class="cm-panel"><div class="cm-head"><span class="cm-title">Where I've eaten</span><button type="button" class="cm-back" hidden>← All countries</button></div><div class="cm-box"><svg class="cm" role="img" aria-label="Chalk map of the countries where I've eaten"></svg></div></div>
-    <p class="cm-hint">Click a country to zoom in, and a city to see its places on a street map.</p>
-    <div class="sm" hidden><div class="sm-bar"><span class="sm-title"></span><span class="sm-note"></span><button type="button" class="sm-all">All places</button><button type="button" class="sm-close" aria-label="Close street map">Close</button></div><div class="sm-map"></div></div>`;
-  const panel=root.querySelector('.sm');
-  const go=(key,label)=>{openStreet(panel,places,geo,key,label);panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})};
-  root.querySelector('.sm-all').addEventListener('click',()=>openStreet(panel,places,geo,null));
-  root.querySelector('.sm-close').addEventListener('click',()=>{panel.hidden=true});
-  drawChalk(root.querySelector('.cm-box'),cities,go).catch(()=>{
-    root.querySelector('.cm-panel').innerHTML='<p class="empty">The chalk map couldn\'t load right now.</p>';
-    root.querySelector('.cm-hint').innerHTML='<button type="button" class="sm-all">Open the street map instead</button>';
-    root.querySelector('.cm-hint .sm-all').addEventListener('click',()=>openStreet(panel,places,geo,null));
-  });
+  if(!places.length){root.hidden=true;return}
+  const countries=[...new Set(places.map(p=>p.country))].map(name=>({name,list:places.filter(p=>p.country===name)})).sort((a,b)=>b.list.length-a.list.length);
+  root.innerHTML=`<div class="tm-box fm-globe"></div>
+    <div class="fg-jump" role="group" aria-label="Pick a country">${countries.map(c=>`<button type="button" data-country="${esc(c.name)}">${esc(c.name)} <b>${c.list.length}</b></button>`).join('')}</div>
+    <section class="fg" hidden aria-label="Food guide">
+      <div class="fg-head"><h3 class="fg-title"></h3><span class="fg-sub"></span><button type="button" class="fg-close">Close</button></div>
+      <div class="fg-cities" role="group" aria-label="Pick a city"></div>
+      <div class="fg-body"><div class="fg-list"></div><div class="sm"><div class="sm-map"></div><p class="sm-note"></p></div></div>
+    </section>`;
+  const guide=root.querySelector('.fg'),jump=root.querySelector('.fg-jump');
+  let globe=null;
+  const open=(country,city)=>{
+    const c=countries.find(k=>norm(k.name)===norm(country));if(!c)return;
+    const cities=[...new Set(c.list.map(p=>p.city))].map(n=>({n,k:c.list.filter(p=>p.city===n).length})).sort((a,b)=>b.k-a.k);
+    city=city===undefined?(cities.length>1?cities[0].n:null):city;
+    const list=c.list.filter(p=>!city||p.city===city);
+    jump.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.country===c.name));
+    guide.hidden=false;
+    guide.querySelector('.fg-title').textContent=city||c.name;
+    guide.querySelector('.fg-sub').textContent=city?`${c.name} · ${list.length} ${list.length===1?'place':'places'}`:`${c.list.length} ${c.list.length===1?'place':'places'}${cities.length>1?` in ${cities.length} cities`:''}`;
+    guide.querySelector('.fg-cities').innerHTML=cities.length>1?[`<button type="button" data-city="" aria-pressed="${!city}">All of ${esc(c.name)} <b>${c.list.length}</b></button>`,...cities.map(x=>`<button type="button" data-city="${esc(x.n)}" aria-pressed="${x.n===city}">${esc(x.n)} <b>${x.k}</b></button>`)].join(''):'';
+    guide.querySelectorAll('.fg-cities button').forEach(b=>b.addEventListener('click',()=>open(c.name,b.dataset.city||null)));
+    const item=p=>{const g=geo.places&&geo.places[`${p.name}|${p.city}`];
+      return `<li><button type="button" data-key="${esc(`${p.name}|${p.city}`)}"><span class="fg-sc ${scoreCls(p.score)}">${esc(p.score.toFixed(1))}</span><span class="fg-pn">${esc(p.name)}</span><small>${[!city&&cities.length>1?esc(p.city):'',p.area?esc(p.area):'',esc((p.cuisines||[]).join(', ')),p.price?esc(p.price):''].filter(Boolean).join(' · ')}${g&&g.approx?' · <i>rough pin</i>':''}</small></button></li>`};
+    const rest=list.filter(p=>p.category!=='Bakery').sort(byScore),bak=list.filter(p=>p.category==='Bakery').sort(byScore);
+    guide.querySelector('.fg-list').innerHTML=(rest.length?`<h4>Where to eat</h4><ol>${rest.map(item).join('')}</ol>`:'')+(bak.length?`<h4>Bakeries</h4><ol>${bak.map(item).join('')}</ol>`:'');
+    if(globe)globe.choose(c.name);
+    const el=guide.querySelector('.sm-map'),note=guide.querySelector('.sm-note');
+    streetMap(el,places,geo).then(map=>{
+      const here=list.map(p=>pins.get(`${p.name}|${p.city}`)).filter(Boolean);
+      if(here.length>1)map.fitBounds(here.map(x=>[x.g.lat,x.g.lon]),{padding:[30,30],maxZoom:15});
+      else if(here.length===1)map.setView([here[0].g.lat,here[0].g.lon],14);
+      else{const ll=geo.cities&&geo.cities[`${city||cities[0].n}, ${c.name}`];if(ll)map.setView(ll,12)}
+      const missing=list.length-here.length,rough=here.filter(x=>x.g.approx).length;
+      note.textContent=!pins.size?'Pins appear after the next weekly update.':['Red: restaurants. White: bakeries.',rough?'Hollow pins are rough locations.':'',missing>0?`${missing} not on the map.`:''].filter(Boolean).join(' ');
+      guide.querySelectorAll('.fg-list button').forEach(b=>b.addEventListener('click',()=>{const x=pins.get(b.dataset.key);if(x){map.setView([x.g.lat,x.g.lon],Math.max(map.getZoom(),15));x.m.openPopup()}}));
+    }).catch(()=>{el.innerHTML='<p class="empty">The street map couldn\'t load. Try again later.</p>'});
+  };
+  const scrollTo=el=>el.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'nearest'});
+  jump.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{open(b.dataset.country);scrollTo(guide)}));
+  guide.querySelector('.fg-close').addEventListener('click',()=>{guide.hidden=true;jump.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));if(globe)globe.choose(null)});
+  const box=root.querySelector('.fm-globe'),weight={};
+  for(const c of countries)weight[norm(c.name)]=c.list.length;
+  loadGlobe().then(features=>{
+    globe=makeGlobe(box,features,{names:countries.map(c=>c.name),weight,start:[-10,-42],
+      hint:'drag to spin · tap a red country',aria:`Globe showing the ${countries.length} countries where I've eaten. Use the country buttons below to open each one.`,
+      label:(f,hit)=>{if(!hit)return f.properties.name;const c=countries.find(k=>norm(k.name)===norm(f.properties.name));return `${f.properties.name} · ${c.list.length} ${c.list.length===1?'place':'places'}`},
+      onPick:name=>{open(name);scrollTo(guide)}});
+  }).catch(()=>{box.innerHTML='<p class="empty">The globe couldn\'t load right now. The buttons below still work.</p>'});
 }
 
-/* ---------------- travel map ---------------- */
-// Chalk world map with the countries I've been to filled in. Hover a country to see its name.
-const ALIASES={'czech republic':'czechia','uae':'united arab emirates','uk':'united kingdom','great britain':'united kingdom'};
-const norm=n=>{const k=String(n||'').toLowerCase().trim();return ALIASES[k]||k};
+/* ---------------- Travel ---------------- */
 async function travelMap(box,names){
-  await loadScript(LIB.d3array);await loadScript(LIB.d3geo);
-  const features=await loadCountries();
-  const d3=window.d3,want=new Set(names.map(norm));
-  const visited=features.filter(f=>want.has(norm(f.properties.name)));
-  const svg=box.querySelector('svg');
-  const draw=()=>{
-    const [W,H]=sizeSvg(box,svg,.5,540);
-    const proj=d3.geoNaturalEarth1().fitExtent([[W*.04,H*.08],[W*.96,H*.92]],{type:'FeatureCollection',features:visited}).clipExtent([[0,0],[W,H]]);
-    const path=d3.geoPath(proj);
-    svg.innerHTML=CHALK_FILTER+features.map(f=>{const v=want.has(norm(f.properties.name));
-      return `<path d="${path(f)||''}" class="tm-land${v?' been':''}" filter="url(#chalkF)">${v?`<title>${esc(f.properties.name)}</title>`:''}</path>`}).join('');
-  };
-  draw();
-  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,150)}).observe(box);
-  return names.filter(n=>!features.some(f=>norm(f.properties.name)===norm(n))); // names the map didn't recognise
+  const features=await loadGlobe();
+  return makeGlobe(box,features,{names,lines:true,aria:`Globe showing the ${names.length} countries I've been to, with flight lines from home`,
+    label:(f,hit)=>f.properties.name+(hit?' ✓':'')}).missing();
 }
 
 /* ---------------- doodles ---------------- */
