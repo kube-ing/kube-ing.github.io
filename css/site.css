@@ -357,3 +357,37 @@ details.more .charts{margin:12px 0 0}
 .fg-pn{font:600 15.5px/1.3 Inter,system-ui,sans-serif}
 .fg-list small{font:400 13px/1.4 Inter,system-ui,sans-serif;color:#9d9a94}
 @media (max-width:760px){.fg-body{grid-template-columns:minmax(0,1fr)}.sm{position:static;order:-1}.sm-map{height:300px}.fg-title{font-size:34px}}
+
+/* Research games: a Play button on a paper or talk opens its game underneath */
+.play-btn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.play-btn:hover,.play-btn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.play-btn span{font-size:11px}
+.items li:has(.gm:not([hidden])){background:var(--card);transform:none}
+.gm{grid-column:1/-1;margin-top:14px;padding-top:16px;border-top:1px solid var(--rule)}
+.gm[hidden]{display:none}
+.gm-intro{max-width:62ch;margin:0 0 16px}
+.gm-lv{display:flex;gap:8px;margin-bottom:12px}
+.gm-lv .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gm-board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.gm .board{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+@media (max-width:760px){.gm-board,.gm .board{grid-template-columns:minmax(0,1fr)}}
+.rd{width:100%;height:auto;display:block;background:var(--bg);border:1.5px solid var(--rule);border-radius:14px;user-select:none;-webkit-user-select:none}
+.rd-road{cursor:pointer;outline:none}
+.rd-hit{fill:none;stroke:transparent;stroke-width:22}
+.rd-line{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 5;opacity:.75;transition:stroke .15s,stroke-width .15s}
+.rd-road:hover .rd-line,.rd-road:focus-visible .rd-line{stroke:var(--ink);opacity:1}
+.rd-road.l1 .rd-line{stroke:var(--blue);stroke-width:4.5;stroke-dasharray:none;opacity:1}
+.rd-road.l2 .rd-line{stroke:var(--blue);stroke-width:9;stroke-dasharray:none;opacity:1}
+.rd-w{font:700 15px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px;pointer-events:none}
+.rd-road.l1 .rd-w,.rd-road.l2 .rd-w{fill:var(--blue)}
+.rd-node{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.rd-town circle{fill:var(--ink)}
+.rd-town text{font:700 11px Inter,system-ui,sans-serif;fill:var(--bg);text-anchor:middle}
+.rd-checks{list-style:none;margin:6px 0 10px;padding:0;font-size:14.5px}
+.rd-checks li{padding:6px 0;border-top:1px solid var(--rule);color:var(--muted)}
+.rd-checks li.ok{color:var(--ink);font-weight:600}
+/* lists inside a game shouldn't pick up the paper-list styling */
+.items .gm li,.items .gm li:hover{margin:0;border-radius:0;background:none;transform:none;transition:none}
+.items .gm .dl li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;padding:7px 0}
+.items .gm .rd-checks li{display:block;padding:6px 0}
+@media (max-width:760px){.rd-w{font-size:22px;stroke-width:6px}.rd-town text{font-size:14px}.rd-node{r:11}}

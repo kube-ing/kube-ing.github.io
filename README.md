@@ -10,6 +10,7 @@ Personal academic website of Kevin Kurien Alex, PhD researcher in Computer Scien
 | `css/site.css` | All styles: the red and black theme, light/dark mode, the puzzle, and the chalkboard secret page |
 | `js/site.js` | Main page behaviour: light/dark toggle, monogram fun facts, the gerrymandering puzzle |
 | `js/secret.js` | The secret blackboard: its tabs, stats and tiles for films, anime and food |
+| `js/games.js` | The research games: a Play button on a paper or talk (`data-game="roads"` or `"fair"` on its `<li>`) opens One-way streets or Fair districts. The best scores in it were found by checking every possible answer, so if you change a map, its best score needs recomputing |
 | `js/food-map.js` | The globes (Food and Travel tabs), the Food guide with its street map, and the cuisine doodles |
 | `data/feeds.json` | Most recent films and anime, shown as posters (updated automatically) |
 | `data/films.json` | Every film logged on Letterboxd, with TMDB details (updated automatically) |

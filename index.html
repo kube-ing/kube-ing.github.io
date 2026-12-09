@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/site.css?v=21">
 <script>try{const t=localStorage.getItem('kka-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -95,7 +95,7 @@
   <section class="s" id="publications">
     <h2 class="h">Publications</h2>
     <ul class="items">
-      <li>
+      <li data-game="roads">
         <div>
           <span class="t">On the Exact &amp; Approximate Complexity of the Strongly Connected Steiner Subgraph Problem on Two Terminals with Demands</span>
           <span class="m"><b>Kevin Kurien Alex</b>, Rajesh Chitnis, Alex Tempest</span>
@@ -110,21 +110,21 @@
   <section class="s" id="talks">
     <h2 class="h">Talks</h2>
     <ul class="items">
-      <li>
+      <li data-game="fair">
         <div>
           <span class="t">An Optimal Algorithm for Fair Gerrymandering</span>
           <span class="m"><span class="v">Workshop on the Parameterized Complexity of Computational Reasoning</span> (PCCR 2026), FLoC 2026, Lisbon</span>
         </div>
         <span class="d">Jul 2026</span>
       </li>
-      <li>
+      <li data-game="fair">
         <div>
           <span class="t">On the Complexity of the Gerrymandering Problem with Fairness Constraints</span>
           <span class="m"><span class="v">UK Workshop for Junior Researchers in Economics and Computation</span> (JECCO UK 2026), University of Oxford</span>
         </div>
         <span class="d">Jul 2026</span>
       </li>
-      <li>
+      <li data-game="roads">
         <div>
           <span class="t">On the Exact &amp; Approximate Complexity of the Strongly Connected Steiner Subgraph Problem on Two Terminals with Demands</span>
           <span class="m"><span class="v">Postgraduate Combinatorial Conference</span> (PCC 2025), University of Glasgow</span>
@@ -253,8 +253,9 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/site.js?v=20"></script>
-<script src="js/food-map.js?v=20"></script>
-<script src="js/secret.js?v=20"></script>
+<script src="js/site.js?v=21"></script>
+<script src="js/games.js?v=21"></script>
+<script src="js/food-map.js?v=21"></script>
+<script src="js/secret.js?v=21"></script>
 </body>
 </html>

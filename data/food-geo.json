@@ -320,10 +320,9 @@
    "v": 2
   },
   "Hickory's - Castle Bromwich|Birmingham": {
-   "lat": 52.51453,
-   "lon": -1.80576,
-   "approx": true,
-   "v": 2
+   "lat": 52.50314,
+   "lon": -1.7827,
+   "manual": true
   },
   "WASBAR|Bruges": {
    "lat": 51.20853,

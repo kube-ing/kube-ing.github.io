@@ -337,7 +337,8 @@
    "price": null,
    "area": "Bairro Alto",
    "city": "Lisbon",
-   "country": "Portugal"
+   "country": "Portugal",
+   "address": "Rua do Loreto 46, 1200-106 Lisboa"
   },
   {
    "rank": 26,
