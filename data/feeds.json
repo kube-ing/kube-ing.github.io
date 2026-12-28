@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:10:45.997Z",
+ "updated": "2026-12-28T14:30:07.054Z",
  "letterboxd": {
   "user": "zhekev",
   "profile": "https://letterboxd.com/zhekev/",
@@ -83,6 +83,16 @@
   "profile": "https://myanimelist.net/profile/koolkube",
   "recent": [
    {
+    "title": "Black Clover 2nd Season",
+    "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
+    "image": "https://cdn.myanimelist.net/images/anime/1857/160133.jpg",
+    "status": "Completed",
+    "episodes_seen": 13,
+    "episodes_total": 13,
+    "score": 10,
+    "date": "2026-12-27T19:56:09.000Z"
+   },
+   {
     "title": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
     "url": "https://myanimelist.net/anime/42203/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_2nd_Season_Part_2",
     "image": "https://cdn.myanimelist.net/images/anime/1724/117421.jpg",
@@ -131,16 +141,6 @@
     "episodes_total": 14,
     "score": 9,
     "date": "2026-11-13T21:29:38.000Z"
-   },
-   {
-    "title": "Tensei shitara Slime Datta Ken 4th Season",
-    "url": "https://myanimelist.net/anime/59970/Tensei_shitara_Slime_Datta_Ken_4th_Season",
-    "image": "https://cdn.myanimelist.net/images/anime/1695/156389.jpg",
-    "status": "Completed",
-    "episodes_seen": 24,
-    "episodes_total": 24,
-    "score": 9,
-    "date": "2026-11-07T18:33:05.000Z"
    }
   ],
   "favorites": []

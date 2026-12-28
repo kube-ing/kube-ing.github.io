@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:10:45.997Z",
+ "updated": "2026-12-28T14:30:07.054Z",
  "anime": [
   {
    "id": 34572,
@@ -18,6 +18,24 @@
    ],
    "studios": null,
    "updated": "2026-08-03T14:40:10.000Z"
+  },
+  {
+   "id": 61967,
+   "title": "Black Clover 2nd Season",
+   "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1857/160133.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 13,
+   "episodes_total": 13,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "studios": null,
+   "updated": "2026-12-27T19:56:09.000Z"
   },
   {
    "id": 31964,
