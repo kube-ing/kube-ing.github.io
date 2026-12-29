@@ -632,6 +632,116 @@
    "lat": 25.2487,
    "lon": 55.3017,
    "manual": true
+  },
+  "Palaaram Kakkanad|Kakkanad": {
+   "lat": 10.01657,
+   "lon": 76.34275,
+   "v": 2
+  },
+  "Chutney Kafe Restaurant|Ernakulam": {
+   "lat": 10.02516,
+   "lon": 76.31136,
+   "approx": true,
+   "v": 2
+  },
+  "Marugame Udon IBN Batuta mall|Dubai": {
+   "lat": 25.04458,
+   "lon": 55.12055,
+   "addr": "Ibn Battuta Mall, Dubai",
+   "v": 2
+  },
+  "Laffah Restaurant|Dubai": {
+   "lat": 25.25112,
+   "lon": 55.30251,
+   "v": 2
+  },
+  "The Golden Palate ( Pure Vegetarian Restaurant ) - Hotel Mamallaa Heritage|Mahabalipuram": {
+   "lat": 12.61871,
+   "lon": 80.19359,
+   "addr": "Hotel Mamalla Heritage, Mahabalipuram",
+   "v": 2
+  },
+  "Shri Gowri Krishnaa|Chennai": {
+   "lat": 13.04973,
+   "lon": 80.2582,
+   "approx": true,
+   "v": 2
+  },
+  "MAGICOS KITCHEN|Thiruvalla": {
+   "missing": true,
+   "v": 2
+  },
+  "Chili's American Grill|Chennai": {
+   "lat": 12.99155,
+   "lon": 80.21662,
+   "addr": "Phoenix Marketcity, Velachery, Chennai",
+   "v": 2
+  },
+  "Chaatchai Cafe|Dubai": {
+   "lat": 25.25704,
+   "lon": 55.29058,
+   "addr": "Rolla Street, Dubai",
+   "v": 2
+  },
+  "Adyar Ananda Bhavan - A2B | Triplicane|Chennai": {
+   "lat": 13.05855,
+   "lon": 80.27668,
+   "v": 2
+  },
+  "Hotel Aryaas Park|Thiruvalla": {
+   "lat": 9.38837,
+   "lon": 76.5753,
+   "v": 2
+  },
+  "Hotel Saravanaas|Changanassery": {
+   "lat": 9.47476,
+   "lon": 76.57707,
+   "approx": true,
+   "v": 2
+  },
+  "Naga Cuisine|Chennai": {
+   "lat": 13.00867,
+   "lon": 80.21261,
+   "approx": true,
+   "v": 2
+  },
+  "PADMA CAFE PERUNNA|Changanassery": {
+   "lat": 9.43602,
+   "lon": 76.54377,
+   "v": 2
+  },
+  "Raju Omlet Restaurant|Dubai": {
+   "lat": 25.24821,
+   "lon": 55.30506,
+   "approx": true,
+   "v": 2
+  },
+  "Urban Forest|Kochi": {
+   "lat": 10.06984,
+   "lon": 76.33138,
+   "v": 2
+  },
+  "The Cheesecake Factory|Dubai": {
+   "lat": 25.11798,
+   "lon": 55.20038,
+   "addr": "Mall of the Emirates, Dubai",
+   "v": 2
+  },
+  "Buhari Special Juice|Thiruvananthapuram": {
+   "lat": 8.47768,
+   "lon": 76.95549,
+   "approx": true,
+   "v": 2
+  },
+  "London Waffle Co. - Phoenix Marketcity|Chennai": {
+   "lat": 12.99155,
+   "lon": 80.21662,
+   "addr": "Phoenix Marketcity, Velachery, Chennai",
+   "v": 2
+  },
+  "Coffee & Cones (Cafe | Gelato | Bakery )|Mahabalipuram": {
+   "missing": true,
+   "v": 2
   }
  },
  "areas": {
@@ -774,6 +884,44 @@
   "Karama, Dubai, United Arab Emirates": [
    25.24821,
    55.30506
-  ]
+  ],
+  "Vallathol Junction, Kakkanad, India": null,
+  "Edappally, Ernakulam, India": [
+   10.02516,
+   76.31136
+  ],
+  "Al Karama, Dubai, United Arab Emirates": [
+   25.24821,
+   55.30506
+  ],
+  "Gopalapuram, Chennai, India": [
+   13.04973,
+   80.2582
+  ],
+  "A2B | Triplicane, Chennai, India": [
+   13.06652,
+   80.27372
+  ],
+  "Thengana, Changanassery, India": [
+   9.47476,
+   76.57707
+  ],
+  "Guindy, Chennai, India": [
+   13.00867,
+   80.21261
+  ],
+  "Perunna, Changanassery, India": [
+   9.43814,
+   76.54425
+  ],
+  "Muttom, Kochi, India": [
+   10.06952,
+   76.33085
+  ],
+  "Attakulangara, Thiruvananthapuram, India": [
+   8.47768,
+   76.95549
+  ],
+  "Cafe | Gelato | Bakery, Mahabalipuram, India": null
  }
 }
