@@ -1,69 +1,123 @@
 {
- "about": "Countries I've been to, shown on the Travel tab. Add one by copying an entry; 'name' should match the country's English name on a world map (e.g. 'Czechia', 'United Arab Emirates').",
+ "about": "Countries I've been to, shown on the Travel tab. Add one by copying an entry; 'name' should match the country's English name on a world map (e.g. 'Czechia', 'United Arab Emirates'). 'visits' lists each trip as year-month (e.g. '2024-08'); 'born' and 'moved-2023' mark home countries. The tour on the globe goes through the trips in this order.",
  "countries": [
   {
    "name": "Austria",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2024-11"
+   ]
   },
   {
    "name": "Belgium",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2024-08",
+    "2026-07"
+   ]
   },
   {
    "name": "Czechia",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2024-07"
+   ]
   },
   {
    "name": "Denmark",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2026-09"
+   ]
   },
   {
    "name": "France",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2024-08"
+   ]
   },
   {
    "name": "Hungary",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2024-11"
+   ]
   },
   {
    "name": "Luxembourg",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2026-07"
+   ]
   },
   {
    "name": "Netherlands",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2024-08",
+    "2026-07"
+   ]
   },
   {
    "name": "Portugal",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2026-07"
+   ]
   },
   {
    "name": "Sweden",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2026-09"
+   ]
   },
   {
    "name": "Switzerland",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "2025-08"
+   ]
   },
   {
    "name": "United Kingdom",
-   "region": "Europe"
+   "region": "Europe",
+   "visits": [
+    "moved-2023"
+   ]
   },
   {
    "name": "India",
-   "region": "Asia"
+   "region": "Asia",
+   "visits": [
+    "born"
+   ]
   },
   {
    "name": "Japan",
-   "region": "Asia"
+   "region": "Asia",
+   "visits": [
+    "2025-12"
+   ]
   },
   {
    "name": "Qatar",
-   "region": "Asia"
+   "region": "Asia",
+   "visits": [
+    "2019-06",
+    "2025-11"
+   ]
   },
   {
    "name": "United Arab Emirates",
-   "region": "Asia"
+   "region": "Asia",
+   "visits": [
+    "2010-04",
+    "2019-06",
+    "2024-03",
+    "2026-12"
+   ]
   }
  ]
 }

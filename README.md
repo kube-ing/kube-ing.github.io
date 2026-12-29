@@ -40,7 +40,7 @@ Opens with the Konami code (↑ ↑ ↓ ↓ ← → ← → B A), five quick cli
 - **#films**: film stats and every film as a poster tile, most recently watched first
 - **#anime**: anime stats and every anime as a tile, most recently updated first
 - **#food**: a globe of where I've eaten (tap a country for a guide: my places there, best first, on a street map), stats, and every place ranked on Beli
-- **#travel**: a spinning globe of the countries I've been to, with flight lines from Birmingham
+- **#travel**: a spinning globe of the countries I've been to, with flight lines from Birmingham, a tour through my trips in date order, and a year slider
 
 ## Updating the Food tab
 
@@ -66,7 +66,7 @@ To pin a place to an exact address (handy for chains with several branches), add
 
 ## Updating the Travel tab
 
-Open `data/travel.json` and add a line like `{"name": "Spain", "region": "Europe"}` to the list. Use the country's usual English name (for example `Czechia`, `United Arab Emirates`) so the map can find it.
+Open `data/travel.json` and add a line like `{"name": "Spain", "region": "Europe", "visits": ["2027-04"]}` to the list. `visits` is one year-month per trip; a new date on an existing country adds a trip to the tour. Use the country's usual English name (for example `Czechia`, `United Arab Emirates`) so the map can find it.
 
 ## Fixing a film
 

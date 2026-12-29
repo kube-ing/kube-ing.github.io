@@ -391,3 +391,55 @@ details.more .charts{margin:12px 0 0}
 .items .gm .dl li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;padding:7px 0}
 .items .gm .rd-checks li{display:block;padding:6px 0}
 @media (max-width:760px){.rd-w{font-size:22px;stroke-width:6px}.rd-town text{font-size:14px}.rd-node{r:11}}
+
+.tg-tour{display:block;margin:6px auto 0;font:600 14px Inter,system-ui,sans-serif;color:#f4f2ee;background:transparent;border:1.5px dashed rgba(244,242,238,.5);border-radius:999px;min-height:38px;padding:0 16px;cursor:pointer}
+.tg-tour:hover{border-color:#f4f2ee}
+.tg-tour span{color:#ff4a3d;margin-right:4px}
+
+.tg{border-radius:50%}
+
+/* The chalk figure on the Welcome tab (js/chalky.js) */
+.view[data-view=secret]{position:relative;overflow-x:clip}
+.ck-ledge{height:112px;margin:-18px 0 30px;border-bottom:3px solid rgba(244,242,238,.28);border-radius:0 0 6px 6px;position:relative}
+.ck-ledge::after{content:"";position:absolute;right:8%;bottom:1px;width:26px;height:7px;border-radius:3px;background:#f4f2ee;opacity:.75;transform:rotate(-6deg)}
+.chalky{position:absolute;left:0;top:0;width:58px;height:96px;padding:0;margin:0;border:0;background:none;cursor:pointer;opacity:0;z-index:3;transition:opacity .3s}
+.chalky.on{opacity:1}
+.chalky:focus-visible{outline:2px dashed #ff4a3d;outline-offset:4px;border-radius:8px}
+.chalky svg{width:100%;height:100%;overflow:visible;display:block;transition:transform .2s}
+.chalky.left svg{transform:scaleX(-1)}
+.chalky .ck{fill:none;stroke:#f4f2ee;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chalky .eyes circle{fill:#f4f2ee;stroke-width:1.6}
+.chalky .armL,.chalky .armR,.chalky .legL,.chalky .legR{transform-box:view-box;transition:transform .2s}
+.chalky .armL,.chalky .armR{transform-origin:30px 30px}
+.chalky .legL,.chalky .legR{transform-origin:30px 58px}
+.chalky.walk .legL{animation:ckLeg .42s ease-in-out infinite alternate}
+.chalky.walk .legR{animation:ckLeg .42s ease-in-out infinite alternate-reverse}
+.chalky.walk .armL{animation:ckArm .42s ease-in-out infinite alternate-reverse}
+.chalky.walk .armR{animation:ckArm .42s ease-in-out infinite alternate}
+.chalky.walk .ck{animation:ckBob .21s ease-in-out infinite alternate}
+@keyframes ckLeg{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes ckArm{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes ckBob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.chalky.write .armR{animation:ckWrite .16s ease-in-out infinite alternate}
+@keyframes ckWrite{from{transform:rotate(-74deg)}to{transform:rotate(-96deg)}}
+.chalky.write .legL{transform:rotate(-8deg)}.chalky.write .legR{transform:rotate(8deg)}
+.chalky.dust .armL{animation:ckClapL .18s ease-in-out infinite alternate}
+.chalky.dust .armR{animation:ckClapR .18s ease-in-out infinite alternate}
+@keyframes ckClapL{from{transform:rotate(-20deg)}to{transform:rotate(-58deg)}}
+@keyframes ckClapR{from{transform:rotate(20deg)}to{transform:rotate(58deg)}}
+.chalky.wave .armR{animation:ckWave .22s ease-in-out infinite alternate}
+@keyframes ckWave{from{transform:rotate(-100deg)}to{transform:rotate(-138deg)}}
+.ck-dust{position:absolute;left:50%;top:48%;width:4px;height:4px;border-radius:50%;background:transparent;pointer-events:none}
+.chalky.dust .ck-dust{animation:ckPuff .9s ease-out}
+@keyframes ckPuff{0%{box-shadow:0 0 0 0 rgba(244,242,238,.0)}20%{box-shadow:-6px -4px 0 2px rgba(244,242,238,.6),5px -6px 0 1px rgba(244,242,238,.5),0 -9px 0 1px rgba(244,242,238,.5)}100%{box-shadow:-16px -26px 0 3px rgba(244,242,238,0),14px -30px 0 2px rgba(244,242,238,0),0 -38px 0 2px rgba(244,242,238,0)}}
+.ck-bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(calc(-50% + var(--bx,0px))) scale(.85);width:max-content;max-width:210px;font:400 19px/1.25 "Nothing You Could Do",cursive;color:#f4f2ee;background:#161616;border:2px solid rgba(244,242,238,.75);border-radius:16px;padding:6px 12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.chalky.talk .ck-bubble{opacity:1;transform:translateX(calc(-50% + var(--bx,0px))) scale(1)}
+.aside.ck-hide{opacity:0}
+.aside.ck-pop{animation:ckPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ckPop{from{opacity:0;transform:rotate(-4deg) scale(.6)}to{opacity:.95;transform:rotate(-4deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.chalky *{animation:none!important}}
+
+.tg-years{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px auto 2px;max-width:420px}
+.tg-years input{flex:1 1 200px;accent-color:#e3241b;min-height:32px}
+.tg-years output{font:400 20px "Nothing You Could Do",cursive;color:#f4f2ee;min-width:170px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

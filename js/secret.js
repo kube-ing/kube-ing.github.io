@@ -110,7 +110,8 @@ function renderAnime(doc){
   const sorted=[...seen].sort((a,b)=>String(b.updated||'').localeCompare(String(a.updated||''))||a.title.localeCompare(b.title));
   tileGrid($('animeTiles'),{items:sorted,noun:'anime',
     search:a=>[a.title,a.status,...(a.studios||[]),...(a.genres||[])].join(' '),
-    render:a=>`<li>${poster(a.image,a.title)}<div class="cap">${esc(a.title)}<small>${[a.score?`<span class="stars">${esc(a.score)}</span>/10`:'',esc(a.status||'')].filter(Boolean).join(' · ')}</small>${a.episodes_seen?`<small>${esc(a.episodes_seen)}${a.episodes_total?' of '+esc(a.episodes_total):''} episodes</small>`:''}</div></li>`});
+    // just the rating and the episode count (I watch every episode, so "13 of 13, completed" says nothing)
+    render:a=>{const n=a.episodes_total||a.episodes_seen;return `<li>${poster(a.image,a.title)}<div class="cap">${esc(a.title)}<small>${[a.score?`<span class="stars">${esc(a.score)}</span>/10`:'',n?`${esc(n)} ${n===1?'episode':'episodes'}`:''].filter(Boolean).join(' · ')}</small></div></li>`}});
 }
 
 /* ---------- food (Beli) ---------- */
@@ -159,7 +160,7 @@ function renderTravel(doc){
     <div class="tm-lists">${regions.map(([r])=>`<div><h4>${esc(r)}</h4><ul class="stops">${list.filter(c=>(c.region||'Elsewhere')===r).map(c=>c.name).sort().map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   const box=root.querySelector('.tm-box');
   if(!window.foodMap){box.hidden=true;return}
-  window.foodMap.travelMap(box,list.map(c=>c.name)).catch(()=>{box.innerHTML='<p class="empty">The map couldn\'t load right now.</p>'});
+  window.foodMap.travelMap(box,list.map(c=>c.name),list).catch(()=>{box.innerHTML='<p class="empty">The map couldn\'t load right now.</p>'});
 }
 
 let loaded=false;

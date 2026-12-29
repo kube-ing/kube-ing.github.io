@@ -2,7 +2,8 @@
 //   window.foodMap.render(root, places, geo): the Food tab's globe. Countries where I've eaten are red;
 //     clicking one opens a little guide to it: my places there, best first, and a street map of them.
 //   window.foodMap.doodle(place): a small chalk drawing for a tile, picked from the cuisine.
-//   window.foodMap.travelMap(box, countryNames): the same globe for the Travel tab, with flight lines from home.
+//   window.foodMap.travelMap(box, countryNames): the same globe for the Travel tab, with flight lines from home
+//     that draw themselves in, little planes flying them, and a "Take the tour" button.
 // the map quietly says so and the rest of the tab still works.
 (()=>{
 const LIB={
@@ -43,41 +44,64 @@ async function loadGlobe(){await loadScript(LIB.d3array);await loadScript(LIB.d3
 // lines (draw flight lines from home), label(feature, isHit) for the hover text,
 // onPick(name) when a red country is clicked, hint, aria.
 function makeGlobe(box,features,opts){
-  const d3=window.d3,hits=new Set(opts.names.map(norm)),isHit=f=>hits.has(norm(f.properties.name));
+  const d3=window.d3,hits=new Set(opts.names.map(norm));
+  let shown=null;   // when set (year slider, tour), only these countries are red
+  const isHit=f=>{const n=norm(f.properties.name);return hits.has(n)&&(!shown||shown.has(n))};
   const red=features.filter(isHit);
   const maxW=Math.max(1,...Object.values(opts.weight||{}));
   const wt=f=>{const w=opts.weight&&opts.weight[norm(f.properties.name)];return w?.5+.42*Math.sqrt(w/maxW):.88};
-  const targets=opts.lines?red.filter(f=>norm(f.properties.name)!=='united kingdom').map(f=>d3.geoCentroid(f)):[];
-  box.innerHTML=`<canvas class="tg" role="img"></canvas><p class="tg-name" aria-live="polite"></p><p class="tg-hint">${esc(opts.hint||'drag to spin')}</p>`;
+  // flight routes from home, as great circles; each draws itself in on first view, then a little plane flies it
+  const routes=opts.lines?red.filter(f=>norm(f.properties.name)!=='united kingdom').map(f=>{const t=d3.geoCentroid(f);return {f,t,ip:d3.geoInterpolate(HOME,t),d:d3.geoDistance(HOME,t)}}):[];
+  const INTRO_GAP=170,INTRO_MS=1100;let introT0=null;
+  const arc=(r,a,b)=>{const n=Math.max(2,Math.ceil(40*(b-a)));return {type:'LineString',coordinates:Array.from({length:n+1},(_,i)=>r.ip(a+(b-a)*i/n))}};
+  box.innerHTML=`<canvas class="tg" role="img"></canvas><p class="tg-name" aria-live="polite"></p><p class="tg-hint">${esc(opts.hint||'drag to spin')}</p>${opts.trips?'<label class="tg-years"><span class="vh">Show countries up to year</span><input type="range" step="1"><output></output></label>':''}${opts.tour?'<button type="button" class="tg-tour"><span aria-hidden="true">✈</span> Take the tour</button>':''}`;
   const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),label=box.querySelector('.tg-name');
   cv.setAttribute('aria-label',opts.aria||'Globe');
   const sphere={type:'Sphere'},grat=d3.geoGraticule10();
-  let rot=(opts.start||[-30,-28]).concat(0),W=0,R=0,dpr=1,hover=null,chosen=null,dragging=null,auto=!reduceMotion(),idleAt=0,anim=null;
+  let rot=(opts.start||[-30,-28]).concat(0),W=0,R=0,dpr=1,hover=null,chosen=null,dragging=null,auto=!reduceMotion(),idleAt=0,anim=null,zoom=1;
   const proj=d3.geoOrthographic().clipAngle(90).precision(.4);
   const size=()=>{W=Math.min(box.clientWidth||560,560);dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=W*dpr;cv.style.width=cv.style.height=W+'px';R=W/2-6;proj.translate([W/2,W/2]).scale(R)};
   const draw=()=>{
-    proj.rotate(rot);const path=d3.geoPath(proj,ctx);
+    proj.rotate(rot).scale(R*zoom);const path=d3.geoPath(proj,ctx);
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
     const g=ctx.createRadialGradient(W*.4,W*.35,R*.1,W/2,W/2,R);g.addColorStop(0,'#262626');g.addColorStop(1,'#111');
     ctx.beginPath();path(sphere);ctx.fillStyle=g;ctx.fill();
     ctx.beginPath();path(grat);ctx.strokeStyle='rgba(244,242,238,.07)';ctx.lineWidth=.8;ctx.stroke();
     ctx.beginPath();for(const f of features)if(!isHit(f))path(f);
     ctx.fillStyle='rgba(244,242,238,.05)';ctx.fill();ctx.strokeStyle='rgba(244,242,238,.42)';ctx.lineWidth=.6;ctx.stroke();
-    for(const f of red){ctx.beginPath();path(f);ctx.fillStyle=f===hover||f===chosen?'#ff4a3d':`rgba(227,36,27,${wt(f).toFixed(2)})`;ctx.fill();ctx.strokeStyle=f===chosen?'#f4f2ee':'#ff8a80';ctx.lineWidth=f===chosen?1.6:.9;ctx.stroke()}
+    for(const f of red){if(!isHit(f))continue;const on=f===chosen||focus.has(f);ctx.beginPath();path(f);ctx.fillStyle=f===hover||on?'#ff4a3d':`rgba(227,36,27,${wt(f).toFixed(2)})`;ctx.fill();ctx.strokeStyle=on?'#f4f2ee':'#ff8a80';ctx.lineWidth=on?1.6:.9;ctx.stroke()}
     if(hover&&!isHit(hover)){ctx.beginPath();path(hover);ctx.fillStyle='rgba(244,242,238,.16)';ctx.fill()}
-    if(targets.length){
-      ctx.setLineDash([2,6]);ctx.lineCap='round';ctx.strokeStyle='rgba(244,242,238,.8)';ctx.lineWidth=1.5;
-      for(const t of targets){ctx.beginPath();path({type:'LineString',coordinates:[HOME,t]});ctx.stroke()}
+    if(routes.length){
+      const now=performance.now(),still=reduceMotion(),centre=[-rot[0],-rot[1]];
+      const prog=i=>{if(still)return 1;if(introT0===null)return 0;const p=Math.max(0,Math.min(1,(now-introT0-i*INTRO_GAP)/INTRO_MS));return 1-Math.pow(1-p,3)};
+      ctx.lineCap='round';
+      routes.forEach((r,i)=>{const p=prog(i);if(p<=0||!isHit(r.f))return;const on=r.f===chosen;
+        ctx.setLineDash(on?[]:[2,6]);ctx.strokeStyle=on?'#ff4a3d':'rgba(244,242,238,.8)';ctx.lineWidth=on?2.6:1.5;
+        ctx.beginPath();path(arc(r,0,p));ctx.stroke()});
       ctx.setLineDash([]);
+      // the tour's flights for this stop, drawing themselves in
+      if(tour&&tour.arcs.length){const p=still?1:Math.min(1,(now-tour.t0)/900);ctx.strokeStyle='#ff4a3d';ctx.lineWidth=2.8;
+        for(const r of tour.arcs){ctx.beginPath();path(arc(r,0,1-Math.pow(1-p,3)));ctx.stroke()}}
+      // planes: one per route, looping, faded in and out at each end; only drawn on the side facing us
+      if(!still)routes.forEach((r,i)=>{if(prog(i)<1||!isHit(r.f))return;
+        const k=((now-introT0)/(2600+r.d*2200)+i*.37)%1,pos=r.ip(k);
+        if(d3.geoDistance(pos,centre)>Math.PI/2-.03)return;
+        const a=Math.sin(Math.PI*k);
+        ctx.beginPath();path(arc(r,Math.max(0,k-.09),k));ctx.strokeStyle=`rgba(255,138,128,${(.7*a).toFixed(2)})`;ctx.lineWidth=2.2;ctx.stroke();
+        const [x,y]=proj(pos),q=proj(r.ip(Math.min(1,k+.004)));if(!q)return;const ang=Math.atan2(q[1]-y,q[0]-x);
+        ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=a;ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.restore()});
       if(d3.geoDistance(HOME,[-rot[0],-rot[1]])<Math.PI/2){const [x,y]=proj(HOME);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle='#f4f2ee';ctx.fill();
         ctx.font='22px "Nothing You Could Do",cursive';ctx.textAlign='right';ctx.fillText('home',x-8,y-8)}
     }
     ctx.beginPath();path(sphere);ctx.strokeStyle='#f4f2ee';ctx.lineWidth=2;ctx.stroke();
+    // zoomed in (the tour): the canvas is clipped to a circle, so ring its edge like a lens
+    if(zoom>1.01){ctx.beginPath();ctx.arc(W/2,W/2,W/2-2,0,7);ctx.strokeStyle='#f4f2ee';ctx.lineWidth=2;ctx.stroke()}
   };
   const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
   const pick=xy=>{const ll=proj.invert(xy);if(!ll||d3.geoDistance(ll,[-rot[0],-rot[1]])>Math.PI/2)return null;return features.find(f=>d3.geoContains(f,ll))||null};
-  const show=f=>{hover=f;label.textContent=f?opts.label(f,isHit(f)):(chosen?opts.label(chosen,true):'')};
-  cv.addEventListener('pointerdown',e=>{dragging={xy:at(e),rot:rot.slice(),t:performance.now(),moved:false};anim=null;auto=false;cv.setPointerCapture(e.pointerId);show(pick(at(e)));draw()});
+  let tour=null,focus=new Set();
+  const show=f=>{hover=f;label.textContent=f?opts.label(f,isHit(f)):tour&&tour.text?tour.text:(chosen?opts.label(chosen,true):'')};
+  cv.addEventListener('pointerdown',e=>{stopTour();dragging={xy:at(e),rot:rot.slice(),t:performance.now(),moved:false};anim=null;auto=false;cv.setPointerCapture(e.pointerId);show(pick(at(e)));draw()});
   cv.addEventListener('pointermove',e=>{
     if(dragging){const [x,y]=at(e),k=90/R;if(Math.hypot(x-dragging.xy[0],y-dragging.xy[1])>5)dragging.moved=true;
       rot=[dragging.rot[0]+(x-dragging.xy[0])*k,Math.max(-80,Math.min(80,dragging.rot[1]-(y-dragging.xy[1])*k)),0];draw();return}
@@ -89,14 +113,67 @@ function makeGlobe(box,features,opts){
   };
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   cv.addEventListener('pointerleave',()=>{if(!dragging){show(null);draw()}});
-  cv.tabIndex=0;cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(!d)return;e.preventDefault();auto=false;anim=null;rot=[rot[0]+d[0],Math.max(-80,Math.min(80,rot[1]+d[1])),0];draw()});
+  cv.tabIndex=0;cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(!d)return;e.preventDefault();stopTour();auto=false;anim=null;rot=[rot[0]+d[0],Math.max(-80,Math.min(80,rot[1]+d[1])),0];draw()});
   let last=performance.now();
+  // turn smoothly to face a point
+  const turnTo=(ll,ms)=>{let to=[-ll[0],Math.max(-60,Math.min(60,-ll[1]))];
+    while(to[0]-rot[0]>180)to[0]-=360;while(rot[0]-to[0]>180)to[0]+=360;
+    if(reduceMotion()){rot=[...to,0];anim=null}else anim={from:rot.slice(),to,t0:performance.now(),ms}};
+  // The tour. With trip dates (opts.trips) it goes trip by trip in date order, filling the globe in as it goes;
+  // without them it visits every country, nearest first.
+  const byName=n=>features.find(f=>norm(f.properties.name)===norm(n));
+  const flight=(a,b)=>({ip:d3.geoInterpolate(a,b)});
+  let steps=[];
+  if(opts.trips){const seen=new Set();
+    steps=opts.trips.map(tr=>{const fs=tr.names.map(byName).filter(Boolean);tr.names.forEach(n=>seen.add(norm(n)));
+      const from=tr.from&&(tr.from==='home'?HOME:d3.geoCentroid(byName(tr.from)));
+      return {focus:fs,centre:fs.length===1?d3.geoCentroid(fs[0]):d3.geoCentroid({type:'MultiPoint',coordinates:fs.map(f=>d3.geoCentroid(f))}),
+        text:tr.text,arcs:from?fs.map(f=>flight(from,d3.geoCentroid(f))):[],shown:new Set(seen),year:tr.year}})}
+  else{const left=routes.slice();let at=HOME;
+    while(left.length){left.sort((a,b)=>d3.geoDistance(at,a.t)-d3.geoDistance(at,b.t));const r=left.shift();
+      steps.push({focus:[r.f],centre:r.t,text:r.f.properties.name,arcs:[r]});at=r.t}
+    steps.forEach((st,i)=>st.text=`${i+1} of ${steps.length}: ${st.text}`)}
+  const tourBtn=box.querySelector('.tg-tour');
+  const setBtn=on=>{if(tourBtn)tourBtn.innerHTML=on?'<span aria-hidden="true">■</span> Stop the tour':'<span aria-hidden="true">✈</span> Take the tour'};
+  let onYear=()=>{};
+  function stopTour(){if(!tour)return;tour=null;chosen=null;focus=new Set();shown=null;onYear(null);setBtn(false);auto=!reduceMotion();idleAt=performance.now();show(null);draw()}
+  function stepTour(){
+    tour.i++;
+    if(tour.i>=steps.length){tour.text='Back home';tour.arcs=[];focus=new Set();shown=null;onYear(null);turnTo(HOME,1300);show(null);tour.next=performance.now()+2200;tour.done=true;return}
+    const st=steps[tour.i];focus=new Set(st.focus);if(st.shown){shown=st.shown;onYear(st.year,st.shown)}
+    tour.text=st.text;tour.arcs=st.arcs;tour.t0=performance.now();
+    turnTo(st.centre,1100);show(null);tour.next=performance.now()+(st.arcs.length>2?3200:2800);
+  }
+  function startTour(){
+    introT0=introT0===null?performance.now()-1e5:introT0;
+    tour={i:-1,next:0,text:'',arcs:[],t0:0};auto=false;setBtn(true);stepTour();
+  }
+  // Year slider: drag through the years and the red fills in
+  const yrs=box.querySelector('.tg-years');
+  if(yrs&&opts.trips){
+    const years=[...new Set(opts.trips.filter(t=>t.year).map(t=>t.year))].sort((a,b)=>a-b),inp=yrs.querySelector('input'),out=yrs.querySelector('output');
+    inp.min=0;inp.max=years.length-1;inp.value=years.length-1;
+    const upto=y=>{const s=new Set();for(const t of opts.trips)if(!t.year||t.year<=y)t.names.forEach(n=>s.add(norm(n)));return s};
+    const say=(y,s)=>{out.textContent=`${y===years[years.length-1]&&!tour?'Up to':'By'} ${y}: ${s.size} ${s.size===1?'country':'countries'}`};
+    onYear=(y,set)=>{const yy=y==null?years[years.length-1]:y;inp.value=Math.max(0,years.indexOf(yy));say(yy,y==null?hits:set||upto(yy))};
+    inp.addEventListener('input',()=>{stopTour();const y=years[+inp.value];shown=+inp.value===years.length-1?null:upto(y);say(y,shown||hits);draw()});
+    onYear(null);
+  }
+  if(tourBtn)tourBtn.addEventListener('click',()=>tour?stopTour():startTour());
   const tick=t=>{
     const dt=Math.min(64,t-last);last=t;
-    const visible=box.isConnected&&!box.closest('[hidden]');
+    const visible=box.isConnected&&!box.closest('[hidden]')&&box.offsetParent!==null;
+    let moved=false;
+    if(visible&&introT0===null&&routes.length)introT0=t+350;
+    if(tour&&visible&&t>=tour.next){if(tour.done)stopTour();else stepTour()}
     if(anim&&visible){const k=Math.min(1,(t-anim.t0)/anim.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-      rot=[anim.from[0]+(anim.to[0]-anim.from[0])*e,anim.from[1]+(anim.to[1]-anim.from[1])*e,0];draw();if(k>=1)anim=null}
-    else if(auto&&!dragging&&!hover&&t-idleAt>1500&&visible){rot[0]+=dt*.006;draw()}
+      rot=[anim.from[0]+(anim.to[0]-anim.from[0])*e,anim.from[1]+(anim.to[1]-anim.from[1])*e,0];moved=true;if(k>=1)anim=null}
+    else if(auto&&!tour&&!dragging&&!hover&&t-idleAt>1500&&visible){rot[0]+=dt*.006;moved=true}
+    // the flight lines and planes keep moving, so redraw every frame while they're on screen
+    // zoom in during the tour so the small European countries are easy to see
+    const zt=tour&&!tour.done?2.3:1;
+    if(Math.abs(zoom-zt)>.002){zoom=reduceMotion()?zt:zoom+(zt-zoom)*Math.min(1,dt*.0035);moved=true}else zoom=zt;
+    if(visible&&(moved||(routes.length&&!reduceMotion())))draw();
     requestAnimationFrame(tick);
   };
   size();draw();requestAnimationFrame(tick);
@@ -104,7 +181,7 @@ function makeGlobe(box,features,opts){
   if(document.fonts)document.fonts.ready.then(draw);
   return {
     // turn the globe to face a country and outline it (null to let go and resume spinning)
-    choose(name){
+    choose(name){stopTour();
       chosen=name?features.find(f=>norm(f.properties.name)===norm(name))||null:null;
       auto=!reduceMotion()&&!chosen;idleAt=performance.now();
       if(chosen){const c=d3.geoCentroid(chosen);let to=[-c[0],Math.max(-60,Math.min(60,-c[1]))];
@@ -196,10 +273,28 @@ function render(root,places,geo){
 }
 
 /* ---------------- Travel ---------------- */
-async function travelMap(box,names){
+// countries: [{name, visits:['2024-08', ...]}]; 'born' and 'moved-2023' mark home countries
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const when=v=>v==='born'?'home country':/^moved-(\d{4})$/.test(v)?`home since ${v.slice(6)}`:/^\d{4}-\d{2}$/.test(v)?`${MON[+v.slice(5)-1]} ${v.slice(0,4)}`:v;
+function tripsFrom(countries){
+  const born=countries.find(c=>(c.visits||[]).includes('born')),moved=countries.find(c=>(c.visits||[]).some(v=>/^moved-/.test(v)));
+  const moveYear=moved?+moved.visits.find(v=>/^moved-/.test(v)).slice(6):null;
+  const byKey=new Map();
+  for(const c of countries)for(const v of c.visits||[])if(/^\d{4}-\d{2}$/.test(v)){if(!byKey.has(v))byKey.set(v,[]);byKey.get(v).push(c.name)}
+  const trips=[];
+  if(born)trips.push({key:'0000',names:[born.name],text:`Born in ${born.name}`,from:null,year:null});
+  if(moved)trips.push({key:`${moveYear}-00`,names:[moved.name],text:`${moveYear}: moved to the ${moved.name==='United Kingdom'?'UK':moved.name}`,from:born?born.name:null,year:moveYear});
+  for(const [k,ns] of byKey){const y=+k.slice(0,4);
+    trips.push({key:k,names:ns,text:`${when(k)}: ${ns.map(n=>n==='United Arab Emirates'?'UAE':n).join(', ')}`,from:moveYear&&y>=moveYear?'home':born?born.name:'home',year:y})}
+  return trips.sort((a,b)=>a.key<b.key?-1:1);
+}
+async function travelMap(box,names,countries){
   const features=await loadGlobe();
-  return makeGlobe(box,features,{names,lines:true,aria:`Globe showing the ${names.length} countries I've been to, with flight lines from home`,
-    label:(f,hit)=>f.properties.name+(hit?' ✓':'')}).missing();
+  const dated=countries&&countries.some(c=>c.visits&&c.visits.length);
+  const visits={};if(dated)for(const c of countries)visits[norm(c.name)]=c.visits||[];
+  return makeGlobe(box,features,{names,lines:true,tour:true,trips:dated?tripsFrom(countries):null,
+    aria:`Globe showing the ${names.length} countries I've been to, with flight lines from home`,
+    label:(f,hit)=>{const v=hit&&visits[norm(f.properties.name)];return f.properties.name+(hit?(v&&v.length?' · '+v.map(when).join(', '):' ✓'):'')}}).missing();
 }
 
 /* ---------------- doodles ---------------- */
