@@ -443,3 +443,18 @@ details.more .charts{margin:12px 0 0}
 .tg-years input{flex:1 1 200px;accent-color:#e3241b;min-height:32px}
 .tg-years output{font:400 20px "Nothing You Could Do",cursive;color:#f4f2ee;min-width:170px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Travel: countries as chalk passport stamps */
+.stamps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.stamp{display:block;min-height:58px;padding:9px 16px 10px;text-align:center;color:#f4f2ee;background:transparent;border:2px solid rgba(244,242,238,.6);outline:1px dashed rgba(244,242,238,.35);outline-offset:-6px;border-radius:10px;cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
+.stamps li:nth-child(3n+1) .stamp{transform:rotate(-2deg)}
+.stamps li:nth-child(3n+2) .stamp{transform:rotate(1.4deg);border-radius:26px}
+.stamps li:nth-child(3n) .stamp{transform:rotate(-.8deg)}
+.stamp b{display:block;font:400 21px/1.25 "Nothing You Could Do",cursive}
+.stamp small{display:block;margin-top:2px;font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:#bdbab4;max-width:190px}
+.stamp small span{white-space:nowrap}
+.stamps li .stamp:hover{transform:rotate(0) scale(1.04);border-color:#ff4a3d}
+.stamp[aria-pressed=true]{border-color:#ff4a3d;outline-color:#ff4a3d}
+.stamp[aria-pressed=true] b{color:#ff4a3d}
+.stamp:focus-visible{outline:2px solid #ff4a3d;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.stamp{transition:none}}

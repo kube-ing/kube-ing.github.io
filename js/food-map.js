@@ -146,7 +146,7 @@ function makeGlobe(box,features,opts){
   }
   function startTour(){
     introT0=introT0===null?performance.now()-1e5:introT0;
-    tour={i:-1,next:0,text:'',arcs:[],t0:0};auto=false;setBtn(true);stepTour();
+    chosen=null;tour={i:-1,next:0,text:'',arcs:[],t0:0};auto=false;setBtn(true);stepTour();
   }
   // Year slider: drag through the years and the red fills in
   const yrs=box.querySelector('.tg-years');
@@ -156,7 +156,7 @@ function makeGlobe(box,features,opts){
     const upto=y=>{const s=new Set();for(const t of opts.trips)if(!t.year||t.year<=y)t.names.forEach(n=>s.add(norm(n)));return s};
     const say=(y,s)=>{out.textContent=`${y===years[years.length-1]&&!tour?'Up to':'By'} ${y}: ${s.size} ${s.size===1?'country':'countries'}`};
     onYear=(y,set)=>{const yy=y==null?years[years.length-1]:y;inp.value=Math.max(0,years.indexOf(yy));say(yy,y==null?hits:set||upto(yy))};
-    inp.addEventListener('input',()=>{stopTour();const y=years[+inp.value];shown=+inp.value===years.length-1?null:upto(y);say(y,shown||hits);draw()});
+    inp.addEventListener('input',()=>{stopTour();chosen=null;const y=years[+inp.value];shown=+inp.value===years.length-1?null:upto(y);say(y,shown||hits);draw()});
     onYear(null);
   }
   if(tourBtn)tourBtn.addEventListener('click',()=>tour?stopTour():startTour());
@@ -181,7 +181,7 @@ function makeGlobe(box,features,opts){
   if(document.fonts)document.fonts.ready.then(draw);
   return {
     // turn the globe to face a country and outline it (null to let go and resume spinning)
-    choose(name){stopTour();
+    choose(name){stopTour();if(shown){shown=null;onYear(null)}
       chosen=name?features.find(f=>norm(f.properties.name)===norm(name))||null:null;
       auto=!reduceMotion()&&!chosen;idleAt=performance.now();
       if(chosen){const c=d3.geoCentroid(chosen);let to=[-c[0],Math.max(-60,Math.min(60,-c[1]))];
@@ -294,7 +294,7 @@ async function travelMap(box,names,countries){
   const visits={};if(dated)for(const c of countries)visits[norm(c.name)]=c.visits||[];
   return makeGlobe(box,features,{names,lines:true,tour:true,trips:dated?tripsFrom(countries):null,
     aria:`Globe showing the ${names.length} countries I've been to, with flight lines from home`,
-    label:(f,hit)=>{const v=hit&&visits[norm(f.properties.name)];return f.properties.name+(hit?(v&&v.length?' · '+v.map(when).join(', '):' ✓'):'')}}).missing();
+    label:(f,hit)=>{const v=hit&&visits[norm(f.properties.name)];return f.properties.name+(hit?(v&&v.length?' · '+v.map(when).join(', '):' ✓'):'')}});
 }
 
 /* ---------------- doodles ---------------- */
@@ -335,5 +335,5 @@ function doodle(p){
   return `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true">${D[key]}</svg>`;
 }
 
-window.foodMap={render,doodle,travelMap};
+window.foodMap={render,doodle,travelMap,when};
 })();

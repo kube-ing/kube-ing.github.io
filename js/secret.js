@@ -155,12 +155,26 @@ function renderTravel(doc){
   const list=(doc&&doc.countries)||[];
   if(!list.length){root.innerHTML='<p class="empty">No countries yet.</p>';return}
   const regions=count(list,c=>c.region||'Elsewhere');
+  // passport stamps, in the order I first went; tapping one turns the globe to that country
+  const first=c=>{const v=(c.visits||[]).map(x=>x==='born'?'0':x.replace('moved-',''));return v.sort()[0]||'9'};
+  const when=v=>window.foodMap?window.foodMap.when(v):v;
+  const stamp=c=>`<li><button type="button" class="stamp" data-country="${esc(c.name)}" aria-pressed="false"><b>${esc(c.name)}</b>${(c.visits||[]).length?`<small>${c.visits.map((v,i,l)=>`<span>${esc(when(v))}${i<l.length-1?' ·':''}</span>`).join(' ')}</small>`:''}</button></li>`;
   root.innerHTML=`<div class="tiles">${tile(nf(list.length),'countries visited')}${tile(nf(regions.length),regions.length===1?'continent':'continents')}</div>
     <div class="tm-box"></div>
-    <div class="tm-lists">${regions.map(([r])=>`<div><h4>${esc(r)}</h4><ul class="stops">${list.filter(c=>(c.region||'Elsewhere')===r).map(c=>c.name).sort().map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+    <div class="tm-lists">${regions.map(([r])=>`<div><h4>${esc(r)}</h4><ul class="stamps">${list.filter(c=>(c.region||'Elsewhere')===r).sort((a,b)=>first(a)<first(b)?-1:first(a)>first(b)?1:a.name.localeCompare(b.name)).map(stamp).join('')}</ul></div>`).join('')}</div>`;
   const box=root.querySelector('.tm-box');
   if(!window.foodMap){box.hidden=true;return}
-  window.foodMap.travelMap(box,list.map(c=>c.name),list).catch(()=>{box.innerHTML='<p class="empty">The map couldn\'t load right now.</p>'});
+  window.foodMap.travelMap(box,list.map(c=>c.name),list).then(globe=>{
+    const stamps=[...root.querySelectorAll('.stamp')],clear=()=>stamps.forEach(s=>s.setAttribute('aria-pressed','false'));
+    stamps.forEach(s=>s.addEventListener('click',()=>{
+      const on=s.getAttribute('aria-pressed')!=='true';clear();s.setAttribute('aria-pressed',on);
+      globe.choose(on?s.dataset.country:null);
+      if(on)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    }));
+    // the tour and the year slider take over the globe, so let go of the stamp
+    box.querySelector('.tg-tour')?.addEventListener('click',clear);
+    box.querySelector('.tg-years input')?.addEventListener('input',()=>{if(stamps.some(s=>s.getAttribute('aria-pressed')==='true')){clear()}});
+  }).catch(()=>{box.innerHTML='<p class="empty">The map couldn\'t load right now.</p>'});
 }
 
 let loaded=false;
