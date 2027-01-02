@@ -634,9 +634,10 @@
    "manual": true
   },
   "Palaaram Kakkanad|Kakkanad": {
-   "lat": 10.01657,
-   "lon": 76.34275,
-   "v": 2
+   "lat": 10.035,
+   "lon": 76.329,
+   "approx": true,
+   "manual": true
   },
   "Chutney Kafe Restaurant|Ernakulam": {
    "lat": 10.02516,
@@ -668,8 +669,10 @@
    "v": 2
   },
   "MAGICOS KITCHEN|Thiruvalla": {
-   "missing": true,
-   "v": 2
+   "lat": 9.3835,
+   "lon": 76.5741,
+   "approx": true,
+   "manual": true
   },
   "Chili's American Grill|Chennai": {
    "lat": 12.99155,
@@ -711,10 +714,10 @@
    "v": 2
   },
   "Raju Omlet Restaurant|Dubai": {
-   "lat": 25.24821,
-   "lon": 55.30506,
+   "lat": 25.2485,
+   "lon": 55.3014,
    "approx": true,
-   "v": 2
+   "manual": true
   },
   "Urban Forest|Kochi": {
    "lat": 10.06984,
@@ -740,8 +743,10 @@
    "v": 2
   },
   "Coffee & Cones (Cafe | Gelato | Bakery )|Mahabalipuram": {
-   "missing": true,
-   "v": 2
+   "lat": 12.6193,
+   "lon": 80.1941,
+   "approx": true,
+   "manual": true
   }
  },
  "areas": {
