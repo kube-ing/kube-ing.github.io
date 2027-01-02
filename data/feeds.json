@@ -1,9 +1,45 @@
 {
- "updated": "2026-12-29T07:23:54.766Z",
+ "updated": "2027-01-02T16:38:42.335Z",
  "letterboxd": {
   "user": "zhekev",
   "profile": "https://letterboxd.com/zhekev/",
   "films": [
+   {
+    "title": "Thallumaala",
+    "year": 2022,
+    "rating": 3,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-12-31",
+    "logged": "2026-12-31",
+    "url": "https://letterboxd.com/zhekev/film/thallumaala/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/7/7/7/7/8/1/777781-thallumaala-0-600-0-900-crop.jpg?v=75c75d4133",
+    "tmdbId": 863530
+   },
+   {
+    "title": "F1",
+    "year": 2025,
+    "rating": 4,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-12-29",
+    "logged": "2026-12-30",
+    "url": "https://letterboxd.com/zhekev/film/f1/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-the-movie-0-600-0-900-crop.jpg?v=f5ae2b99b9",
+    "tmdbId": 911430
+   },
+   {
+    "title": "Spider-Man: Brand New Day",
+    "year": 2026,
+    "rating": 3,
+    "rewatch": false,
+    "liked": false,
+    "watched": "2026-12-29",
+    "logged": "2026-12-30",
+    "url": "https://letterboxd.com/zhekev/film/spider-man-brand-new-day/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/8/7/2/8/7/1/872871-spider-man-brand-new-day-0-600-0-900-crop.jpg?v=ebe6beb4fc",
+    "tmdbId": 969681
+   },
    {
     "title": "Zootopia 2",
     "year": 2025,
@@ -39,42 +75,6 @@
     "url": "https://letterboxd.com/zhekev/film/wildwood-2026/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=e0b4be5769",
     "tmdbId": 791523
-   },
-   {
-    "title": "The End of Oak Street",
-    "year": 2026,
-    "rating": 3,
-    "rewatch": false,
-    "liked": false,
-    "watched": "2026-08-31",
-    "logged": "2026-08-31",
-    "url": "https://letterboxd.com/zhekev/film/the-end-of-oak-street/",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/9/9/2/9/6/2/992962-the-end-of-oak-street-0-600-0-900-crop.jpg?v=b06dbfb4c9",
-    "tmdbId": 1101383
-   },
-   {
-    "title": "The Odyssey",
-    "year": 2026,
-    "rating": 4.5,
-    "rewatch": false,
-    "liked": false,
-    "watched": "2026-08-11",
-    "logged": "2026-08-12",
-    "url": "https://letterboxd.com/zhekev/film/the-odyssey-2026/",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c",
-    "tmdbId": 1368337
-   },
-   {
-    "title": "Project Hail Mary",
-    "year": 2026,
-    "rating": 4.5,
-    "rewatch": false,
-    "liked": false,
-    "watched": "2026-07-31",
-    "logged": "2026-08-04",
-    "url": "https://letterboxd.com/zhekev/film/project-hail-mary/",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=ac31b6ec03",
-    "tmdbId": 687163
    }
   ]
  },
@@ -82,6 +82,26 @@
   "user": "koolkube",
   "profile": "https://myanimelist.net/profile/koolkube",
   "recent": [
+   {
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+    "url": "https://myanimelist.net/anime/61316/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_4th_Season",
+    "image": "https://cdn.myanimelist.net/images/anime/1540/155824.jpg",
+    "status": "Completed",
+    "episodes_seen": 19,
+    "episodes_total": 19,
+    "score": 10,
+    "date": "2027-01-02T16:33:10.000Z"
+   },
+   {
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+    "url": "https://myanimelist.net/anime/54857/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_3rd_Season",
+    "image": "https://cdn.myanimelist.net/images/anime/1706/144725.jpg",
+    "status": "Completed",
+    "episodes_seen": 16,
+    "episodes_total": 16,
+    "score": 9,
+    "date": "2026-12-30T11:55:40.000Z"
+   },
    {
     "title": "Black Clover 2nd Season",
     "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
@@ -121,26 +141,6 @@
     "episodes_total": 10,
     "score": 9,
     "date": "2026-11-13T21:32:25.000Z"
-   },
-   {
-    "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
-    "url": "https://myanimelist.net/anime/55888/Mushoku_Tensei_II__Isekai_Ittara_Honki_Dasu_Part_2",
-    "image": "https://cdn.myanimelist.net/images/anime/1876/141251.jpg",
-    "status": "Completed",
-    "episodes_seen": 12,
-    "episodes_total": 12,
-    "score": 7,
-    "date": "2026-11-13T21:30:34.000Z"
-   },
-   {
-    "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
-    "url": "https://myanimelist.net/anime/59193/Mushoku_Tensei_III__Isekai_Ittara_Honki_Dasu",
-    "image": "https://cdn.myanimelist.net/images/anime/1527/158340.jpg",
-    "status": "Completed",
-    "episodes_seen": 14,
-    "episodes_total": 14,
-    "score": 9,
-    "date": "2026-11-13T21:29:38.000Z"
    }
   ],
   "favorites": []

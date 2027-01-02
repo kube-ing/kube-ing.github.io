@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:23:54.766Z",
+ "updated": "2027-01-02T16:38:42.335Z",
  "anime": [
   {
    "id": 34572,
@@ -603,6 +603,44 @@
    ],
    "studios": null,
    "updated": "2026-12-09T21:49:14.000Z"
+  },
+  {
+   "id": 54857,
+   "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+   "url": "https://myanimelist.net/anime/54857/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_3rd_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1706/144725.jpg",
+   "status": "Completed",
+   "score": 9,
+   "episodes_seen": 16,
+   "episodes_total": 16,
+   "type": "TV",
+   "year": 2024,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Suspense"
+   ],
+   "studios": null,
+   "updated": "2026-12-30T11:55:40.000Z"
+  },
+  {
+   "id": 61316,
+   "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+   "url": "https://myanimelist.net/anime/61316/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_4th_Season",
+   "image": "https://cdn.myanimelist.net/images/anime/1540/155824.jpg",
+   "status": "Completed",
+   "score": 10,
+   "episodes_seen": 19,
+   "episodes_total": 19,
+   "type": "TV",
+   "year": 2026,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Suspense"
+   ],
+   "studios": null,
+   "updated": "2027-01-02T16:33:10.000Z"
   },
   {
    "id": 52991,
